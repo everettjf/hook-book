@@ -153,8 +153,7 @@ def render_site(page, title, body, headings, titles):
         next_page = PAGES[page_index + 1]
         onward = f'<p class="onward">Continue reading <a href="{filename(next_page)}">{escape(titles[next_page])}</a></p>'
     if page == "edition":
-        body += ('<p class="downloads"><a href="the-hook-book.pdf" download>Download PDF</a>'
-                 '<a href="the-hook-book.epub" download>Download EPUB</a></p>')
+        body += '<p class="downloads"><a href="the-hook-book.epub" download>Download EPUB</a></p>'
     if page == "atlas":
         body = body.replace("<!-- atlas -->", "")
         filters = "".join(
@@ -247,20 +246,11 @@ def build():
         js.write(f"\nstartBook({data});\n")
 
     content = json.dumps(combined)
-    print_fragment = pandoc(content, "-f", "json", "-t", "html5")
-    cover = ('<section class="print-cover"><p>The Hook Book</p><h1>Spear &amp; Shield</h1>'
-             f'<p>Technical reference · Preview {BOOK["version"]}</p></section>')
-    print_toc = "<section class=\"print-contents\"><h1>Contents</h1><ol>" + "".join(
-        f'<li><a href="#{roots[page]}">{escape(titles[page])}</a></li>' for page in PAGES[1:]
-    ) + "</ol></section>"
-    (OUT / "print.html").write_text(
-        '<!doctype html><html lang="en"><meta charset="utf-8"><title>Spear &amp; Shield</title>'
-        f'<link rel="stylesheet" href="book.css"><body class="print">{cover}{print_toc}<main>{print_fragment}</main></body></html>')
     pandoc(content, "-f", "json", "-t", "epub3", "--toc", "--toc-depth=1",
            "--metadata", f'title={BOOK["title"]}', "--metadata", f'subtitle={BOOK["subtitle"]}',
            "--metadata", "lang=en", "--metadata", f'identifier=urn:hook-book:{BOOK["version"]}',
            "--css", str(ROOT / "assets/epub.css"), "--output", str(OUT / "the-hook-book.epub"))
-    print(f"Built {len(PAGES)} shared pages, {len(BOOK['techniques'])} atlas entries, EPUB and print HTML.")
+    print(f"Built {len(PAGES)} shared pages, {len(BOOK['techniques'])} atlas entries and EPUB.")
 
 
 if __name__ == "__main__":

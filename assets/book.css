@@ -80,22 +80,3 @@ p code, td code { background: var(--panel); overflow-wrap: anywhere; }
   .top input { width: 11rem; }
   .technique-card ul { grid-template-columns: 1fr; }
 }
-@media print {
-  @page { size: A4; margin: 18mm 16mm; }
-  .print { font-size: 10.5pt; }
-  .print main { padding: 0; max-width: none; }
-  .print h1 { font-size: 27pt; margin: 1em 0 .55em; break-after: avoid; }
-  .print h2 { font-size: 16pt; break-after: avoid; }
-  .print h3 { break-after: avoid; }
-  .print th, .print td { font-size: 8.5pt; }
-  .print table { display: table; width: 100%; }
-  .print thead { display: table-header-group; }
-  .print tr { break-inside: avoid; }
-  .print pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; font-size: 8.7pt; }
-  .print p, .print li { line-height: 1.45; }
-  .print .print-cover { padding: 44mm 5mm; }
-  .print .print-cover, .print .print-contents { break-after: page; }
-  .print .print-cover h1 { font-size: 49pt; }
-  .print .print-contents h1, .print main > h1:first-child { margin-top: 0; }
-  .print a { color: #07534a; }
-}

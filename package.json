@@ -6,8 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "python3 scripts/build.py",
-    "pdf": "node scripts/browser.mjs --pdf",
-    "verify": "npm run build && node scripts/browser.mjs --verify && python3 scripts/verify.py",
+    "verify": "npm run build && node scripts/browser.mjs && python3 scripts/verify.py",
     "serve": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"
   },
   "devDependencies": {

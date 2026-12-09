@@ -3,7 +3,6 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import posixpath
-import re
 import zipfile
 import xml.etree.ElementTree as ET
 
@@ -71,15 +70,6 @@ def verify_epub():
         print(f"Checked EPUB package, XML and links in {len(documents)} XHTML documents.")
 
 
-def verify_pdf():
-    contents = (OUT / "the-hook-book.pdf").read_bytes()
-    assert contents.startswith(b"%PDF-")
-    pages = len(re.findall(rb"/Type\s*/Page\b", contents))
-    assert pages >= 15, pages
-    print(f"Checked PDF signature and {pages} page objects.")
-
-
 if __name__ == "__main__":
     verify_site()
     verify_epub()
-    verify_pdf()
