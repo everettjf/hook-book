@@ -1,0 +1,31 @@
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+arm64
+Xcode 27.2
+Build version 27B52
+27.2
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+
+configuration=-O0 -fobjc-arc
+counter: Mach-O 64-bit executable arm64
+baseline value=6 original=1 wrapper=0
+baseline-sibling value=13 original=1 wrapper=0
+wrapped-dispatch value=7 original=2 wrapper=1
+saved-original value=6 original=3 wrapper=1
+wrapped-sibling value=13 original=3 wrapper=1
+restored value=6 original=4 wrapper=1
+restored-sibling value=13 original=4 wrapper=1
+
+configuration=-O2 -fobjc-arc
+counter: Mach-O 64-bit executable arm64
+baseline value=6 original=1 wrapper=0
+baseline-sibling value=13 original=1 wrapper=0
+wrapped-dispatch value=7 original=2 wrapper=1
+saved-original value=6 original=3 wrapper=1
+wrapped-sibling value=13 original=3 wrapper=1
+restored value=6 original=4 wrapper=1
+restored-sibling value=13 original=4 wrapper=1

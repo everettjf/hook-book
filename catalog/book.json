@@ -1,0 +1,36 @@
+{
+  "version": "0.1.0",
+  "title": "Spear & Shield",
+  "subtitle": "The Hook Book",
+  "pages": [
+    "index", "foundations", "detection", "techniques/windows-entry-detour",
+    "techniques/macos-objc-imp", "techniques/ios-imported-binding",
+    "techniques/android-art-method", "compare", "atlas", "coverage", "frameworks",
+    "experiments", "references", "baseline", "edition"
+  ],
+  "techniques": [
+    {"id":"windows-entry-detour","title":"Windows native entry detour","platform":"Windows","mechanism":"Native entry","architecture":"x86 · x64 · ARM64","permission":"Same process","version":"Win32 x86 historical · Detours 4.0.1","research":"Source reviewed","reviewed":"2026-12-09","experiment":"Unverified","signal":"Loaded instructions","aliases":["inline hook","trampoline","Detours"],"sources":["win-1999","win-detours","win-pe","win-dynamic","win-cfg"]},
+    {"id":"macos-objc-imp","title":"macOS Objective-C implementation replacement","platform":"macOS","mechanism":"Object dispatch","architecture":"arm64","permission":"Same process","version":"macOS 27.2 observed","research":"Source reviewed","reviewed":"2026-12-09","experiment":"Live replacement","signal":"Runtime IMP","aliases":["swizzling","selector","method_setImplementation"],"sources":["apple-objc","apple-objc4","apple-pac"]},
+    {"id":"ios-imported-binding","title":"iOS Mach-O imported-symbol rebinding","platform":"iOS","mechanism":"Loader binding","architecture":"arm64","permission":"Simulator target","version":"Simulator 27.2 baseline","research":"Source reviewed","reviewed":"2026-12-09","experiment":"Static and live baseline","signal":"Import slot","aliases":["fishhook","dyld","chained fixups","indirect symbol pointer"],"sources":["ios-dyld","ios-fishhook","ios-signing","apple-pac"]},
+    {"id":"android-art-method","title":"Android ART method interception","platform":"Android","mechanism":"Managed runtime","architecture":"arm64-v8a","permission":"Debuggable app","version":"Android 8+ documented · API 35 observed","research":"Source reviewed","reviewed":"2026-12-09","experiment":"Live observation","signal":"Method-entry event","aliases":["ART TI","JVMTI","JIT","AOT","deoptimization"],"sources":["art-ti","art-studio","art-redefine","art-config"]}
+  ],
+  "sources": [
+    {"id":"win-1999","title":"Hunt and Brubacher, Detours: Binary Interception of Win32 Functions","role":"Historical paper","published":"1999-07","accessed":"2026-12-09","url":"https://www.usenix.org/legacy/events/usenix-nt99/full_papers/hunt/hunt_html/index.html"},
+    {"id":"win-detours","title":"Microsoft Detours implementation","role":"Implementation","revision":"v4.0.1 / e4bfd6b03e50de46b47abfbd1e46b384f0c5f833","accessed":"2026-12-09","url":"https://github.com/microsoft/Detours/blob/e4bfd6b03e50de46b47abfbd1e46b384f0c5f833/src/detours.cpp"},
+    {"id":"win-pe","title":"Microsoft PE format specification","role":"Platform specification","accessed":"2026-12-09","url":"https://learn.microsoft.com/en-us/windows/win32/debug/pe-format"},
+    {"id":"win-dynamic","title":"Microsoft process dynamic-code policy","role":"Platform interface","accessed":"2026-12-09","url":"https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-process_mitigation_dynamic_code_policy"},
+    {"id":"win-cfg","title":"Microsoft Control Flow Guard","role":"Platform interface","accessed":"2026-12-09","url":"https://learn.microsoft.com/en-us/windows/win32/secbp/control-flow-guard"},
+    {"id":"apple-objc","title":"Apple method_setImplementation","role":"Platform interface","accessed":"2026-12-09","url":"https://developer.apple.com/documentation/objectivec/method_setimplementation(_:_:)"},
+    {"id":"apple-objc4","title":"Apple Objective-C runtime method lookup and replacement source","role":"Implementation","revision":"objc4-928.3","accessed":"2026-12-09","url":"https://github.com/apple-oss-distributions/objc4/blob/objc4-928.3/runtime/objc-runtime-new.mm"},
+    {"id":"apple-pac","title":"Apple pointer authentication guidance","role":"Platform documentation","accessed":"2026-12-09","url":"https://developer.apple.com/documentation/security/preparing-your-app-to-work-with-pointer-authentication"},
+    {"id":"ios-dyld","title":"Apple dyld chained fixup definitions","role":"Implementation and format declaration","revision":"dyld-1160.6","accessed":"2026-12-09","url":"https://github.com/apple-oss-distributions/dyld/blob/dyld-1160.6/include/mach-o/fixup-chains.h"},
+    {"id":"ios-fishhook","title":"fishhook symbol pointer implementation","role":"Implementation","revision":"aadc161ac3b80db07a9908851839a17ba63a9eb1","accessed":"2026-12-09","url":"https://github.com/meta/fishhook/blob/aadc161ac3b80db07a9908851839a17ba63a9eb1/fishhook.c"},
+    {"id":"ios-signing","title":"Apple Platform Security app code signing","role":"Platform documentation","accessed":"2026-12-09","url":"https://support.apple.com/guide/security/app-code-signing-process-sec7c917bf14/web"},
+    {"id":"art-ti","title":"AOSP ART Tooling Interface","role":"Platform interface","updated":"2026-10-09","accessed":"2026-12-09","url":"https://source.android.com/docs/core/runtime/art-ti?hl=en"},
+    {"id":"art-studio","title":"Android Studio ART Tooling design and source map","role":"Implementation","revision":"26d7c5ca1d00ea158654c5c43b12d6275004f38f","accessed":"2026-12-09","url":"https://android.googlesource.com/platform/tools/base/%2B/26d7c5ca1d00ea158654c5c43b12d6275004f38f/ui-inspector/art-tooling/README.md"},
+    {"id":"art-redefine","title":"AOSP ART JVMTI redefinition implementation","role":"Implementation","revision":"android-15.0.0_r1","accessed":"2026-12-09","url":"https://android.googlesource.com/platform/art/+/refs/tags/android-15.0.0_r1/openjdkjvmti/ti_redefine.cc"},
+    {"id":"art-config","title":"AOSP ART configuration","role":"Platform documentation","updated":"2026-10-09","accessed":"2026-12-09","url":"https://source.android.com/docs/core/runtime/configure"},
+    {"id":"android-linker","title":"AOSP linker namespaces","role":"Platform documentation","accessed":"2026-12-09","url":"https://source.android.com/docs/core/architecture/vndk/linker-namespace"},
+    {"id":"android-binder","title":"AOSP Binder overview","role":"Platform documentation","accessed":"2026-12-09","url":"https://source.android.com/docs/core/architecture/ipc/binder-overview"}
+  ]
+}

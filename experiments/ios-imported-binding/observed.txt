@@ -1,0 +1,148 @@
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+Xcode 27.2
+Build version 27B52
+27.2
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+
+target=arm64-apple-ios17.0-simulator -O1
+SIMULATOR_RUNTIME_VERSION=27.2
+SIMULATOR_RUNTIME_BUILD_VERSION=24B8117
+SIMULATOR_MODEL_IDENTIFIER=iPhone19,3
+
+linker=-fixup_chains
+caller:
+Load command 10
+      cmd LC_BUILD_VERSION
+  cmdsize 32
+ platform IOSSIMULATOR
+    minos 17.0
+      sdk 27.2
+   ntools 1
+     tool LD
+  version 27106.1
+caller [arm64]:
+    -imports:
+      0x0000  _book_provider_score  (from libBookProvider)
+      0x0001  _printf  (from libSystem)
+    -fixups:
+        segment         section          address             type   target
+        __DATA_CONST    __got            0x100004000           bind  libBookProvider/_book_provider_score
+        __DATA_CONST    __got            0x100004008           bind  libSystem/_printf
+      cmd LC_DYLD_CHAINED_FIXUPS
+  cmdsize 16
+  dataoff 32768
+ datasize 120
+caller:
+Indirect symbols for (__TEXT,__stubs) 2 entries
+address            index name
+0x0000000100000534     3 _book_provider_score
+0x0000000100000540     4 _printf
+Indirect symbols for (__DATA_CONST,__got) 2 entries
+address            index name
+0x0000000100004000     3 _book_provider_score
+0x0000000100004008     4 _printf
+caller:
+(__TEXT,__text) section
+_main:
+00000001000004d0	sub	sp, sp, #0x40
+00000001000004d4	stp	x20, x19, [sp, #0x20]
+00000001000004d8	stp	x29, x30, [sp, #0x30]
+00000001000004dc	add	x29, sp, #0x30
+00000001000004e0	add	w8, w0, #0x2
+00000001000004e4	stur	w8, [x29, #-0x14]
+00000001000004e8	ldur	w0, [x29, #-0x14]
+00000001000004ec	bl	0x100000534 ; symbol stub for: _book_provider_score
+00000001000004f0	mov	x19, x0
+00000001000004f4	ldur	w0, [x29, #-0x14]
+00000001000004f8	bl	_local_score
+00000001000004fc	mov	x20, x0
+0000000100000500	stp	x19, x20, [sp]
+0000000100000504	adrp	x0, 0 ; 0x100000000
+0000000100000508	add	x0, x0, #0x54c ; literal pool for: "unmodified imported=%d local=%d\n"
+000000010000050c	bl	0x100000540 ; symbol stub for: _printf
+0000000100000510	cmp	w19, #0x6
+0000000100000514	ccmp	w20, #0xd, #0x0, eq
+0000000100000518	cset	w0, ne
+000000010000051c	ldp	x29, x30, [sp, #0x30]
+0000000100000520	ldp	x20, x19, [sp, #0x20]
+0000000100000524	add	sp, sp, #0x40
+0000000100000528	ret
+_local_score:
+000000010000052c	add	w0, w0, #0xa
+0000000100000530	ret
+unmodified imported=6 local=13
+
+linker=-no_fixup_chains
+caller:
+Load command 10
+      cmd LC_BUILD_VERSION
+  cmdsize 32
+ platform IOSSIMULATOR
+    minos 17.0
+      sdk 27.2
+   ntools 1
+     tool LD
+  version 27106.1
+caller [arm64]:
+    -imports:
+      _book_provider_score  (from libBookProvider)
+      _printf  (from libSystem)
+      dyld_stub_binder  (from libSystem)
+    -fixups:
+        segment         section          address             type   target
+        __DATA          __la_symbol_ptr  0x100008000         rebase  0x1000006BC
+        __DATA          __la_symbol_ptr  0x100008008         rebase  0x1000006C8
+        __DATA_CONST    __got            0x100004000           bind  libSystem/dyld_stub_binder
+        __DATA          __la_symbol_ptr  0x100008000      lazy-bind  libBookProvider/_book_provider_score
+        __DATA          __la_symbol_ptr  0x100008008      lazy-bind  libSystem/_printf
+            cmd LC_DYLD_INFO_ONLY
+        cmdsize 48
+     rebase_off 49152
+    rebase_size 8
+caller:
+Indirect symbols for (__TEXT,__stubs) 2 entries
+address            index name
+0x000000010000068c     4 _book_provider_score
+0x0000000100000698     5 _printf
+Indirect symbols for (__DATA_CONST,__got) 1 entries
+address            index name
+0x0000000100004000     6 dyld_stub_binder
+Indirect symbols for (__DATA,__la_symbol_ptr) 2 entries
+address            index name
+0x0000000100008000     4 _book_provider_score
+0x0000000100008008     5 _printf
+caller:
+(__TEXT,__text) section
+_main:
+0000000100000628	sub	sp, sp, #0x40
+000000010000062c	stp	x20, x19, [sp, #0x20]
+0000000100000630	stp	x29, x30, [sp, #0x30]
+0000000100000634	add	x29, sp, #0x30
+0000000100000638	add	w8, w0, #0x2
+000000010000063c	stur	w8, [x29, #-0x14]
+0000000100000640	ldur	w0, [x29, #-0x14]
+0000000100000644	bl	0x10000068c ; symbol stub for: _book_provider_score
+0000000100000648	mov	x19, x0
+000000010000064c	ldur	w0, [x29, #-0x14]
+0000000100000650	bl	_local_score
+0000000100000654	mov	x20, x0
+0000000100000658	stp	x19, x20, [sp]
+000000010000065c	adrp	x0, 0 ; 0x100000000
+0000000100000660	add	x0, x0, #0x6d4 ; literal pool for: "unmodified imported=%d local=%d\n"
+0000000100000664	bl	0x100000698 ; symbol stub for: _printf
+0000000100000668	cmp	w19, #0x6
+000000010000066c	ccmp	w20, #0xd, #0x0, eq
+0000000100000670	cset	w0, ne
+0000000100000674	ldp	x29, x30, [sp, #0x30]
+0000000100000678	ldp	x20, x19, [sp, #0x20]
+000000010000067c	add	sp, sp, #0x40
+0000000100000680	ret
+_local_score:
+0000000100000684	add	w0, w0, #0xa
+0000000100000688	ret
+unmodified imported=6 local=13

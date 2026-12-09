@@ -1,0 +1,38 @@
+Android SDK=35 ABI=arm64-v8a
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+package:com.google.android.art versionCode:350820300
+build-tools=35.0.1 ndk=29.0.14206865
+javac 21.0.12.1
+Android (13989888, +pgo, -bolt, +lto, -mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Target: aarch64-unknown-linux-android28
+Thread model: posix
+InstalledDir: /Users/xnu/Library/Android/sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/bin
+
+debuggable=true
+Performing Streamed Install
+Success
+Starting: Intent { cmp=org.hookbook.artlab/.MainActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: org.hookbook.artlab/.MainActivity
+WaitTime: 219
+Complete
+12-09 15:21:06.804  4848  4848 I HookBookArtLab: baseline result=6 events=0
+12-09 15:21:06.824  4848  4848 I HookBookArtLab: observed-target result=6 events=1
+12-09 15:21:06.824  4848  4848 I HookBookArtLab: observed-sibling result=13 events=1
+12-09 15:21:06.835  4848  4848 I HookBookArtLab: event-restored result=6 events=1
+12-09 15:21:06.835  4848  4848 I HookBookArtLab: complete
+Success
+
+debuggable=false
+Performing Streamed Install
+Success
+Starting: Intent { cmp=org.hookbook.artlab/.MainActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: org.hookbook.artlab/.MainActivity
+WaitTime: 51
+Complete
+12-09 15:21:07.607  4940  4940 I HookBookArtLab: baseline result=6 events=0
+12-09 15:21:07.607  4940  4940 I HookBookArtLab: attachment denied for non-debuggable control
+Success
