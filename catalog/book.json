@@ -1,5 +1,5 @@
 {
-  "version": "0.2.8",
+  "version": "0.2.9",
   "title": "Spear & Shield",
   "subtitle": "The Hook Book",
   "reading": {
@@ -172,6 +172,8 @@
     {"id":"art-service","title":"AOSP ART Service configuration","role":"Platform documentation","accessed":"2026-12-09","updated":"2026-12-01","url":"https://source.android.com/docs/core/runtime/configure/art-service"},
     {"id":"art-jit","title":"AOSP ART JIT compiler","role":"Platform documentation","accessed":"2026-12-09","updated":"2026-12-01","url":"https://source.android.com/docs/core/runtime/jit-compiler"},
     {"id":"art-dexopter-15","title":"AOSP Android 15 ART Service Dexopter filter selection","role":"Implementation","accessed":"2026-12-09","revision":"android-15.0.0_r1","url":"https://android.googlesource.com/platform/art/+/refs/tags/android-15.0.0_r1/libartservice/service/java/com/android/server/art/Dexopter.java"},
+    {"id":"android-profileable","title":"Android shell-profileable application manifest","role":"Platform interface","accessed":"2026-12-09","url":"https://developer.android.com/guide/topics/manifest/profileable-element"},
+    {"id":"android-simpleperf-15","title":"AOSP Simpleperf executable commands","role":"Tool documentation","revision":"android-15.0.0_r1","accessed":"2026-12-09","url":"https://android.googlesource.com/platform/system/extras/+/android-15.0.0_r1/simpleperf/doc/executable_commands_reference.md"},
     {"id":"art-config","title":"AOSP ART configuration","role":"Platform documentation","updated":"2026-10-09","accessed":"2026-12-09","url":"https://source.android.com/docs/core/runtime/configure"},
     {"id":"android-linker","title":"AOSP linker namespaces","role":"Platform documentation","accessed":"2026-12-09","url":"https://source.android.com/docs/core/architecture/vndk/linker-namespace"},
     {"id":"android-nativeloader","title":"AOSP ART native loader and class-loader namespaces","role":"Implementation guide","revision":"android-15.0.0_r7","accessed":"2026-12-09","url":"https://android.googlesource.com/platform/art/+/refs/tags/android-15.0.0_r7/libnativeloader/README.md"},

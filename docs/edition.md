@@ -1,5 +1,9 @@
 # Editions and errata {#edition}
 
+## 0.2.9 preview
+
+An Android ART profiling fixture records the same method executing from an ODEX mapping under effective `speed` and from the JIT cache under effective `verify`. [Experiment evidence](experiments.md#android-art-aot-sampling)
+
 ## 0.2.8 preview
 
 The Android JNI chapter follows one binary name defined by two loaders. Changing and clearing the second class's registration leaves the app-defined class callable. [Experiment evidence](experiments.md#android-jni-defining-loaders)

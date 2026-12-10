@@ -448,3 +448,10 @@ The transcript includes the initial experiment followed by the separate compiler
 
 ~~~{.evidence file="android-art-redefinition"}
 ~~~
+
+### Android ART instruction samples from AOT and JIT code {#android-art-aot-sampling}
+
+**Observed on the Android 15 API 35 arm64 Google APIs emulator.** The system image was build 12960925 with ART APEX version code 350820300, emulator 37.2.13.0, SDK build tools 35.0.1, JDK 25.0.4 and the image's Simpleperf binary. ADB ran as UID 2000 with SELinux enforcing. Both launches used the same locally signed APK, which enabled shell profiling while keeping the app non-debuggable. The runner applied each compiler filter before launching a new process. It recorded `cpu-clock:u` samples and selected the worker by TID when generating the report. The named method had instruction samples in the app ODEX for `speed` and in the JIT app cache for `verify`. Both workers confirmed the expected result. The runner deleted its sampling file and removed the fixture package. [Reproduction](techniques/android-art-redefinition.md#sampled-compiled-execution)
+
+~~~{.evidence file="android-art-aot"}
+~~~
