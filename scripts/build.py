@@ -151,6 +151,13 @@ EVIDENCE = {
         "complete score=8355840 exercised=true",
         "Fixture package and sampling file removed",
     ),
+    "clr-rejit": (
+        "baseline: exit=210 markers=(0, 6, 0, 0)",
+        "baseline: exit=1234 markers=(0, 6, 0, 0)",
+        "transformed: (3, 0, 1, 1)",
+        "after target revert: (0, 3, 1, 1)",
+        "PROFILER TEST PASSES",
+    ),
     "clr-jit-boundary": "Observed one surviving call instruction and one single-block inlinee.",
     "windows-message-hooks": (
         "retrieved=1 first=1 second=1 unhooked=1 restored=1",

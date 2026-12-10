@@ -1,0 +1,49 @@
+Observed ARM64 macOS 27.2 (26B123), Apple Clang 21.0.0, CMake 4.4.4.
+.NET SDK 10.0.401, Microsoft.NETCore.App 10.0.12.
+Upstream test source 60629d14374c56f1cb51819049ad1fa529307f8d (v10.0.0).
+Release build. Tiered compilation, JIT stress and minopts disabled.
+
+baseline: exit=210 markers=(0, 6, 0, 0)
+fresh: exit=210 markers=(0, 6, 0, 0)
+profiled: exit=100
+marker columns: transformed target, original target, direct caller, chain caller
+before: (0, 3, 0, 0)
+transformed: (3, 0, 1, 1)
+after target revert: (0, 3, 1, 1)
+
+Profiled stdout excerpt after the revert trigger:
+Hello from profiler rejit method 'TriggerDirectInlining'!
+  Inline.InlineeTarget (Hello from profiler rejit method 'TriggerDirectInlining'! )
+CallMethodWithoutInlining
+  Inline.InlineeTarget (CallMethodWithoutInlining)
+Hello from profiler rejit method 'TriggerInliningChain'!
+ Inline.InlineeChain1
+  Inline.InlineeTarget (InlineeChain1)
+
+PROFILER TEST PASSES
+
+Observed x64 Windows Server 2025 Datacenter (10.0.26100).
+GitHub runner image windows-2025-vs2026 20261129.326.1, MSVC 19.52.37029.0.
+.NET SDK selected by dotnet: 11.0.100. Fixture target: net10.0.
+Loaded Microsoft.NETCore.App 10.0.16, identified by the CoreLib path in the profiler log.
+Same upstream source and optimization settings as the macOS run.
+
+baseline: exit=1234 markers=(0, 6, 0, 0)
+fresh: exit=1234 markers=(0, 6, 0, 0)
+profiled: exit=100
+marker columns: transformed target, original target, direct caller, chain caller
+before: (0, 3, 0, 0)
+transformed: (3, 0, 1, 1)
+after target revert: (0, 3, 1, 1)
+
+Profiled stdout excerpt after the revert trigger:
+Hello from profiler rejit method 'TriggerDirectInlining'!
+  Inline.InlineeTarget (Hello from profiler rejit method 'TriggerDirectInlining'! )
+CallMethodWithoutInlining
+  Inline.InlineeTarget (CallMethodWithoutInlining)
+Hello from profiler rejit method 'TriggerInliningChain'!
+ Inline.InlineeChain1
+  Inline.InlineeTarget (InlineeChain1)
+Profiler.dll!Profiler::Shutdown
+**INFO** ReJITProfiler::Shutdown -  rejit count=3 expected rejit count=3
+PROFILER TEST PASSES

@@ -220,6 +220,25 @@ The transcript preserves the build and emulator lines and the selected APK phase
 ~~~{.evidence file="clr-jit-boundary"}
 ~~~
 
+## CoreCLR ReJIT target and caller versioning {#clr-rejit-versioning}
+
+**Observed on ARM64 macOS and x64 Windows Server 2025.** The upstream .NET 10.0.0 fixture sources were compiled against the recorded SDKs and run on CoreCLR 10.0.12 and 10.0.16, respectively. The application and native profiler are both the pinned upstream test. The local harness connects the build and starts three owned processes: baseline, profiled and fresh baseline. It leaves tiered compilation, JIT stress and minopts disabled in each process. [CLR-REJIT-PROFILEE](references.md#clr-rejit-profilee) · [CLR-REJIT-PROFILER](references.md#clr-rejit-profiler)
+
+The profiler-free controls intentionally reach the upstream test's failed ReJIT assertion. The managed exit value is 1234, exposed as 210 by the macOS process status and 1234 by the Windows process status, and all six original target lines are present. Each profiled process exercises all three phases and exits 100, the upstream test's success code. All three target paths recover after revert. The direct and nested caller diagnostics still contain transformed text. This is a partial recovery finding even though the upstream assertion succeeds.
+
+The fixture uses a startup profiler. It does not measure active frames, throughput, debugger or event collection, per-target revert status or explicit recovery of the modified callers. The initial macOS build failed outside the upstream test harness because the standalone build lacked the Minipal include, configuration and link dependencies. The local CMake wrapper supplies these when building on ARM64 macOS.
+
+With a .NET SDK that can target .NET 10, a .NET 10 runtime, CMake and a native compiler, run the wrapper against a clean checkout of the pinned revision. Full outputs are written to the supplied output directory.
+
+```sh
+python3 experiments/clr-rejit/run.py <dotnet-runtime-checkout> tmp/clr-rejit
+```
+
+[Windows runner log and full output artifact](https://github.com/everettjf/hook-book/actions/runs/48480413385)
+
+~~~{.evidence file="clr-rejit"}
+~~~
+
 ## macOS Objective-C forwarding {#macos-forwarding}
 
 **Observed forwarding.** macOS 27.2 (26B123), arm64, SDK 27.2 and Apple Clang 21.0.0. The `-O0` and `-O2` builds each observed the direct control, one fast redirect and one full forwarding invocation, four backing calls, and a final direct control. [Fixture chapter](techniques/macos-objc-forwarding.md#example)
