@@ -1,0 +1,28 @@
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+arm64
+Xcode 27.2
+Build version 27B52
+27.2
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+kern.hv_support: 1
+hw.model: Mac18,5
+machdep.cpu.brand_string: Apple M6
+signed_entitlement control=absent test=true
+_guest_begin:
+0000000100000ed8	mov	x0, #0x2a
+_guest_store:
+0000000100000edc	str	x0, [x1]
+0000000100000ee0	hvc	#0x77
+without_entitlement vm_create=0xfae94007
+page_bytes=16384 guest_stage1_mmu=off initial_data=0,0
+writable ec=0x16 syndrome=0x5a000077 ipa=0 va=0 pc=0x4000000c x0=42 data=42,0
+protected ec=0x24 syndrome=0x93c0804f ipa=0x40004000 va=0x40004000 pc=0x40000004 x0=42 data=0,0
+protected_neighbor ec=0x24 syndrome=0x93c0804f ipa=0x40004008 va=0x40004008 pc=0x40000004 x0=42 data=0,0
+resumed_neighbor ec=0x16 syndrome=0x5a000077 ipa=0 va=0 pc=0x4000000c x0=42 data=0,42
+rerun_original ec=0x16 syndrome=0x5a000077 ipa=0 va=0 pc=0x4000000c x0=42 data=42,0
+teardown_complete=1 vm_recreated=1

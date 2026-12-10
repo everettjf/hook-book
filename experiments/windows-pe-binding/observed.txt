@@ -1,0 +1,75 @@
+Darwin arm64
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+Homebrew LLD 23.1.2
+Homebrew LLVM version 23.1.2
+  Optimized build.
+Target: x86_64-pc-windows-msvc
+
+File: caller.exe
+Format: COFF-x86-64
+Arch: x86_64
+AddressSize: 64bit
+Import {
+  Name: facade.dll
+  ImportLookupTableRVA: 0x2028
+  ImportAddressTableRVA: 0x2038
+  Symbol: book_score (0)
+}
+
+File: facade.dll
+Format: COFF-x86-64
+Arch: x86_64
+AddressSize: 64bit
+Export {
+  Ordinal: 1
+  Name: book_score
+  ForwardedTo: provider.book_score
+}
+
+File: provider.dll
+Format: COFF-x86-64
+Arch: x86_64
+AddressSize: 64bit
+Export {
+  Ordinal: 1
+  Name: book_score
+  RVA: 0x1000
+}
+
+caller.obj:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <mainCRTStartup>:
+       0: 56                           	pushq	%rsi
+       1: 48 83 ec 30                  	subq	$0x30, %rsp
+       5: c7 44 24 2c 03 00 00 00      	movl	$0x3, 0x2c(%rsp)
+       d: 8b 4c 24 2c                  	movl	0x2c(%rsp), %ecx
+      11: ff 15 00 00 00 00            	callq	*(%rip)                 # 0x17 <mainCRTStartup+0x17>
+		0000000000000013:  IMAGE_REL_AMD64_REL32	__imp_book_score
+      17: 89 c6                        	movl	%eax, %esi
+      19: 8b 4c 24 2c                  	movl	0x2c(%rsp), %ecx
+      1d: e8 00 00 00 00               	callq	0x22 <mainCRTStartup+0x22>
+		000000000000001e:  IMAGE_REL_AMD64_REL32	local_score
+      22: 83 f6 06                     	xorl	$0x6, %esi
+      25: 83 f0 0d                     	xorl	$0xd, %eax
+      28: 31 c9                        	xorl	%ecx, %ecx
+      2a: 09 f0                        	orl	%esi, %eax
+      2c: 0f 95 c1                     	setne	%cl
+      2f: 89 c8                        	movl	%ecx, %eax
+      31: 48 83 c4 30                  	addq	$0x30, %rsp
+      35: 5e                           	popq	%rsi
+      36: c3                           	retq
+      37: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+
+0000000000000040 <local_score>:
+      40: 8d 41 0a                     	leal	0xa(%rcx), %eax
+      43: c3                           	retq
+provider.book_score
+Verified static import, forwarder string, provider export, and distinct call sites.
+wine-11.0
+Execution environment: Wine compatibility layer
+Forwarded import and direct local control verified (process exit 0).

@@ -1,0 +1,60 @@
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+package:com.google.android.art versionCode:350820300
+Target: aarch64-linux-android28; NDK 29.0.14206865; build-tools 35.0.1
+Android (13989888, +pgo, -bolt, +lto, -mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Target: aarch64-unknown-linux-android28
+Thread model: posix
+InstalledDir: <ANDROID_HOME>/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/bin
+javac 21.0.12.1
+libBookName.so defined symbols
+0000000000000578 T Java_org_hookbook_jnilab_Score_score
+libBookRegister.so defined symbols
+0000000000000628 T JNI_OnLoad
+0000000000000620 T Java_org_hookbook_jnilab_Score_score
+baseline score=6 control=13
+registered score=7 control=13
+restored score=6 control=13
+
+Separate shell and APK run (BOOK_JNI_APK=1)
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+package:com.google.android.art versionCode:350820300
+Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+Target: aarch64-linux-android28; NDK 29.0.14206865; build-tools 35.0.1
+Android (13989888, +pgo, -bolt, +lto, -mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Target: aarch64-unknown-linux-android28
+Thread model: posix
+InstalledDir: <ANDROID_HOME>/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/bin
+javac 25.0.4
+libBookName.so defined symbols
+0000000000000a84 T Java_org_hookbook_jnilab_Score_loaderContext
+0000000000000a70 T Java_org_hookbook_jnilab_Score_pathCounts
+0000000000000a40 T Java_org_hookbook_jnilab_Score_score
+libBookRegister.so defined symbols
+0000000000000e14 T JNI_OnLoad
+0000000000000b40 T Java_org_hookbook_jnilab_Score_loaderContext
+0000000000000b20 T Java_org_hookbook_jnilab_Score_pathCounts
+0000000000000af0 T Java_org_hookbook_jnilab_Score_score
+Shell ART uid=2000
+f89c8e8bc538ad9ec1d31692a62aa050a56d1884f8296cf7481652815c8a12f2  libBookName.so
+6303e1ca326da87ef8c294aee84c1c9e7d975c5cb413d5b2c1c6737b79083e86  libBookRegister.so
+baseline score=6 control=13
+registered score=7 control=13
+restored score=6 control=13
+
+APK ART: signed fixture contains byte-identical native libraries
+Enforcing
+Performing Streamed Install
+Success
+phase=baseline
+12-09 19:05:47.885  3716  3716 I HookBookJniLab: score=6 control=13 named_calls=1 wrapper_calls=0 uid=10210 class_loader=dalvik.system.PathClassLoader
+12-09 19:05:47.885  3716  3716 I HookBookJniLab: java_frame_lookup=app_class native_thread_lookup=app_class_missing bootstrap_control=found global_ref_call=13
+12-09 19:05:47.885  3716  3716 I HookBookJniLab: complete
+phase=registered
+12-09 19:05:48.016  3747  3747 I HookBookJniLab: score=7 control=13 named_calls=1 wrapper_calls=1 uid=10210 class_loader=dalvik.system.PathClassLoader
+12-09 19:05:48.016  3747  3747 I HookBookJniLab: java_frame_lookup=app_class native_thread_lookup=app_class_missing bootstrap_control=found global_ref_call=13
+12-09 19:05:48.016  3747  3747 I HookBookJniLab: complete
+phase=restored
+12-09 19:05:48.133  3778  3778 I HookBookJniLab: score=6 control=13 named_calls=1 wrapper_calls=0 uid=10210 class_loader=dalvik.system.PathClassLoader
+12-09 19:05:48.133  3778  3778 I HookBookJniLab: java_frame_lookup=app_class native_thread_lookup=app_class_missing bootstrap_control=found global_ref_call=13
+12-09 19:05:48.133  3778  3778 I HookBookJniLab: complete
+Fixture package removed

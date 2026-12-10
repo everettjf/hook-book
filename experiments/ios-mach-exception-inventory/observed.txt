@@ -1,0 +1,71 @@
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+arm64
+Xcode 27.2
+Build version 27B52
+27.2
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+lldb-2103.0.34.407
+Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+SIMULATOR_RUNTIME_VERSION=27.2
+SIMULATOR_RUNTIME_BUILD_VERSION=24B8117
+SIMULATOR_MODEL_IDENTIFIER=iPhone19,3
+target=arm64-apple-ios17.0-simulator scope=own-task-and-thread mask=EXC_MASK_BREAKPOINT optimization=-O0
+
+Baseline
+task status=0 returned=1 valid_breakpoint_ports=0
+thread status=0 returned=0 valid_breakpoint_ports=0
+first=7 second=9 control=13
+
+Debugger run
+(lldb) target create "<fixture-dir>/book-fixture"
+Current executable set to '<fixture-dir>/book-fixture' (arm64).
+(lldb) breakpoint set --name book_breakpoint_score
+Breakpoint 1: where = book-fixture`book_breakpoint_score + 8 at main.c:58:12, address = 0x0000000100000478
+(lldb) process attach --pid <pid>
+Process <pid> stopped
+* thread #1, stop reason = signal SIGSTOP
+       frame #0: 0x000000010244cb80 dyld`_dyld_start
+dyld`_dyld_start:
+->  0x10244cb80 <+0>:  mov    x0, sp
+    0x10244cb84 <+4>:  and    sp, x0, #0xfffffffffffffff0
+    0x10244cb88 <+8>:  mov    x29, #0x0                 ; =0
+    0x10244cb8c <+12>: mov    x30, #0x0                 ; =0
+Target 0: (book-fixture) stopped.
+(lldb) continue
+Process <pid> resuming
+Process <pid> stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+       frame #0: 0x00000001023fc478 book-fixture`book_breakpoint_score(value=3) at main.c:58:12
+   55   }
+   56
+   57   __attribute__((noinline)) int book_breakpoint_score(int value) {
+-> 58       return value * 2 + 1;
+                   ^
+   59   }
+   60
+   61   __attribute__((noinline)) static int local_control(int value) {
+Target 0: (book-fixture) stopped.
+(lldb) frame variable value
+(int) value = 3
+(lldb) breakpoint list 1
+1: name = 'book_breakpoint_score', locations = 1, resolved = 1, hit count = 1
+  1.1: where = book-fixture`book_breakpoint_score + 8 at main.c:58:12, address = 0x00000001023fc478, resolved, hit count = 1
+
+(lldb) breakpoint disable 1
+1 breakpoints disabled.
+(lldb) continue
+Process <pid> resuming
+Process <pid> exited with status = 0 (0x00000000)
+task status=0 returned=1 valid_breakpoint_ports=1
+thread status=0 returned=0 valid_breakpoint_ports=0
+first=7 second=9 control=13
+
+Fresh baseline
+task status=0 returned=1 valid_breakpoint_ports=0
+thread status=0 returned=0 valid_breakpoint_ports=0
+first=7 second=9 control=13

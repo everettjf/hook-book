@@ -1,0 +1,62 @@
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+Xcode 27.2
+Build version 27B52
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+
+sdk=macosx version=27.2 target=arm64-apple-macos12 optimization=-O1
+inspect-cache:
+Load command 10
+      cmd LC_BUILD_VERSION
+  cmdsize 32
+ platform MACOS
+    minos 12.0
+      sdk 27.2
+   ntools 1
+     tool LD
+  version 27106.1
+      0x0001  _CFGetTypeID  (from CoreFoundation)
+      0x000E  _getpid  (from libSystem)
+        __DATA_CONST    __got            0x100004008           bind  CoreFoundation/_CFGetTypeID
+        __DATA_CONST    __got            0x100004070           bind  libSystem/_getpid
+      cmd LC_DYLD_CHAINED_FIXUPS
+  cmdsize 16
+  dataoff 32768
+ datasize 400
+system image=/usr/lib/system/libsystem_kernel.dylib platform=1 cache_path=1 cache_header=1 stat=present
+import_and_lookup_address_agree=1 return_values_agree=1
+framework image=/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation platform=1 cache_path=1 cache_header=1 stat=absent
+fixture image=libBookCache.dylib platform=1 cache_path=0 cache_header=0 stat=present
+fixture result=6 loaded_before=0 loaded_during=1 dlclose=0 loaded_after=0 stat_after=present
+SIMULATOR_RUNTIME_VERSION=27.2
+SIMULATOR_RUNTIME_BUILD_VERSION=24B8117
+SIMULATOR_MODEL_IDENTIFIER=iPhone19,3
+
+sdk=iphonesimulator version=27.2 target=arm64-apple-ios17.0-simulator optimization=-O1
+inspect-cache:
+Load command 10
+      cmd LC_BUILD_VERSION
+  cmdsize 32
+ platform IOSSIMULATOR
+    minos 17.0
+      sdk 27.2
+   ntools 1
+     tool LD
+  version 27106.1
+      0x0001  _CFGetTypeID  (from CoreFoundation)
+      0x000E  _getpid  (from libSystem)
+        __DATA_CONST    __got            0x100004008           bind  CoreFoundation/_CFGetTypeID
+        __DATA_CONST    __got            0x100004070           bind  libSystem/_getpid
+      cmd LC_DYLD_CHAINED_FIXUPS
+  cmdsize 16
+  dataoff 32768
+ datasize 400
+system image=/usr/lib/system/libsystem_kernel.dylib platform=1 cache_path=1 cache_header=0 stat=present
+import_and_lookup_address_agree=1 return_values_agree=1
+framework image=/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.GoBoRl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation platform=7 cache_path=1 cache_header=1 stat=absent
+fixture image=libBookCache.dylib platform=7 cache_path=0 cache_header=0 stat=present
+fixture result=6 loaded_before=0 loaded_during=1 dlclose=0 loaded_after=0 stat_after=present

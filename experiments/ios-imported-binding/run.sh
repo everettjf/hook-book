@@ -46,3 +46,8 @@ for mode in -fixup_chains -no_fixup_chains; do
         rg -qx 'unmodified imported=6 local=13' baseline.txt
     fi
 done
+
+if test -n "${BOOK_SIMULATOR_ID:-}"; then
+    printf '\nLive binding inspection and classic rebinding\n'
+    sh "$fixture/run-rebind.sh"
+fi

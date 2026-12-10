@@ -1,0 +1,17 @@
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+arm64
+Xcode 27.2
+Build version 27B52
+27.2
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+SIMULATOR_RUNTIME_VERSION=27.2
+SIMULATOR_RUNTIME_BUILD_VERSION=24B8117
+SIMULATOR_MODEL_IDENTIFIER=iPhone19,3
+target=arm64-apple-ios17.0-simulator optimization=-O2
+class baseline=6 changed=7 sibling=6 restored=6 class_matches=1
+block baseline=6 changed=8 same_class=8 other_class=6 restored=6 calls=2 released=1

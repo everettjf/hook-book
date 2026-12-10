@@ -1,0 +1,17 @@
+Darwin arm64
+x86_64-w64-mingw32-gcc (GCC) 16.2.0
+GNU objdump (GNU Binutils) 2.47.20260726
+	00009320  <none>  00fa  CreateProcessW
+	00009388  <none>  0449  OpenProcess
+	00009330  <none>  0145  DuplicateHandle
+	00009370  <none>  02e3  GetProcessId
+	00009398  <none>  0564  SetPriorityClass
+	000093c8  <none>  0608  WaitForSingleObject
+wine-11.0
+Execution environment: Wine compatibility layer
+open_wide granted=0x00103200 same_child=1 wait=258 set_priority=1 error=0
+open_narrow granted=0x00101000 same_child=1 wait=258 set_priority=0 error=5
+duplicate_narrow granted=0x00101000 same_child=1 wait=258 set_priority=0 error=5
+duplicate_same granted=0x00103200 same_child=1 wait=258 set_priority=1 error=0
+existing_wide granted=0x00103200 same_child=1 wait=258 set_priority=1 error=0
+child_exit=23 handles_closed=1

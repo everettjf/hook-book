@@ -1,0 +1,19 @@
+Darwin arm64
+x86_64-w64-mingw32-gcc (GCC) 16.2.0
+GNU objdump (GNU Binutils) 2.47.20260726
+	000092f0  <none>  00fa  CreateProcessW
+	000092d8  <none>  0014  AddVectoredExceptionHandler
+	00009378  <none>  0604  WaitForDebugEvent
+	000092e8  <none>  00b1  ContinueDebugEvent
+	00009338  <none>  04a0  RaiseException
+wine-11.0
+Execution environment: Wine compatibility layer
+child mode=plain returned=2 callback_counts=1,2 removed=1
+parent mode=plain process_signaled=1 child_exit=0
+debug marker=1 first_chance=1 initial_thread=1 disposition=DBG_CONTINUE
+debug marker=2 first_chance=1 initial_thread=1 disposition=DBG_EXCEPTION_NOT_HANDLED
+child mode=debug returned=2 callback_counts=0,1 removed=1
+debug handled=1 passed=1 last_chance=0 exit_event=0
+parent mode=debug process_signaled=1 child_exit=0
+child mode=plain returned=2 callback_counts=1,2 removed=1
+parent mode=plain process_signaled=1 child_exit=0

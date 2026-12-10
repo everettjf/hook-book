@@ -1,0 +1,92 @@
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+arm64
+Xcode 27.2
+Build version 27B52
+27.2
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+Apple linker=27106.1
+
+layout=fixup_chains
+baseline:
+	@rpath/libBookProvider.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+interposed:
+	@rpath/libBookInterpose.dylib (compatibility version 0.0.0, current version 0.0.0)
+	@rpath/libBookProvider.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+  sectname __interpose
+   segname __DATA_CONST
+      addr 0x0000000000004000
+      size 0x0000000000000010
+    offset 16384
+     align 2^3 (8)
+    reloff 0
+    nreloc 0
+baseline: __DATA_CONST,__got bind libBookProvider/_book_score slot_offset=0x4010 stub_matches_fixup=1
+  0x100000794   adrp     x16, 4               ; 0x100004000
+  0x100000798   ldr      x16, [x16, #0x10]    ; _book_score@got
+  0x10000079C   br       x16
+interposed: __DATA_CONST,__got bind libBookProvider/_book_score slot_offset=0x4020 stub_matches_fixup=1
+  0x100000800   adrp     x16, 4               ; 0x100004000
+  0x100000804   ldr      x16, [x16, #0x20]    ; _book_score@got
+  0x100000808   br       x16
+libBookInterpose.dylib: __DATA_CONST,__got bind libBookProvider/_book_score slot_offset=0x4010 stub_matches_fixup=1
+  0x000000784   adrp     x16, 4               ; 0x4000
+  0x000000788   ldr      x16, [x16, #0x10]    ; _book_score@got
+  0x00000078C   br       x16
+before caller slot_offset=0x4010 target_image=libBookProvider.dylib exact_symbol=book_score
+after caller slot_offset=0x4010 target_image=libBookProvider.dylib exact_symbol=book_score
+baseline score=6 provider_control=6 provider_calls=1
+before caller slot_offset=0x4020 target_image=libBookInterpose.dylib exact_symbol=counted_score
+before interposer slot_offset=0x4010 target_image=libBookProvider.dylib exact_symbol=book_score
+after caller slot_offset=0x4020 target_image=libBookInterpose.dylib exact_symbol=counted_score
+after interposer slot_offset=0x4010 target_image=libBookProvider.dylib exact_symbol=book_score
+interposed score=7 provider_control=6 wrapper_calls=1 provider_calls=1
+before caller slot_offset=0x4010 target_image=libBookProvider.dylib exact_symbol=book_score
+after caller slot_offset=0x4010 target_image=libBookProvider.dylib exact_symbol=book_score
+baseline score=6 provider_control=6 provider_calls=1
+
+layout=no_fixup_chains
+baseline:
+	@rpath/libBookProvider.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+interposed:
+	@rpath/libBookInterpose.dylib (compatibility version 0.0.0, current version 0.0.0)
+	@rpath/libBookProvider.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+  sectname __interpose
+   segname __DATA_CONST
+      addr 0x0000000000004000
+      size 0x0000000000000010
+    offset 16384
+     align 2^3 (8)
+    reloff 0
+    nreloc 0
+baseline: __DATA,__la_symbol_ptr lazy-bind libBookProvider/_book_score slot_offset=0x8010 stub_matches_fixup=1
+  0x1000008EC   adrp     x16, 8               ; 0x100008000
+  0x1000008F0   ldr      x16, [x16, #0x10]
+  0x1000008F4   br       x16
+interposed: __DATA,__la_symbol_ptr lazy-bind libBookProvider/_book_score slot_offset=0x8018 stub_matches_fixup=1
+  0x100000958   adrp     x16, 8               ; 0x100008000
+  0x10000095C   ldr      x16, [x16, #0x18]
+  0x100000960   br       x16
+libBookInterpose.dylib: __DATA,__la_symbol_ptr lazy-bind libBookProvider/_book_score slot_offset=0x8000 stub_matches_fixup=1
+  0x000000894   adrp     x16, 8               ; 0x8000
+  0x000000898   ldr      x16, [x16]
+  0x00000089C   br       x16
+before caller slot_offset=0x8010 target_image=libBookProvider.dylib exact_symbol=book_score
+after caller slot_offset=0x8010 target_image=libBookProvider.dylib exact_symbol=book_score
+baseline score=6 provider_control=6 provider_calls=1
+before caller slot_offset=0x8018 target_image=libBookInterpose.dylib exact_symbol=counted_score
+before interposer slot_offset=0x8000 target_image=libBookProvider.dylib exact_symbol=book_score
+after caller slot_offset=0x8018 target_image=libBookInterpose.dylib exact_symbol=counted_score
+after interposer slot_offset=0x8000 target_image=libBookProvider.dylib exact_symbol=book_score
+interposed score=7 provider_control=6 wrapper_calls=1 provider_calls=1
+before caller slot_offset=0x8010 target_image=libBookProvider.dylib exact_symbol=book_score
+after caller slot_offset=0x8010 target_image=libBookProvider.dylib exact_symbol=book_score
+baseline score=6 provider_control=6 provider_calls=1

@@ -1,0 +1,267 @@
+Darwin arm64
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+Homebrew LLD 23.1.2
+Homebrew LLVM version 23.1.2
+  Optimized build.
+
+target=i686-pc-windows-msvc mode=baseline
+
+File: layout.dll
+Format: COFF-i386
+Arch: i386
+AddressSize: 32bit
+Export {
+  Ordinal: 1
+  Name: book_score
+  RVA: 0x1010
+}
+Export {
+  Ordinal: 2
+  Name: book_short
+  RVA: 0x1000
+}
+
+layout.dll:	file format coff-i386
+
+Disassembly of section .text:
+
+10001000 <book_short>:
+10001000: c3                           	retl
+10001001: 66 66 66 66 66 66 2e 0f 1f 84 00 00 00 00 00 	nopw	%cs:(%eax,%eax)
+
+10001010 <book_score>:
+10001010: 8b 44 24 04                  	movl	0x4(%esp), %eax
+10001014: 01 c0                        	addl	%eax, %eax
+10001016: c3                           	retl
+
+target=i686-pc-windows-msvc mode=prepared
+
+File: layout.dll
+Format: COFF-i386
+Arch: i386
+AddressSize: 32bit
+Export {
+  Ordinal: 1
+  Name: book_score
+  RVA: 0x1020
+}
+Export {
+  Ordinal: 2
+  Name: book_short
+  RVA: 0x1010
+}
+
+layout.dll:	file format coff-i386
+
+Disassembly of section .text:
+
+10001000 <.text>:
+10001000: cc                           	int3
+10001001: cc                           	int3
+10001002: cc                           	int3
+10001003: cc                           	int3
+10001004: cc                           	int3
+10001005: cc                           	int3
+10001006: cc                           	int3
+10001007: cc                           	int3
+10001008: cc                           	int3
+10001009: cc                           	int3
+1000100a: cc                           	int3
+1000100b: cc                           	int3
+1000100c: cc                           	int3
+1000100d: cc                           	int3
+1000100e: cc                           	int3
+1000100f: cc                           	int3
+
+10001010 <book_short>:
+10001010: 66 90                        	nop
+10001012: c3                           	retl
+10001013: 66 66 66 66 2e 0f 1f 84 00 00 00 00 00       	nopw	%cs:(%eax,%eax)
+
+10001020 <book_score>:
+10001020: 8b 44 24 04                  	movl	0x4(%esp), %eax
+10001024: 01 c0                        	addl	%eax, %eax
+10001026: c3                           	retl
+
+target=x86_64-pc-windows-msvc mode=baseline
+
+File: layout.dll
+Format: COFF-x86-64
+Arch: x86_64
+AddressSize: 64bit
+Export {
+  Ordinal: 1
+  Name: book_score
+  RVA: 0x1010
+}
+Export {
+  Ordinal: 2
+  Name: book_short
+  RVA: 0x1000
+}
+
+layout.dll:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000180001000 <book_short>:
+180001000: c3                          	retq
+180001001: 66 66 66 66 66 66 2e 0f 1f 84 00 00 00 00 00	nopw	%cs:(%rax,%rax)
+
+0000000180001010 <book_score>:
+180001010: 8d 04 09                    	leal	(%rcx,%rcx), %eax
+180001013: c3                          	retq
+
+target=x86_64-pc-windows-msvc mode=prepared
+
+File: layout.dll
+Format: COFF-x86-64
+Arch: x86_64
+AddressSize: 64bit
+Export {
+  Ordinal: 1
+  Name: book_score
+  RVA: 0x1020
+}
+Export {
+  Ordinal: 2
+  Name: book_short
+  RVA: 0x1010
+}
+
+layout.dll:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000180001000 <.text>:
+180001000: cc                          	int3
+180001001: cc                          	int3
+180001002: cc                          	int3
+180001003: cc                          	int3
+180001004: cc                          	int3
+180001005: cc                          	int3
+180001006: cc                          	int3
+180001007: cc                          	int3
+180001008: cc                          	int3
+180001009: cc                          	int3
+18000100a: cc                          	int3
+18000100b: cc                          	int3
+18000100c: cc                          	int3
+18000100d: cc                          	int3
+18000100e: cc                          	int3
+18000100f: cc                          	int3
+
+0000000180001010 <book_short>:
+180001010: 66 90                       	nop
+180001012: c3                          	retq
+180001013: 66 66 66 66 2e 0f 1f 84 00 00 00 00 00      	nopw	%cs:(%rax,%rax)
+
+0000000180001020 <book_score>:
+180001020: 8d 04 09                    	leal	(%rcx,%rcx), %eax
+180001023: c3                          	retq
+Verified baseline return and prepared entry nop for both architectures.
+
+ARM64 target=aarch64-pc-windows-msvc
+
+Object grouping=grouped
+book_short     Section: .text (1)
+book_score     Section: .text (1)
+      Kind: S_COMPILE3 (0x113C)
+        HotPatch (0x4000)
+
+Object grouping=compiler-flag
+book_short     Section: .text (1)
+book_score     Section: .text (1)
+      Kind: S_COMPILE3 (0x113C)
+        HotPatch (0x4000)
+
+Object grouping=split
+book_short     Section: .text (4)
+book_score     Section: .text (5)
+      Kind: S_COMPILE3 (0x113C)
+        HotPatch (0x4000)
+lld-link: error: /functionpadmin: invalid argument for this machine:
+
+input=grouped /functionpadmin=0
+book_short_rva=0x1000 book_score_rva=0x1004
+Disassembly of section .text:
+0000000180001000 <book_short>:
+180001000: d65f03c0    	ret
+0000000180001004 <book_score>:
+180001004: 531f7800    	lsl	w0, w0, #1
+180001008: d65f03c0    	ret
+
+input=compiler-flag /functionpadmin=0
+book_short_rva=0x1000 book_score_rva=0x1004
+Disassembly of section .text:
+0000000180001000 <book_short>:
+180001000: d65f03c0    	ret
+0000000180001004 <book_score>:
+180001004: 531f7800    	lsl	w0, w0, #1
+180001008: d65f03c0    	ret
+
+input=grouped /functionpadmin=16
+book_short_rva=0x1010 book_score_rva=0x1014
+Disassembly of section .text:
+0000000180001000 <.text>:
+180001000: 00000000    	udf	#0x0
+180001004: 00000000    	udf	#0x0
+180001008: 00000000    	udf	#0x0
+18000100c: 00000000    	udf	#0x0
+0000000180001010 <book_short>:
+180001010: d65f03c0    	ret
+0000000180001014 <book_score>:
+180001014: 531f7800    	lsl	w0, w0, #1
+180001018: d65f03c0    	ret
+
+input=split /functionpadmin=0
+book_short_rva=0x1000 book_score_rva=0x1004
+Disassembly of section .text:
+0000000180001000 <book_short>:
+180001000: d65f03c0    	ret
+0000000180001004 <book_score>:
+180001004: 531f7800    	lsl	w0, w0, #1
+180001008: d65f03c0    	ret
+
+input=split /functionpadmin=8
+book_short_rva=0x1010 book_score_rva=0x101C
+Disassembly of section .text:
+0000000180001000 <.text>:
+180001000: 00000000    	udf	#0x0
+180001004: 00000000    	udf	#0x0
+180001008: 00000000    	udf	#0x0
+18000100c: 00000000    	udf	#0x0
+0000000180001010 <book_short>:
+180001010: d65f03c0    	ret
+180001014: 00000000    	udf	#0x0
+180001018: 00000000    	udf	#0x0
+000000018000101c <book_score>:
+18000101c: 531f7800    	lsl	w0, w0, #1
+180001020: d65f03c0    	ret
+
+input=split /functionpadmin=16
+book_short_rva=0x1020 book_score_rva=0x1034
+Disassembly of section .text:
+0000000180001000 <.text>:
+180001000: 00000000    	udf	#0x0
+180001004: 00000000    	udf	#0x0
+180001008: 00000000    	udf	#0x0
+18000100c: 00000000    	udf	#0x0
+180001010: 00000000    	udf	#0x0
+180001014: 00000000    	udf	#0x0
+180001018: 00000000    	udf	#0x0
+18000101c: 00000000    	udf	#0x0
+0000000180001020 <book_short>:
+180001020: d65f03c0    	ret
+180001024: 00000000    	udf	#0x0
+180001028: 00000000    	udf	#0x0
+18000102c: 00000000    	udf	#0x0
+180001030: 00000000    	udf	#0x0
+0000000180001034 <book_score>:
+180001034: 531f7800    	lsl	w0, w0, #1
+180001038: d65f03c0    	ret
+
+Verified ARM64 unchanged entry instructions and input-section-dependent padding.

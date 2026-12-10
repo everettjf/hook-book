@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 : "${ANDROID_HOME:?Set ANDROID_HOME}"
-: "${JAVA_HOME:?Set JAVA_HOME to a JDK 21 installation}"
+: "${JAVA_HOME:?Set JAVA_HOME to a supported JDK installation}"
 : "${ANDROID_SERIAL:?Set ANDROID_SERIAL to a dedicated API 35 arm64 emulator}"
 fixture=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 scratch=$(mktemp -d)
@@ -21,6 +21,7 @@ cd "$scratch"
 printf 'Android SDK=%s ABI=%s\n' "$("$adb" shell getprop ro.build.version.sdk)" "$("$adb" shell getprop ro.product.cpu.abi)"
 "$adb" shell getprop ro.build.fingerprint
 "$adb" shell pm list packages --apex-only --show-versioncode | rg '\.art versionCode:'
+"$ANDROID_HOME/emulator/emulator" -version | sed -n '1p'
 printf 'build-tools=35.0.1 ndk=29.0.14206865\n'
 "$JAVA_HOME/bin/javac" -version
 "$clang" --version
@@ -59,13 +60,24 @@ MANIFEST
     done
     rg "$tag:" log.txt | sed "s/$tag/HookBookArtLab/g"
     rg -q 'baseline result=6 events=0' log.txt
+    rg -q 'baseline original_exception=true events=0' log.txt
     if test "$debug" = true; then
         rg -q 'observed-target result=6 events=1' log.txt
         rg -q 'observed-sibling result=13 events=1' log.txt
         rg -q 'event-restored result=6 events=1' log.txt
+        rg -q 'scoped-normal normal_exits=1 exceptional_exits=0 last_normal_return=6' log.txt
+        rg -q 'scoped-original-exception original_exception=true events=3' log.txt
+        rg -q 'scoped-exception normal_exits=1 exceptional_exits=1 last_normal_return=6' log.txt
+        rg -q 'unsubscribed-worker result=6 events=3' log.txt
+        rg -q 'unsubscribed-worker normal_exits=1 exceptional_exits=1 last_normal_return=6' log.txt
+        rg -q 'scoped-restored result=6 events=3' log.txt
+        rg -q 'scoped-restored original_exception=true events=3' log.txt
+        rg -q 'scoped-restored normal_exits=1 exceptional_exits=1 last_normal_return=6' log.txt
         rg -q "$tag: complete" log.txt
     else
         rg -q 'attachment denied for non-debuggable control' log.txt
     fi
     "$adb" uninstall org.hookbook.artlab
 done
+test -z "$("$adb" shell pm list packages org.hookbook.artlab)"
+printf 'Fixture package absent after both runs\n'

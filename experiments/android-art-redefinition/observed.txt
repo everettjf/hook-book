@@ -1,0 +1,85 @@
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+package:com.google.android.art versionCode:350820300
+Build tools 35.0.1; NDK 29.0.14206865; DEX minimum API 28
+javac 21.0.12.1
+Android (13989888, +pgo, -bolt, +lto, -mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Target: aarch64-unknown-linux-android28
+Thread model: posix
+InstalledDir: <ANDROID_HOME>/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/bin
+7db22780b90267c994f95826f935db69d61efad2ccf27aa258faee53acd7e5ac  assets/original.dex
+41a3959d1b89d54974c386ebf9c93f2ec92f25805d9a6e000fc74899427eb2b7  assets/replacement.dex
+Performing Streamed Install
+Success
+12-09 17:58:45.476  4515  4535 I HookBookRedefLab: baseline=6
+12-09 17:58:45.812  4515  4535 I HookBookRedefLab: replacement=7
+12-09 17:58:45.812  4515  4535 I HookBookRedefLab: sibling=13
+12-09 17:58:45.812  4515  4535 I HookBookRedefLab: old_frame=6
+12-09 17:58:45.812  4515  4535 I HookBookRedefLab: new_frame=7
+12-09 17:58:45.813  4515  4535 I HookBookRedefLab: restored=6
+12-09 17:58:45.813  4515  4535 I HookBookRedefLab: restored_frame=6
+12-09 17:58:45.813  4515  4535 I HookBookRedefLab: complete
+
+Separate compiler filter controls (BOOK_ART_FILTERS=1)
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+package:com.google.android.art versionCode:350820300
+Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+Build tools 35.0.1; NDK 29.0.14206865; DEX minimum API 28
+javac 27.0.1.0.3
+Android (13989888, +pgo, -bolt, +lto, -mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Target: aarch64-unknown-linux-android28
+Thread model: posix
+InstalledDir: <ANDROID_HOME>/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/bin
+7db22780b90267c994f95826f935db69d61efad2ccf27aa258faee53acd7e5ac  assets/original.dex
+41a3959d1b89d54974c386ebf9c93f2ec92f25805d9a6e000fc74899427eb2b7  assets/replacement.dex
+Performing Streamed Install
+Success
+
+Debuggable APK: requested compiler filter verify
+[org.hookbook.redeflab]
+DexContainerFileDexoptResult{dexContainerFile=<fixture-apk>, primaryAbi=true, abi=arm64-v8a, actualCompilerFilter=verify, status=PERFORMED, dex2oatWallTimeMillis=80, dex2oatCpuTimeMillis=20, sizeBytes=74136, sizeBeforeBytes=0, extendedStatusFlags=[]}
+Final Status: PERFORMED
+12-09 18:59:46.156  4084  4102 I HookBookRedefLab: baseline=6
+12-09 18:59:46.219  4084  4102 I HookBookRedefLab: base_odex_executable_before_agent=false
+12-09 18:59:46.461  4084  4102 I HookBookRedefLab: replacement=7
+12-09 18:59:46.461  4084  4102 I HookBookRedefLab: sibling=13
+12-09 18:59:46.462  4084  4102 I HookBookRedefLab: old_frame=6
+12-09 18:59:46.462  4084  4102 I HookBookRedefLab: new_frame=7
+12-09 18:59:46.464  4084  4102 I HookBookRedefLab: restored=6
+12-09 18:59:46.464  4084  4102 I HookBookRedefLab: restored_frame=6
+12-09 18:59:46.464  4084  4102 I HookBookRedefLab: same_class_and_loader=true
+12-09 18:59:46.464  4084  4102 I HookBookRedefLab: complete
+
+Debuggable APK: requested compiler filter speed
+[org.hookbook.redeflab]
+DexContainerFileDexoptResult{dexContainerFile=<fixture-apk>, primaryAbi=true, abi=arm64-v8a, actualCompilerFilter=verify, status=PERFORMED, dex2oatWallTimeMillis=73, dex2oatCpuTimeMillis=10, sizeBytes=74136, sizeBeforeBytes=74136, extendedStatusFlags=[]}
+Final Status: PERFORMED
+12-09 18:59:47.518  4161  4178 I HookBookRedefLab: baseline=6
+12-09 18:59:47.567  4161  4178 I HookBookRedefLab: base_odex_executable_before_agent=false
+12-09 18:59:47.797  4161  4178 I HookBookRedefLab: replacement=7
+12-09 18:59:47.797  4161  4178 I HookBookRedefLab: sibling=13
+12-09 18:59:47.797  4161  4178 I HookBookRedefLab: old_frame=6
+12-09 18:59:47.797  4161  4178 I HookBookRedefLab: new_frame=7
+12-09 18:59:47.798  4161  4178 I HookBookRedefLab: restored=6
+12-09 18:59:47.798  4161  4178 I HookBookRedefLab: restored_frame=6
+12-09 18:59:47.798  4161  4178 I HookBookRedefLab: same_class_and_loader=true
+12-09 18:59:47.798  4161  4178 I HookBookRedefLab: complete
+Both APKs contain identical classes.dex: 2b6b0bfe921121ff42dfad500188727c55cbc7de6b753ba54c791f6a626bb264  classes.dex
+Performing Streamed Install
+Success
+
+Non-debuggable APK: requested compiler filter speed
+[org.hookbook.redeflab]
+DexContainerFileDexoptResult{dexContainerFile=<fixture-apk>, primaryAbi=true, abi=arm64-v8a, actualCompilerFilter=speed, status=PERFORMED, dex2oatWallTimeMillis=66, dex2oatCpuTimeMillis=10, sizeBytes=107912, sizeBeforeBytes=74136, extendedStatusFlags=[]}
+Final Status: PERFORMED
+  1: int org.hookbook.redeflab.Score.active(int) (dex_method_idx=69)
+    CODE: (code_offset=0x00005f80 size=140)...
+  2: int org.hookbook.redeflab.Score.sibling(int) (dex_method_idx=70)
+    CODE: (code_offset=0x00006010 size=8)...
+  3: int org.hookbook.redeflab.Score.value(int) (dex_method_idx=71)
+    CODE: (code_offset=0x00006020 size=8)...
+12-09 18:59:49.370  4267  4282 I HookBookRedefLab: baseline=6
+12-09 18:59:49.371  4267  4282 I HookBookRedefLab: base_odex_executable_before_agent=true
+12-09 18:59:49.371  4267  4282 I HookBookRedefLab: agent_attach=denied
+12-09 18:59:49.371  4267  4282 I HookBookRedefLab: control_after_denial=6
+12-09 18:59:49.371  4267  4282 I HookBookRedefLab: complete
+Fixture package removed

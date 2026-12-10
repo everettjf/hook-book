@@ -1,0 +1,11 @@
+Darwin arm64
+x86_64-w64-mingw32-g++ (GCC) 16.2.0
+GNU objdump (GNU Binutils) 2.47.20260726
+	0002b8c0  <none>  0055  CoInitializeEx
+	0002b8c8  <none>  0084  CoUninitialize
+wine-11.0
+Execution environment: Wine compatibility layer
+apartment=STA deployment=in-process
+baseline=6 wrapped=6 direct=6 control=13 after_release=6
+canonical_identity=1 distinct_provider=1 unsupported=1 error_preserved=1
+provider_calls=5 wrapper_calls=2 wrapper_destroyed=1 provider_destroyed=1

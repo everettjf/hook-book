@@ -1,0 +1,48 @@
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+Enforcing
+shell_control=/system/lib64/libgui.so present
+package:com.google.android.art versionCode:350820300
+ABI=arm64-v8a targetSdk=35 NDK=29.0.14206865 build-tools=35.0.1
+javac 25.0.4
+Android (13989888, +pgo, -bolt, +lto, -mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Target: aarch64-unknown-linux-android28
+Thread model: posix
+InstalledDir: <ANDROID_HOME>/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/bin
+  0x0000000000000001 (NEEDED)          Shared library: [libBookNamespaceProvider.so]
+  0x000000000000001e (FLAGS)           BIND_NOW
+  GNU_RELRO      0x000e20 0x0000000000004e20 0x0000000000004e20 0x000210 0x0011e0 R   0x1
+0000000000005010  0000000b00000402 R_AARCH64_JUMP_SLOT    0000000000000000 book_namespace_score + 0
+25889a08400b52c77d7ba0e54058499550a4ccc094a783ddccd5f53eef9ded7b  lib/arm64-v8a/libBookNamespaceCaller.so
+4672a8369bb8a0874e1d4f31aa1ed9f5846e0b0b0d05f34b2cff74af1eb07c65  provider-0.so
+7cc5b952efafc824e8710435160ef16a31bcebf69f0bd01a252ebb6437c62388  provider-1.so
+
+phase=baseline
+Performing Streamed Install
+Success
+12-09 18:32:27.067  4760  4760 I HookBookNamespaceLab: imported=6 control=13 resolved_lookup_matches_slot=1 slot_permissions=r--p
+12-09 18:32:27.067  4760  4760 I HookBookNamespaceLab: provider=<app-install>/lib/arm64/libBookNamespaceProvider.so
+12-09 18:32:27.067  4760  4760 I HookBookNamespaceLab: public=admitted
+12-09 18:32:27.067  4760  4760 I HookBookNamespaceLab: private=dlopen failed: library "/system/lib64/libgui.so" needed or dlopened by "<app-install>/lib/arm64/libBookNamespaceCaller.so" is not accessible for the namespace "clns-7"
+12-09 18:32:27.067  4760  4760 I HookBookNamespaceLab: missing=dlopen failed: library "libHookBookNamespaceMissing.so" not found
+12-09 18:32:27.067  4760  4760 I HookBookNamespaceLab: complete
+
+phase=alternate
+Performing Streamed Install
+Success
+12-09 18:32:27.858  4852  4852 I HookBookNamespaceLab: imported=7 control=13 resolved_lookup_matches_slot=1 slot_permissions=r--p
+12-09 18:32:27.858  4852  4852 I HookBookNamespaceLab: provider=<app-install>/lib/arm64/libBookNamespaceProvider.so
+12-09 18:32:27.858  4852  4852 I HookBookNamespaceLab: public=admitted
+12-09 18:32:27.858  4852  4852 I HookBookNamespaceLab: private=dlopen failed: library "/system/lib64/libgui.so" needed or dlopened by "<app-install>/lib/arm64/libBookNamespaceCaller.so" is not accessible for the namespace "clns-7"
+12-09 18:32:27.858  4852  4852 I HookBookNamespaceLab: missing=dlopen failed: library "libHookBookNamespaceMissing.so" not found
+12-09 18:32:27.858  4852  4852 I HookBookNamespaceLab: complete
+
+phase=restored
+Performing Streamed Install
+Success
+12-09 18:32:28.725  4926  4926 I HookBookNamespaceLab: imported=6 control=13 resolved_lookup_matches_slot=1 slot_permissions=r--p
+12-09 18:32:28.725  4926  4926 I HookBookNamespaceLab: provider=<app-install>/lib/arm64/libBookNamespaceProvider.so
+12-09 18:32:28.725  4926  4926 I HookBookNamespaceLab: public=admitted
+12-09 18:32:28.725  4926  4926 I HookBookNamespaceLab: private=dlopen failed: library "/system/lib64/libgui.so" needed or dlopened by "<app-install>/lib/arm64/libBookNamespaceCaller.so" is not accessible for the namespace "clns-7"
+12-09 18:32:28.725  4926  4926 I HookBookNamespaceLab: missing=dlopen failed: library "libHookBookNamespaceMissing.so" not found
+12-09 18:32:28.725  4926  4926 I HookBookNamespaceLab: complete
+Fixture package removed after all three runs

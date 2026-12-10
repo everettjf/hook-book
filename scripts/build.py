@@ -2,6 +2,7 @@
 import copy
 import datetime
 from html import escape
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import posixpath
@@ -13,7 +14,9 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
 BOOK = json.loads((ROOT / "catalog/book.json").read_text())
-PAGES = BOOK["pages"]
+SECTIONS = {**BOOK["reading"], **BOOK["reference"]}
+READING = [page for section in BOOK["reading"].values() for page in section]
+PAGES = ["index", *(page for section in SECTIONS.values() for page in section)]
 FIELDS = {
     "platform": "Platform", "mechanism": "Mechanism", "architecture": "Architecture",
     "permission": "Permission", "version": "Version", "research": "Research status",
@@ -21,9 +24,160 @@ FIELDS = {
 }
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 EVIDENCE = {
-    "macos-objc-imp": "restored value=6",
-    "ios-imported-binding": "LC_DYLD_INFO_ONLY",
-    "android-art-method": "attachment denied for non-debuggable control",
+    "linux-dbi-lackey": "Application results and selected data stores verified.",
+    "android-static-dex": "input=3 score=7 sibling=13",
+    "android-apk-namespace": "imported=7 control=13 resolved_lookup_matches_slot=1 slot_permissions=r--p",
+    "macos-library-validation": "mapping process and mapped file (non-platform) have different Team IDs",
+    "apple-networkextension-surfaces": "compiler: 'NEURLFilterManager' is only available in macOS 26.0 or newer",
+    "apple-shared-cache": "platform=1 cache_path=1 cache_header=0 stat=present",
+    "windows-delay-load": "unload_result=0 loaded=1 restored=0",
+    "windows-object-handle-controls": (
+        "open_narrow granted=0x00101000 same_child=1 wait=258 set_priority=0 error=5",
+        "duplicate_narrow granted=0x00101000 same_child=1 wait=258 set_priority=0 error=5",
+        "duplicate_same granted=0x00103200 same_child=1 wait=258 set_priority=1 error=0",
+        "existing_wide granted=0x00103200 same_child=1 wait=258 set_priority=1 error=0",
+        "child_exit=23 handles_closed=1",
+    ),
+    "windows-com-dispatch": "provider_calls=5 wrapper_calls=2 wrapper_destroyed=1 provider_destroyed=1",
+    "windows-cfg-artifact": (
+        "object=guarded gfids_section=1 guard_dispatch_relocation=1",
+        "neither: header_guard=0 guard_flags=0x0 fid_count=0 indirect=register_rax",
+        "compiler_only: header_guard=0 guard_flags=0x100 fid_count=0 indirect=guard_dispatch_cell",
+        "linker_only: header_guard=1 guard_flags=0x10500 fid_count=5 indirect=register_rax",
+        "both: header_guard=1 guard_flags=0x10500 fid_count=4 indirect=guard_dispatch_cell",
+    ),
+    "windows-x64-unwind": (
+        "0x05: ALLOC_SMALL size=32",
+        "0x01: PUSH_NONVOL reg=RBX",
+        "after_push caller_ip=1 caller_sp=1 rbx=1",
+        "epilog caller_ip=1 caller_sp=1 rbx=1",
+        "in_image_gap registration=success lookup=absent",
+        "private_sample lookup: before=absent registered=present removed=absent",
+    ),
+    "windows-entry-detour": "entry_changed=1 entry_restored=1",
+    "windows-hotpatch-layout": (
+        "Verified baseline return and prepared entry nop for both architectures.",
+        "Verified ARM64 unchanged entry instructions and input-section-dependent padding.",
+    ),
+    "windows-veh": "observer=0,1,1 completed=3",
+    "windows-debug-events": "child mode=debug returned=2 callback_counts=0,1 removed=1",
+    "windows-etw": (
+        "trace_file_present=0",
+        "open_trace_status=5",
+        "provider_notifications enabled=0 disabled=0",
+        "readable_non_etl file_readable=1 open_trace_status=5",
+        "wine_stub EtwEventWrite messages=3",
+        "wine_stub OpenTraceW messages=1",
+        "fixture_exit=7",
+    ),
+    "macos-app-signposts": (
+        "baseline: signpost=false first=6 second=10, raw_events=0, modeled_intervals=0",
+        "enabled: signpost=true first=6 second=10, raw_events=5, modeled_intervals=2",
+        "restored: signpost=false first=6 second=10, raw_events=0, modeled_intervals=0",
+    ),
+    "macos-event-observation": (
+        "Quartz inventory status=0",
+        "phase=local_enabled route=appkit-queue tap=0 app=1 monitor=1",
+    ),
+    "android-art-redefinition": "control_after_denial=6",
+    "clr-jit-boundary": "Observed one surviving call instruction and one single-block inlinee.",
+    "windows-message-hooks": "retrieved=1 first=1 second=1 unhooked=1 restored=1",
+    "windows-window-subclass": "baseline=6 wrapped=7 sibling=6 control=13 restored=6 base=4 callback=1",
+    "windows-pe-binding": "Forwarded import and direct local control verified (process exit 0).",
+    "macos-objc-forwarding": "redirects=1 invocations=1",
+    "macos-breakpoint": "stop reason = breakpoint 1.1",
+    "apple-mach-exception-delivery": "restored=7 breakpoint_ports=0 received=1",
+    "macos-dyld-interposition": (
+        "layout=fixup_chains",
+        "layout=no_fixup_chains",
+        "__DATA_CONST,__got bind libBookProvider/_book_score",
+        "__DATA,__la_symbol_ptr lazy-bind libBookProvider/_book_score",
+        "target_image=libBookInterpose.dylib exact_symbol=counted_score",
+        "wrapper_calls=1 provider_calls=1",
+    ),
+    "macos-objc-imp": (
+        "restored value=6",
+        "Objc message: _objc_msgSendSuper2",
+        "inheritance baseline lookup=shared_base_record",
+        "inheritance local_override base=7 left=8 child=8 right=7 override=43 super=7",
+        "inheritance recovery values_restored=1 own_left=1 child_uses_left_record=1",
+    ),
+    "ios-swift-dispatch": (
+        "unoptimized generic=indirect_witness distinct_native_entry=1",
+        "optimized generic=specialized_arithmetic shared_native_address=",
+        "stub for: _swift_getFunctionReplacement",
+        "stub for: _swift_getOrigOfReplaceable",
+        "dynamic=7 original=1 replacement=1",
+    ),
+    "ios-object-dispatch": "calls=2 released=1",
+    "ios-signing-artifacts": (
+        "Host platform=IOS arch=arm64",
+        "Host platform=IOSSIMULATOR arch=arm64",
+        "host_profile=absent extension_profile=absent",
+        "Claimed.app signed_get_task_allow=true same_info_plist=1 same_text=1 different_cdhash=1",
+        "Action.appex changed_nested_plist=detected",
+        "Changed.app changed_nested_plist=detected",
+        "original_nested_plist_restored=1",
+    ),
+    "ios-app-extension": (
+        "NSExtension.NSExtensionPointIdentifier=com.apple.ui-services",
+        "Unselected action: sheet dismissed (1)",
+        "Completed action: nonce and distinct extension PID verified (2)",
+        "Cancelled action: returned to activity sheet without completion (1)",
+        "Fixture and test runner removed",
+    ),
+    "ios-mach-exception-inventory": "stop reason = breakpoint 1.1",
+    "ios-imported-binding": (
+        "restored=6 slot=provider wrapper_calls=1 provider_calls=4",
+        "Verified offline device targets: arm64 ordinary bind, arm64e authenticated bind",
+    ),
+    "android-method-tracing": (
+        "trace_version=3 clock=dual record_bytes=14 vm=art pid_matches=1 overflow=false",
+        "exceptionalExit:unwind catchFixtureException:return",
+        "outside trace: beforeTrace=0 afterTrace=0",
+        "Fixture package absent after run",
+    ),
+    "android-art-method": (
+        "observed-target result=6 events=1",
+        "scoped-exception normal_exits=1 exceptional_exits=1 last_normal_return=6",
+        "unsubscribed-worker result=6 events=3",
+        "scoped-restored original_exception=true events=3",
+        "attachment denied for non-debuggable control",
+        "Fixture package absent after both runs",
+    ),
+    "android-ebpf-counter": (
+        "map_create_error=13",
+        "CONFIG_BPF_SYSCALL=y",
+        "loaded_unattached count=0",
+        "attached_owned_gettid count=1",
+        "attached_owned_getpid count=1",
+        "attached_other_tgid_gettid count=1",
+        "detached_owned_gettid count=1",
+        "fixture_file_removed=1 adb_shell_restored=1",
+    ),
+    "android-tracefs-uprobes": (
+        "CONFIG_UPROBE_EVENTS=y",
+        "identical_copy=1 separate_inode=1",
+        "matched_entry=1 matched_return=1 other_probe_records=0",
+        "disabled_records=0 removed_records=0 probes_deleted=1 instance_removed=1",
+        "fixture_files_removed=1",
+    ),
+    "android-kernel-observation": "sched_switch:",
+    "android-ptrace-signals": "tracee mode=traced tracer_before=parent tracer_after=none signal_counts=0,1,2",
+    "apple-hypervisor-exits": (
+        "without_entitlement vm_create=0xfae94007",
+        "protected ec=0x24",
+        "protected_neighbor ec=0x24",
+        "resumed_neighbor ec=0x16",
+        "rerun_original ec=0x16",
+        "teardown_complete=1 vm_recreated=1",
+    ),
+    "qemu-observation": "guest_pc=0x7c40 translated=1 executed=2",
+    "android-class-loading": "distinct_loaders=true",
+    "android-app-trace": "restored: enabled=false result=6 control=8",
+    "android-elf-binding": "restored score=6 control=13",
+    "android-jni-binding": "native_thread_lookup=app_class_missing bootstrap_control=found global_ref_call=13",
+    "android-binder-boundary": "Correlated oneway kernel events: local=0 remote_submission=1 remote_receipt=1",
 }
 
 
@@ -82,8 +236,9 @@ def walk(value):
 
 
 def validate_catalog():
-    require(PAGES[0] == "index" and len(set(map(filename, PAGES))) == len(PAGES),
-            "Pages need an index and unique output names")
+    require(len(SECTIONS) == len(BOOK["reading"]) + len(BOOK["reference"]),
+            "Reading and reference section names must be distinct")
+    require(len(set(map(filename, PAGES))) == len(PAGES), "Pages need unique output names")
     actual = {str(path.relative_to(ROOT / "docs").with_suffix("")) for path in
               (ROOT / "docs").rglob("*.md")}
     require(set(PAGES) == actual, f"Catalog pages differ from docs: {set(PAGES) ^ actual}")
@@ -121,12 +276,19 @@ def read_page(page):
         if node["t"] == "CodeBlock" and "evidence" in node["c"][0][1]:
             key = dict(node["c"][0][2])["file"]
             evidence = (ROOT / "experiments" / key / "observed.txt").read_text()
-            require(EVIDENCE[key] in evidence, f"Incomplete evidence: {key}")
+            markers = EVIDENCE[key]
+            if isinstance(markers, str):
+                markers = (markers,)
+            require(all(marker in evidence for marker in markers), f"Incomplete evidence: {key}")
             node["c"] = [["", ["text"], []], evidence.rstrip()]
     headings = [node["c"] for node in walk(parsed) if node["t"] == "Header"]
     require(sum(heading[0] == 1 for heading in headings) == 1, f"Expected one page title: {page}")
     ids = [heading[1][0] for heading in headings]
     require(len(ids) == len(set(ids)), f"Duplicate heading ID: {page}")
+    if page.startswith("techniques/"):
+        sections = {inlines(items) for level, _, items in headings if level == 2}
+        missing = {"Origin", "Example", "Mechanism", "Detection"} - sections
+        require(not missing, f"Missing technique sections in {page}: {', '.join(sorted(missing))}")
     return parsed, headings
 
 
@@ -135,45 +297,79 @@ def inlines(items):
                    for node in walk(items) if node["t"] in {"Str", "Space", "SoftBreak"})
 
 
+class SearchDocument(HTMLParser):
+    heading_tags = {"h1", "h2", "h3", "h4", "h5", "h6"}
+    block_tags = {"br", "dd", "dt", "li", "p", "pre", "td", "th", "blockquote"}
+
+    def __init__(self, fragment):
+        super().__init__()
+        self.sections = []
+        self.heading = False
+        self.feed(fragment)
+        self.close()
+
+    def handle_starttag(self, tag, attributes):
+        if tag in self.heading_tags:
+            anchor = dict(attributes).get("id", "") if tag != "h1" else ""
+            self.sections.append((anchor, [], []))
+            self.heading = True
+        elif tag in self.block_tags and self.sections:
+            self.sections[-1][2].append(" ")
+
+    def handle_endtag(self, tag):
+        if tag in self.heading_tags:
+            self.heading = False
+        elif tag in self.block_tags and self.sections:
+            self.sections[-1][2].append(" ")
+
+    def handle_data(self, data):
+        if self.sections:
+            _, title, body = self.sections[-1]
+            (title if self.heading else body).append(data)
+
+    def index(self):
+        return [{"anchor": anchor, "heading": " ".join("".join(heading).split()) if anchor else "",
+                 "text": " ".join("".join(body).split())}
+                for anchor, heading, body in self.sections]
+
+
 def render_site(page, title, body, headings, titles):
-    groups = [
-        ("Read", PAGES[1:8]), ("Explore", PAGES[8:13]), ("Project", PAGES[13:]),
-    ]
     sections = []
-    for name, paths in groups:
+    for name, paths in SECTIONS.items():
         links = []
         for path in paths:
             current = ' aria-current="page"' if path == page else ''
             links.append(f'<a href="{filename(path)}"{current}>{escape(titles[path])}</a>')
-        sections.append(f'<div class="nav-group"><p>{name}</p>{"".join(links)}</div>')
+        sections.append(f'<div class="nav-group"><p>{escape(name)}</p>{"".join(links)}</div>')
     on_page = "".join(f'<a href="#{escape(attr[0])}">{escape(inlines(items))}</a>'
                       for level, attr, items in headings if level == 2)
     if page in {"atlas", "references"}:
         on_page = ""
-    page_index = PAGES.index(page) if page in PAGES else -1
     onward = ""
-    if 0 < page_index < 7:
-        next_page = PAGES[page_index + 1]
+    if page in READING[:-1]:
+        next_page = READING[READING.index(page) + 1]
         onward = f'<p class="onward">Continue reading <a href="{filename(next_page)}">{escape(titles[next_page])}</a></p>'
     if page == "atlas":
         body = body.replace("<!-- atlas -->", "")
         filters = "".join(
             f'<div><label for="filter-{field}">{label}</label>'
-            f'<select id="filter-{field}" data-field="{field}"><option value="">Any</option>' +
-            "".join(f'<option>{escape(value)}</option>'
+            f'<select id="filter-{field}" name="{field}" data-field="{field}"><option value="">Any</option>' +
+            "".join(f'<option value="{escape(value)}">{escape(value)}</option>'
                     for value in sorted({row[field] for row in BOOK["techniques"]})) +
             "</select></div>" for field, label in FIELDS.items()
         )
-        controls = ('<form id="atlas-controls" hidden><label>Filter techniques'
-                    '<input type="search" id="atlas-query" placeholder="Try JVMTI or fishhook"></label>'
+        controls = ('<form id="atlas-controls" autocomplete="off" hidden><label>Filter techniques'
+                    '<input type="search" id="atlas-query" name="q" placeholder="Try JVMTI or fishhook"></label>'
                     f'<div class="filters">{filters}</div><button type="reset">Clear filters</button>'
                     '<p id="atlas-count" role="status"></p></form>')
         body = re.sub(r'<(?:section|div)\b(?=[^>]*class="technique-card")', lambda match: controls + match[0], body, count=1)
         require(controls in body, "Atlas controls could not be inserted")
     toc = f'<aside class="toc" aria-label="On this page"><p>On this page</p>{on_page}</aside>' if on_page else ""
+    index = {"atlas": "atlas-index.js", "search": "search-index.js"}.get(page)
+    index_script = f'<script src="{index}" defer></script>' if index else ""
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} | The Hook Book</title><link rel="stylesheet" href="book.css"><script src="book.js" defer></script>
+<title>{escape(title)} | The Hook Book</title><link rel="stylesheet" href="book.css">{index_script}<script src="book.js" defer></script>
 </head><body data-page="{escape(page)}">
 <a class="skip" href="#content">Skip to content</a>
 <header class="top"><a class="brand" href="index.html">Spear &amp; Shield <span>The Hook Book</span></a>
@@ -224,16 +420,12 @@ def build():
         fragment = pandoc(json.dumps(site), "-f", "json", "-t", "html5")
         title = titles[page]
         (OUT / filename(page)).write_text(render_site(page, title, fragment, headings, titles))
-        searchable = copy.deepcopy(site)
-        searchable["blocks"] = [block for block in site["blocks"] if block["t"] != "CodeBlock"]
-        paragraphs = re.sub(r"\s+", " ", pandoc(json.dumps(searchable), "-f", "json", "-t", "plain"))
-        search.append({"title": title, "href": filename(page), "text": paragraphs.strip()})
+        search.append({"title": title, "href": filename(page), "sections": SearchDocument(fragment).index()})
     (OUT / "search.html").write_text(render_site("search", "Search the book",
         '<h1>Search the book</h1><p id="search-count" role="status">Enter a query above.</p>'
         '<ul id="search-results"></ul><noscript>Book search requires JavaScript.</noscript>', [], titles))
-    data = json.dumps({"pages": search, "techniques": BOOK["techniques"]}, ensure_ascii=True)
-    with (OUT / "book.js").open("a") as js:
-        js.write(f"\nstartBook({data});\n")
+    (OUT / "search-index.js").write_text(f"const bookSearchPages = {json.dumps(search, ensure_ascii=True)};\n")
+    (OUT / "atlas-index.js").write_text(f"const bookAtlasEntries = {json.dumps(BOOK['techniques'], ensure_ascii=True)};\n")
 
     print(f"Built {len(PAGES)} book pages and {len(BOOK['techniques'])} atlas entries.")
 

@@ -1,0 +1,46 @@
+SDK=35 ABI=arm64-v8a build-tools=35.0.1
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+javac 25.0.4
+Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+Performing Streamed Install
+Success
+Linux 6.6.30-android15-8-gdd9c02ccfe27-ab11987101-4k aarch64
+Enforcing
+  binder_driver - Binder Kernel driver
+Starting: Intent { cmp=org.hookbook.binderlab/.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: org.hookbook.binderlab/.MainActivity
+TotalTime: 246
+WaitTime: 247
+Complete
+12-09 18:21:03.268  5316  5338 I HookBookBinderLab: local result=6 control=13 client=5316 service=5316 localInterface=true methods=1 scoreTransactions=0
+12-09 18:21:03.278  5316  5338 I HookBookBinderLab: local oneway request=42 returnedBeforeRelease=false completedBeforeRelease=false completedAfterRelease=true callerTid=5339 receiverTid=5339 service=5316 code=4 stubTransactions=0 oneWayFlag=0
+12-09 18:21:03.360  5316  5356 I HookBookBinderLab: remote result=6 control=13 client=5316 service=5342 localInterface=false methods=1 scoreTransactions=1
+12-09 18:21:03.391  5316  5356 I HookBookBinderLab: remote oneway request=42 returnedBeforeRelease=true completedBeforeRelease=false completedAfterRelease=true callerTid=5357 receiverTid=5353 service=5342 code=4 stubTransactions=1 oneWayFlag=1
+12-09 18:21:03.391  5316  5316 I HookBookBinderLab: complete after unbinding both services
+# entries-in-buffer/entries-written: 20718/20718   #P:4
+binder-oneway-5357    (   5316) [003] .....   131.895011: binder_transaction: transaction=524880 dest_node=524863 dest_proc=5342 dest_thread=0 reply=0 flags=0x11 code=0x4
+binder:5342_3-5353    (   5342) [002] .....   131.895041: binder_transaction_received: transaction=524880
+Correlated oneway kernel events: local=0 remote_submission=1 remote_receipt=1
+Fixture package removed
+
+Separate lifecycle run (BOOK_BINDER_LIFECYCLE=1)
+SDK=35 ABI=arm64-v8a build-tools=35.0.1
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+javac 25.0.4
+Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+Performing Streamed Install
+Success
+Starting: Intent { cmp=org.hookbook.binderlab/.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: org.hookbook.binderlab/.MainActivity
+TotalTime: 89
+WaitTime: 90
+Complete
+12-09 18:51:03.685  4967  4988 I HookBookBinderLab: lifecycle baseline=6 control=13 client=4967 worker=4989 removedRegistration=true
+12-09 18:51:03.692  4967  4988 I HookBookBinderLab: lifecycle deathRecipient=true serviceDisconnected=true originalPing=false originalCall=DeadObjectException
+12-09 18:51:04.737  4967  4988 I HookBookBinderLab: lifecycle recovered=6 control=13 replacementWorker=5032 distinctProxy=true staleCall=DeadObjectException removedCalls=0
+12-09 18:51:04.738  4967  4967 I HookBookBinderLab: complete after unbinding replacement service
+Fixture package removed

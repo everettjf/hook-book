@@ -1,0 +1,53 @@
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+arm64
+Xcode 27.2
+Build version 27B52
+Version: 2.46.0
+iPhoneOS SDK=27.2
+iPhoneSimulator SDK=27.2
+swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+Target: arm64-apple-macosx27.2.0
+
+build_sdk=iphoneos
+Host platform=IOS arch=arm64 minos=17.0 sdk=27.2
+Action platform=IOS arch=arm64 minos=17.0 sdk=27.2
+host_profile=absent extension_profile=absent
+Action.appex offline_verify=valid
+Baseline.app offline_verify=valid
+Baseline.app CDHash=2c0002a5b4513803b4304aaaae16766b74fad7f7 Signature=adhoc TeamIdentifier=not_set
+Baseline.app signed_get_task_allow=absent
+Claimed.app offline_verify=valid
+Claimed.app CDHash=e137615ada9d6436d953d4d0180ae64c3d950c9c Signature=adhoc TeamIdentifier=not_set
+Host platform=IOS arch=arm64 minos=17.0 sdk=27.2
+Claimed.app signed_get_task_allow=true same_info_plist=1 same_text=1 different_cdhash=1
+Action.appex changed_nested_plist=detected
+Changed.app/PlugIns/Action.appex: invalid Info.plist (plist or signature have been modified)
+In architecture: arm64
+Changed.app changed_nested_plist=detected
+Changed.app: a sealed resource is missing or invalid
+Action.appex offline_verify=valid
+Changed.app offline_verify=valid
+original_nested_plist_restored=1
+
+build_sdk=iphonesimulator
+Host platform=IOSSIMULATOR arch=arm64 minos=17.0 sdk=27.2
+Action platform=IOSSIMULATOR arch=arm64 minos=17.0 sdk=27.2
+host_profile=absent extension_profile=absent
+Action.appex offline_verify=valid
+Baseline.app offline_verify=valid
+Baseline.app CDHash=2aeb53a581e6355e5d1f5af54762d81bf2c11b56 Signature=adhoc TeamIdentifier=not_set
+Baseline.app signed_get_task_allow=absent
+Claimed.app offline_verify=valid
+Claimed.app CDHash=88fc1a1fe94b77bec46c9f9a4913734a88047c98 Signature=adhoc TeamIdentifier=not_set
+Host platform=IOSSIMULATOR arch=arm64 minos=17.0 sdk=27.2
+Claimed.app signed_get_task_allow=true same_info_plist=1 same_text=1 different_cdhash=1
+Action.appex changed_nested_plist=detected
+Changed.app/PlugIns/Action.appex: invalid Info.plist (plist or signature have been modified)
+In architecture: arm64
+Changed.app changed_nested_plist=detected
+Changed.app: a sealed resource is missing or invalid
+Action.appex offline_verify=valid
+Changed.app offline_verify=valid
+original_nested_plist_restored=1

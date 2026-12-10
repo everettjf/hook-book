@@ -1,0 +1,3 @@
+LIBRARY facade
+EXPORTS
+    book_score=provider.book_score

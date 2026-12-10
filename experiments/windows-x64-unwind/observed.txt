@@ -1,0 +1,90 @@
+Darwin arm64
+x86_64-w64-mingw32-gcc (GCC) 16.2.0
+Homebrew LLVM version 23.1.2
+Homebrew LLVM version 23.1.2
+
+File: frame.obj
+Format: COFF-x86-64
+Arch: x86_64
+AddressSize: 64bit
+UnwindInformation [
+  RuntimeFunction {
+    StartAddress: book_static_frame (0x0)
+    EndAddress: book_static_frame_epilog +0x2 (0x4)
+    UnwindInfoAddress: .xdata (0x8)
+    UnwindInfo {
+      Version: 1
+      Flags [ (0x0)
+      ]
+      PrologSize: 5
+      FrameRegister: -
+      FrameOffset: -
+      UnwindCodeCount: 2
+      UnwindCodes [
+        0x05: ALLOC_SMALL size=32
+        0x01: PUSH_NONVOL reg=RBX
+      ]
+    }
+  }
+]
+
+frame.obj:	file format coff-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <book_static_frame>:
+       0: 53                           	pushq	%rbx
+
+0000000000000001 <book_static_frame_after_push>:
+       1: 48 83 ec 20                  	subq	$0x20, %rsp
+       5: bb dd cc bb aa               	movl	$0xaabbccdd, %ebx       # imm = 0xAABBCCDD
+
+000000000000000a <book_static_frame_body>:
+       a: 8d 41 03                     	leal	0x3(%rcx), %eax
+       d: 90                           	nop
+       e: 48 83 c4 20                  	addq	$0x20, %rsp
+
+0000000000000012 <book_static_frame_epilog>:
+      12: 5b                           	popq	%rbx
+      13: c3                           	retq
+
+0000000000000014 <book_static_frame_end>:
+      14: 90                           	nop
+      15: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+
+0000000000000020 <book_registered_frame>:
+      20: 53                           	pushq	%rbx
+
+0000000000000021 <book_registered_frame_after_push>:
+      21: 48 83 ec 20                  	subq	$0x20, %rsp
+      25: bb dd cc bb aa               	movl	$0xaabbccdd, %ebx       # imm = 0xAABBCCDD
+
+000000000000002a <book_registered_frame_body>:
+      2a: 8d 41 03                     	leal	0x3(%rcx), %eax
+      2d: 90                           	nop
+      2e: 48 83 c4 20                  	addq	$0x20, %rsp
+
+0000000000000032 <book_registered_frame_epilog>:
+      32: 5b                           	popq	%rbx
+      33: c3                           	retq
+
+0000000000000034 <book_registered_frame_end>:
+      34: 90                           	nop
+      35: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+
+0000000000000040 <book_leaf>:
+  Symbol: RtlLookupFunctionEntry (1264)
+  Symbol: RtlVirtualUnwind (1271)
+  Symbol: RtlAddFunctionTable (1255)
+  Symbol: RtlDeleteFunctionTable (1260)
+wine-11.0
+Execution environment: Wine compatibility layer
+ordinary calls: leaf=6 static_frame=6 registered_frame=6
+static frame table=present leaf table=absent
+entry caller_ip=1 caller_sp=1 rbx=1
+after_push caller_ip=1 caller_sp=1 rbx=1
+body caller_ip=1 caller_sp=1 rbx=1
+epilog caller_ip=1 caller_sp=1 rbx=1
+in_image_gap registration=success lookup=absent
+registered_body caller_ip=1 caller_sp=1 rbx=1
+private_sample lookup: before=absent registered=present removed=absent read_only=1 restored_result=6

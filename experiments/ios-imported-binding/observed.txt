@@ -146,3 +146,104 @@ _local_score:
 0000000100000684	add	w0, w0, #0xa
 0000000100000688	ret
 unmodified imported=6 local=13
+
+Live binding inspection and classic rebinding
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+Xcode 27.2
+Build version 27B52
+27.2
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+SIMULATOR_RUNTIME_VERSION=27.2
+SIMULATOR_RUNTIME_BUILD_VERSION=24B8117
+SIMULATOR_MODEL_IDENTIFIER=iPhone19,3
+target=arm64-apple-ios17.0-simulator optimization=-O1
+
+layout=chained segment=__DATA_CONST section=__got fixup=bind preferred_address=0x100004008
+before=provider
+baseline=6 bound=provider provider_calls=1
+
+layout=classic segment=__DATA section=__la_symbol_ptr fixup=lazy-bind preferred_address=0x100008018
+before=provider
+baseline=6 bound=provider provider_calls=1
+changed=7 slot=wrapper peer=6 wrapper_calls=1 provider_calls=3
+restored=6 slot=provider wrapper_calls=1 provider_calls=4
+
+Separate offline device-target inspection
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+Xcode 27.2
+Build version 27B52
+iOS device SDK=27.2
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+
+target=arm64-apple-ios17.0 optimization=-O1 mode=offline
+2f31225c37b819ce4e79b340eb64c63dceade2786ed14f8c3890ec308666679e  caller
+2b778650294983514c68ec77eeb386d9d6d88993eaa16f8848582f31009120c4  libBookProvider.dylib
+caller:
+Load command 10
+      cmd LC_BUILD_VERSION
+  cmdsize 32
+ platform IOS
+    minos 17.0
+      sdk 27.2
+   ntools 1
+     tool LD
+  version 27106.1
+caller:
+Mach header
+      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags
+MH_MAGIC_64    ARM64        ALL  0x00     EXECUTE    19       1152   NOUNDEFS DYLDLINK TWOLEVEL PIE
+      cmd LC_DYLD_CHAINED_FIXUPS
+      0x0000  _book_provider_score  (from libBookProvider)
+        __DATA_CONST    __got            0x100008000           bind  libBookProvider/_book_provider_score
+          pointer_format:  6 (DYLD_CHAINED_PTR_64_OFFSET)(generic 64-bit, 4-byte stride, target vmoffset)
+  0x00008000:  raw: 0x8010000000000000         bind: (next: 002, bindOrdinal: 0x000000)
+  0x00008008:  raw: 0x8000000000000001         bind: (next: 000, bindOrdinal: 0x000001)
+0x10000401C   bl       _book_provider_score
+0x100004028   bl       _local_score
+_book_provider_score:
+0x100004064   adrp     x16, 4               ; 0x100008000
+0x100004068   ldr      x16, [x16]           ; _book_provider_score@got
+0x10000406C   br       x16
+
+target=arm64e-apple-ios17.0 optimization=-O1 mode=offline
+9ee6f7ce54e7fb10d5fb5aa452b688061312146c64d71f5917209f55f2796e41  caller
+61671b817fd5d90c7ab96c61e1d5137116dcbc76869b71944df3f4caac7f1286  libBookProvider.dylib
+caller:
+Load command 10
+      cmd LC_BUILD_VERSION
+  cmdsize 32
+ platform IOS
+    minos 17.0
+      sdk 27.2
+   ntools 1
+     tool LD
+  version 27106.1
+caller:
+Mach header
+      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags
+MH_MAGIC_64    ARM64          E USR00     EXECUTE    19       1152   NOUNDEFS DYLDLINK TWOLEVEL PIE
+      cmd LC_DYLD_CHAINED_FIXUPS
+      0x0000  _book_provider_score  (from libBookProvider)
+        __DATA_CONST    __auth_got       0x100008000      auth-bind  libBookProvider/_book_provider_score (div=0x0000 ad=1 key=IA)
+          pointer_format:  12 (DYLD_CHAINED_PTR_ARM64E_USERLAND24)(authenticated arm64e, 8-byte stride, target vmoffset)
+  0x00008000:  raw: 0xC009000000000000    auth-bind: (next: 001, key: IA, addrDiv: 1, diversity: 0x0000, bindOrdinal: 0x000000)
+  0x00008008:  raw: 0xC001000000000001    auth-bind: (next: 000, key: IA, addrDiv: 1, diversity: 0x0000, bindOrdinal: 0x000001)
+0x100004020   bl       _book_provider_score
+0x10000402C   bl       _local_score
+_book_provider_score:
+0x100004068   adrp     x17, 4               ; 0x100008000
+0x10000406C   add      x17, x17, #0x0       ; _book_provider_score@got
+0x100004070   ldr      x16, [x17]
+0x100004074   braa     x16, x17
+
+Verified offline device targets: arm64 ordinary bind, arm64e authenticated bind

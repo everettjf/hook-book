@@ -1,0 +1,20 @@
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+Linux 6.6.30-android15-8-gdd9c02ccfe27-ab11987101-4k aarch64
+Enforcing
+u:r:shell:s0
+uid=2000
+Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+NDK=29.0.14206865 target=aarch64-linux-android28
+Android (13989888, +pgo, -bolt, +lto, -mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Target: aarch64-unknown-linux-android28
+Thread model: posix
+InstalledDir: <ANDROID_HOME>/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/bin
+tracee mode=plain tracer_before=none tracer_after=none signal_counts=1,2,3
+tracer startup stop_signal=19 delivered_signal=0
+tracer suppressed stop_signal=10 delivered_signal=0
+tracer delivered stop_signal=10 delivered_signal=10
+tracer detached stop_signal=19 delivered_signal=0
+tracee mode=traced tracer_before=parent tracer_after=none signal_counts=0,1,2
+tracee mode=plain tracer_before=none tracer_after=none signal_counts=1,2,3
+Verified baseline, trace stops, detach and fresh baseline
+Temporary guest directory removed

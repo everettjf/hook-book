@@ -63,8 +63,9 @@ p code, td code { background: var(--panel); overflow-wrap: anywhere; }
 .technique-card { border-bottom: 1px solid var(--line); padding: 0 0 1rem; }
 .technique-card ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .15rem 1.4rem; padding-left: 1.2rem; }
 #search-results { list-style: none; padding: 0; }
-#search-results li { border-bottom: 1px solid var(--line); padding: .65rem 0; }
+#search-results li { overflow-wrap: anywhere; border-bottom: 1px solid var(--line); padding: .65rem 0; }
 #search-results p { margin: .25rem 0; font-size: .875rem; }
+#search-results .search-section { color: var(--muted); }
 .skip, .sr-only { position: absolute; left: -9999px; }
 .skip:focus { left: .6rem; top: .6rem; padding: .5rem; background: white; }
 @media (max-width: 1150px) { .layout { grid-template-columns: 14rem minmax(0, 1fr); } .toc { display:none; } }

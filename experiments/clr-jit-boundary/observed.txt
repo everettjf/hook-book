@@ -1,0 +1,45 @@
+Darwin arm64
+10.0.401
+Microsoft.AspNetCore.App 10.0.12
+Microsoft.NETCore.App 10.0.12
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.78
+TieredCompilation=0; disassembly of CallBoundary
+input=3 result=13
+; Assembly listing for method Program:CallBoundary(int):int (FullOpts)
+; Emitting BLENDED_CODE for generic ARM64 on Apple
+; FullOpts code
+; optimized code
+; fp based frame
+; partially interruptible
+; No PGO data
+; 0 inlinees with PGO data; 1 single block inlinees; 0 inlinees without PGO data
+
+G_M000_IG01:
+            stp     fp, lr, [sp, #-0x20]!
+            str     x19, [sp, #0x18]
+            mov     fp, sp
+            mov     w19, w0
+
+G_M000_IG02:
+            mov     w0, w19
+            movz    x1, #0xD1FFAB1E
+            movk    x1, #0xD1FFAB1E LSL #16
+            movk    x1, #1 LSL #32
+            ldr     x1, [x1]
+            blr     x1
+            add     w0, w0, w19,  LSL #1
+            add     w0, w0, #1
+
+G_M000_IG03:
+            ldr     x19, [sp, #0x18]
+            ldp     fp, lr, [sp], #0x20
+            ret     lr
+
+; Total bytes of code 60
+
+Observed one surviving call instruction and one single-block inlinee.

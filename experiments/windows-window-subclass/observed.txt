@@ -1,0 +1,17 @@
+Preliminary run without an application manifest, Wine 11.0:
+wine: Call from 00006FFFFFF9D1B2 to unimplemented function COMCTL32.dll.GetWindowSubclass, aborting
+The test was stopped after Wine started its debugger.
+
+Rerun with the Common Controls v6 manifest:
+Darwin arm64
+x86_64-w64-mingw32-gcc (GCC) 16.2.0
+GNU objdump (GNU Binutils) 2.47.20260726
+Common Controls v6 manifest embedded
+	000082e8  <none>  0030  DefSubclassProc
+	000082f0  <none>  004b  GetWindowSubclass
+	000082f8  <none>  0089  RemoveWindowSubclass
+	00008300  <none>  008c  SetWindowSubclass
+	000084c8  <none>  02fe  SendMessageW
+wine-11.0
+Execution environment: Wine compatibility layer
+baseline=6 wrapped=7 sibling=6 control=13 restored=6 base=4 callback=1
