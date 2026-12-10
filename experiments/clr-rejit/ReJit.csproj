@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>rejit</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(RuntimeSource)/src/tests/profiler/rejit/rejit.cs" Link="UpstreamReJit.cs" />
+  </ItemGroup>
+</Project>

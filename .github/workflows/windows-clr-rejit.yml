@@ -1,0 +1,44 @@
+name: Native Windows CLR ReJIT fixture
+
+on:
+  push:
+    paths:
+      - .github/workflows/windows-clr-rejit.yml
+      - experiments/clr-rejit/**
+  pull_request:
+    paths:
+      - .github/workflows/windows-clr-rejit.yml
+      - experiments/clr-rejit/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rejit:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: dotnet/runtime
+          ref: 60629d14374c56f1cb51819049ad1fa529307f8d
+          path: tmp/runtime-source
+          persist-credentials: false
+          sparse-checkout: |
+            src/coreclr/inc
+            src/coreclr/pal/prebuilt/inc
+            src/tests/profiler
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Compare owned CLR target and caller output
+        run: python experiments/clr-rejit/run.py tmp/runtime-source tmp/clr-rejit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-clr-rejit-output
+          path: tmp/clr-rejit/*.txt
