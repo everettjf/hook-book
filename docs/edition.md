@@ -1,5 +1,9 @@
 # Editions and errata {#edition}
 
+## 0.2.6 preview
+
+The Win32 message chapters add native queue and window callback results. The queue fixture distinguishes peek from removal and records the chain order. The window fixture checks the sibling window and confirms baseline dispatch after subclass removal. [Native evidence](experiments.md#windows-messages-native)
+
 ## 0.2.5 preview
 
 The Windows PE chapter adds native evidence that a facade export resolves the caller's IAT into the backing provider. The COM chapter adds native identity, delegation and release controls for an owned wrapper. [Native evidence](experiments.md#windows-dispatch-native)

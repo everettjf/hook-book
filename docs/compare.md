@@ -19,7 +19,7 @@
 | [macOS library admission](techniques/macos-library-validation.md) | Loader decision and explicit symbol visibility | Host-local direct call | Verified signatures and live admission or refusal |
 | [Android JNI binding](techniques/android-jni-binding.md) | Managed native-method destination | A direct native call | Shell ART name lookup and registration |
 | [Android ELF binding](techniques/android-elf-binding.md) | Selected provider and relocation state | Direct local call | Shell and APK calls, live slot and namespace outcomes |
-| [Windows window callbacks](techniques/windows-window-subclass.md) | Instance message chain | Sibling window of the same class | Wine callback and removal check |
+| [Windows window callbacks](techniques/windows-window-subclass.md) | Instance message chain | Sibling window of the same class | Windows Server 2025 and Wine callback and removal controls |
 | [Windows CLR ReJIT](techniques/windows-clr-rejit.md) | CLR method code version | Already active frame or inline copy | JIT disassembly baseline |
 | [macOS Objective-C forwarding](techniques/macos-objc-forwarding.md) | Receiver choice and invocation processing | A direct provider message | Fast and full forwarder counts |
 | [macOS Mach exception messages](techniques/macos-mach-exception-delivery.md) | Selected thread action and exception reply state | Ordinary calls or exceptions outside the mask | Native message, trapped PC and baseline recovery |
@@ -34,7 +34,7 @@
 | [Dynamic binary instrumentation](techniques/dynamic-binary-instrumentation.md) | Translation and executed instruction observation | Unobserved path or a different accelerator | TCG dispatch counts and Linux Lackey calls, stores and outcomes |
 | [VM introspection](techniques/vm-introspection.md) | Host view of paused guest memory | State outside the mapped acquisition | QMP reads and separate Apple silicon write-fault and resume controls |
 | [Historical kernel dispatch](techniques/historical-kernel-dispatch.md) | Identified kernel dispatch state | A different dispatch mechanism | Dated investigation and platform sources |
-| [Windows message hook chains](techniques/windows-message-hook-chains.md) | Thread queue observation stage | A synchronous message taking another path | Wine chain and post-removal retrieval |
+| [Windows message hook chains](techniques/windows-message-hook-chains.md) | Thread queue observation stage | A synchronous message taking another path | Windows Server 2025 and Wine peek, chain order and post-removal retrieval |
 | [iOS Swift dispatch](techniques/ios-swift-dispatch.md) | Replaceable function reference | Direct or protocol control | SIL, arm64 calls and simulator counters across two optimization levels |
 | [iOS Objective-C class and block dispatch](techniques/ios-object-dispatch.md) | Receiver class or shared method IMP | Other class or unaffected instance | Simulator replacement and restoration |
 | [iOS Mach exceptions](techniques/ios-mach-exception-observation.md) | Configuration for one mask and scope | Other scopes or classes | Own-task and thread inventory plus LLDB breakpoint stop |

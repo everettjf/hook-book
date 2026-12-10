@@ -8,13 +8,13 @@ A Win32 message hook observes a stage of message processing for a selected threa
 
 ## Example
 
-**Observed in Wine.** The x64 fixture posts a private message to its own thread queue. The Windows test installs two same-thread `WH_GETMESSAGE` callbacks, forwards their notifications down the chain, retrieves the private message and an independent control, and then removes both callbacks. The static executable imports match those operations. On Wine 11.0, both hooks observed the selected retrieval once and reported successful removal. The unrelated message was retrieved, and the private message could still be retrieved after cleanup. Windows callback and cleanup behavior remain to be measured. [Experiment record](../experiments.md#windows-message-hooks)
+**Observed on Windows Server 2025 x64 and in Wine 11.0.** The fixture posts a private message to its own thread queue. It installs two same-thread `WH_GETMESSAGE` callbacks, both of which forward with `CallNextHookEx`. An initial peek keeps the message queued. A second peek removes it. Each callback records one event in each phase. On removal, callback 2 ran before callback 1, matching the documented insertion order. The program retrieves an unrelated control without advancing the selected counters. After both registrations are removed, it still retrieves a new private message with no additional selected callbacks. [WIN-HOOK-OVERVIEW](../references.md#win-hook-overview) · [Native evidence](../experiments.md#windows-messages-native) · [Wine evidence](../experiments.md#windows-message-hooks)
 
 ```sh
 sh experiments/windows-message-hooks/run.sh
 ```
 
-The runner cross-builds and inspects the fixture using MinGW-w64. A compatible Windows shell or an explicitly supplied Wine executable and dedicated prefix can run the executable. This example has no global hook.
+The runner cross-builds and inspects the fixture using MinGW-w64. A compatible Windows shell or an explicitly supplied Wine executable and dedicated prefix can run the executable. The example registers only against its own thread. [Native MSVC reproduction](windows-window-subclass.md#native-reproduction).
 
 ## Mechanism
 
@@ -25,7 +25,7 @@ Observed   owned thread queue ---> hook chain ----------------> retrieved messag
                                observer A and observer B
 ```
 
-The system invokes the callback at a hook-type-specific point. For `WH_GETMESSAGE`, that is retrieval by the message APIs. A message can be peeked without being removed. A detector must distinguish those phases before interpreting multiple callbacks as multiple actions. Calls through `CallNextHookEx` preserve the chain contract. Negative callback codes have forwarding requirements. [WIN-HOOK-GETMSG](../references.md#win-hook-getmsg)
+The system invokes the callback at a hook-type-specific point. For `WH_GETMESSAGE`, that is retrieval by the message APIs. A message can be peeked without being removed. The measured example produces two callbacks per hook for one posted message. A detector needs the retrieval phase before attributing callback counts to separate messages. Calls through `CallNextHookEx` preserve the chain contract. Negative callback codes have forwarding requirements. [WIN-HOOK-GETMSG](../references.md#win-hook-getmsg)
 
 A hook for the current process's own thread can have its callback in the executable. Scope, hook type, process architecture, desktop boundaries and messaging policy affect broader use. The API can deliver different events on different threads depending on supported hook type and context. Treat those conditions individually and avoid mapping a thread-scoped fixture to global coverage. A direct window message and the corresponding window procedure need not traverse this queue-retrieval stage. [WIN-HOOK-SET](../references.md#win-hook-set) · [Window subclass callbacks](windows-window-subclass.md)
 
