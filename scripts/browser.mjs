@@ -38,6 +38,12 @@ try {
 
   await page.goto(base);
   await page.getByRole('heading', { name: 'Spear & Shield', exact: true }).waitFor();
+  const readingGuide = page.locator('main');
+  for (const chapter of Object.values(catalog.reading).flat()) {
+    const filename = chapter.split('/').at(-1) + '.html';
+    assert(await readingGuide.locator(`a[href="${filename}"]`).count() > 0,
+      `Reading guide is missing ${chapter}`);
+  }
   assert.equal(await page.locator('script[src$="-index.js"]').count(), 0);
   await page.getByRole('searchbox', { name: 'Search the book' }).fill('obsolete method');
   await page.getByRole('searchbox', { name: 'Search the book' }).press('Enter');
