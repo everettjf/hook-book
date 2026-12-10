@@ -1,0 +1,35 @@
+name: Native Windows entry fixture
+
+on:
+  push:
+    paths:
+      - .github/workflows/windows-entry.yml
+      - experiments/windows-entry-detour/*.c
+      - experiments/windows-entry-native/run.ps1
+  pull_request:
+    paths:
+      - .github/workflows/windows-entry.yml
+      - experiments/windows-entry-detour/*.c
+      - experiments/windows-entry-native/run.ps1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  entry:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: TsudaKageyu/minhook
+          ref: c3fcafdc10146beb5919319d0683e44e3c30d537
+          path: minhook
+          persist-credentials: false
+      - name: Run the owned DLL entry and recovery controls
+        shell: pwsh
+        run: ./experiments/windows-entry-native/run.ps1 -MinHookDirectory ./minhook
