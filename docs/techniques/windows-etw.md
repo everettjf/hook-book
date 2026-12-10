@@ -8,13 +8,17 @@ Microsoft documents ETW as an operating-system tracing facility with providers, 
 
 ## Example {#example}
 
-The owned x64 fixture uses one provider GUID and emits a private event with a numeric payload. It attempts marker 1 before starting a session, marker 2 after enabling the provider for that session and marker 3 after disabling it. It stops the session before opening the trace file. The consumer counts only matching provider GUIDs, event IDs and payloads. The expected result on a supporting Windows setup is `received=0,1,0`, with successful trace processing and no reported loss. Markers 1 and 3 are negative controls for this collector and the middle marker is the delivery control.
+The owned x64 fixture uses one provider GUID and emits a private event with a numeric payload. It attempts marker 1 before starting a session, marker 2 after enabling the provider for that session and marker 3 after disabling it. It stops the session before opening the trace file. The consumer counts only matching provider GUIDs, event IDs and payloads. Both native runs on the recorded Windows Server 2025 x64 runner received `0,1,0`, with successful trace processing and no reported events lost. The provider’s enablement query returned `0,1,0`, and all three writes returned success. Markers 1 and 3 controlled for delivery outside the interval, and marker 2 confirmed receipt inside it. [Native transcript and environment](../experiments.md#windows-etw-native)
 
-In the Wine 11.0 run, registration, start, enable, disable, stop, writes and unregistration returned status zero. The provider-side enablement query returned false in all three phases. The fixture found no ETL file, and `OpenTraceW` returned an invalid handle with diagnostic value 5. The consumer therefore never started. This run establishes a collection failure in the recorded environment. Native Windows collection and marker counts remain open. [Raw output and environment](../experiments.md#windows-etw)
+In the Wine 11.0 run, registration, start, enable, disable, stop, writes and unregistration returned status zero. The provider-side enablement query returned false in all three phases. The fixture found no ETL file, and `OpenTraceW` returned an invalid handle with diagnostic value 5. The consumer therefore never started. This run establishes a collection failure in the recorded environment. [Raw output and environment](../experiments.md#windows-etw)
 
-Run `sh experiments/windows-etw/run.sh` with an x64 MinGW-w64 toolchain in a dedicated Windows test environment that can control an ordinary trace session and write to the temporary output directory. Microsoft lists membership in Performance Log Users as one way to obtain session-control access. File creation still depends on permissions for the destination. [WIN-ETW-START](../references.md#win-etw-start)
+Run the following command from PowerShell on a dedicated x64 Windows system with MSVC, a Windows SDK, trace-session control rights and write access to the temporary directory. The script compiles the fixture and runs it twice, deleting the first ETL before launching the second process. Microsoft lists membership in Performance Log Users as one way to obtain session-control access. File creation still depends on permissions for the destination. [WIN-ETW-START](../references.md#win-etw-start)
 
-On other hosts the default runner verifies PE imports only. The experiment log records the compatibility-layer path separately. If the native run passes, retain the OS build, toolchain, session permissions, counters and ETL processing status with the result.
+~~~powershell
+./experiments/windows-etw-native/run.ps1
+~~~
+
+The measured Windows runner used an administrator token. A restricted token, concurrent sessions, real-time consumption and kernel providers remain outside the experiment. On other hosts, `sh experiments/windows-etw/run.sh` verifies the PE imports by default and can run the compatibility fixture when Wine and a dedicated prefix are supplied.
 
 ### Diagnose the compatibility result {#wine-etw-diagnostics}
 

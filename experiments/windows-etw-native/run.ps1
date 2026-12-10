@@ -4,7 +4,7 @@ $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer
 $installation = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
 if ($LASTEXITCODE -ne 0 -or -not $installation) { throw 'MSVC x64 tools were not found.' }
 $vcvars = Join-Path $installation 'VC\Auxiliary\Build\vcvars64.bat'
-$source = Join-Path $PSScriptRoot 'main.c'
+$source = Join-Path $PSScriptRoot '../windows-etw/main.c'
 
 $os = Get-CimInstance Win32_OperatingSystem
 $identity = [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())

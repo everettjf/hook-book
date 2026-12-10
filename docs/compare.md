@@ -7,7 +7,7 @@
 | [iOS import rebinding](techniques/ios-imported-binding.md) | A resolved slot in one caller image | A direct same-image call or a separate importing image | Simulator slot observations, classic replacement and restoration |
 | [Android ART interception](techniques/android-art-method.md) | Runtime event state or method version | Another class definition or dispatch path | Emulator method entry, normal return and exceptional unwind with a thread control |
 | [Windows first-chance debug events](techniques/windows-debug-events.md) | External debugger disposition | An ordinary call without an exception event | Wine debug events, process callback counts and recovery |
-| [Windows ETW collection](techniques/windows-etw.md) | Provider enablement and session delivery | Uninstrumented work or activity outside the session filters | Wine control calls and failed ETL collection |
+| [Windows ETW collection](techniques/windows-etw.md) | Provider enablement and session delivery | Uninstrumented work or activity outside the session filters | Windows Server 2025 file collection and a Wine 11.0 failure control |
 | [Windows PE binding](techniques/windows-pe-binding.md) | Caller IAT or provider export resolution | A local direct call | x64 PE inspection and Wine forwarder and delay-bind execution |
 | [macOS Endpoint Security](techniques/macos-endpoint-security.md) | Client subscription or authorization decision | An in-process method call | SDK and public interface review |
 | [macOS Network Extension](techniques/macos-network-extension.md) | Configured flow, packet, DNS, routing or URL surface | Request outside the eligible path | SDK controls and runtime type metadata |

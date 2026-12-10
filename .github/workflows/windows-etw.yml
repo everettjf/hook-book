@@ -5,12 +5,12 @@ on:
     paths:
       - .github/workflows/windows-etw.yml
       - experiments/windows-etw/main.c
-      - experiments/windows-etw/run-native.ps1
+      - experiments/windows-etw-native/run.ps1
   pull_request:
     paths:
       - .github/workflows/windows-etw.yml
       - experiments/windows-etw/main.c
-      - experiments/windows-etw/run-native.ps1
+      - experiments/windows-etw-native/run.ps1
   workflow_dispatch:
 
 permissions:
@@ -24,4 +24,4 @@ jobs:
       - uses: actions/checkout@v4
       - name: Collect and read a trace from the fixture provider
         shell: pwsh
-        run: ./experiments/windows-etw/run-native.ps1
+        run: ./experiments/windows-etw-native/run.ps1

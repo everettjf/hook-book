@@ -1,0 +1,32 @@
+os=Microsoft Windows Server 2025 Datacenter version=10.0.26100 build=26100 arch=64-bit
+runner_image=win25-vs2026 image_version=20261129.326.1 admin_token=True
+WindowsSDKVersion=10.0.26100.0\
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37029 for x64
+run=1
+register_status=0 provider_handle_set=1 provider_handle=0x1900000161
+marker=1 enabled=0 write_status=0
+start_trace_status=0 trace_handle_set=1 trace_handle=0x23
+enable_status=0
+marker=2 enabled=1 write_status=0
+disable_status=0
+marker=3 enabled=0 write_status=0
+stop_status=0 lost_events=0
+trace_file_present=1
+process_trace_status=0 close_trace_status=0 received=0,1,0
+unregister_status=0
+provider_notifications enabled=1 disabled=1
+fixture_exit=0
+run=2
+register_status=0 provider_handle_set=1 provider_handle=0x1100000101
+marker=1 enabled=0 write_status=0
+start_trace_status=0 trace_handle_set=1 trace_handle=0x23
+enable_status=0
+marker=2 enabled=1 write_status=0
+disable_status=0
+marker=3 enabled=0 write_status=0
+stop_status=0 lost_events=0
+trace_file_present=1
+process_trace_status=0 close_trace_status=0 received=0,1,0
+unregister_status=0
+provider_notifications enabled=1 disabled=1
+fixture_exit=0
