@@ -61,6 +61,17 @@ EVIDENCE = {
     ),
     "windows-veh": "observer=0,1,1 completed=3",
     "windows-debug-events": "child mode=debug returned=2 callback_counts=0,1 removed=1",
+    "windows-exception-native": (
+        "os=Microsoft Windows Server 2025 Datacenter version=10.0.26100",
+        "image_version=20261207.335.1 admin_token=True",
+        "observer=0,1,1 completed=3",
+        "child mode=plain returned=2 callback_counts=1,2 removed=1",
+        "debug marker=1 first_chance=1 initial_thread=1 disposition=DBG_CONTINUE",
+        "debug marker=2 first_chance=1 initial_thread=1 disposition=DBG_EXCEPTION_NOT_HANDLED",
+        "child mode=debug returned=2 callback_counts=0,1 removed=1",
+        "debug handled=1 passed=1 last_chance=0 exit_event=0",
+        "parent mode=debug process_signaled=1 child_exit=0",
+    ),
     "windows-etw-native": (
         "os=Microsoft Windows Server 2025 Datacenter version=10.0.26100",
         "image_version=20261129.326.1 admin_token=True",
