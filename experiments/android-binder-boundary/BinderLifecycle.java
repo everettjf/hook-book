@@ -25,12 +25,12 @@ final class BinderLifecycle implements ServiceConnection {
         this.tag = tag;
     }
 
-    void start() {
+    void start(boolean effects) {
         if (!activity.bindService(new Intent(activity, ScoreService.Worker.class),
                 this, Context.BIND_AUTO_CREATE)) {
             throw new AssertionError("Could not bind private worker");
         }
-        new Thread(this::inspect, "binder-lifecycle").start();
+        new Thread(effects ? this::inspectEffects : this::inspect, "binder-lifecycle").start();
     }
 
     @Override
@@ -106,6 +106,75 @@ final class BinderLifecycle implements ServiceConnection {
         } catch (Exception failure) {
             throw new IllegalStateException(failure);
         }
+    }
+
+    private void inspectEffects() {
+        try {
+            IBinder original = awaitConnection();
+            IScore score = IScore.Stub.asInterface(original);
+            int originalPid = score.counters()[0];
+            if (originalPid == Process.myPid() || score.readFixtureEffect(101) != 0
+                    || score.readFixtureEffect(102) != 0 || score.readFixtureEffect(103) != 0) {
+                throw new AssertionError("The worker and empty baseline were not established");
+            }
+            int baseline = score.writeFixtureEffect(101, IScore.RETURN_AFTER_WRITE, tag);
+            if (baseline != 202 || score.readFixtureEffect(101) != baseline) {
+                throw new AssertionError("The known positive write and reply did not agree");
+            }
+            Log.i(tag, "effects baseline request=101 reply=202 persisted=202 worker=" + originalPid);
+
+            IBinder second = loseReply(original, 102, true);
+            IBinder third = loseReply(second, 103, false);
+            IScore recovered = IScore.Stub.asInterface(third);
+            int retainedBaseline = recovered.readFixtureEffect(101);
+            int beforeWriteDeath = recovered.readFixtureEffect(102);
+            int afterWriteDeath = recovered.readFixtureEffect(103);
+            int scoreControl = recovered.score(3);
+            if (retainedBaseline != 202 || beforeWriteDeath != 0 || afterWriteDeath != 206
+                    || scoreControl != 6) {
+                throw new AssertionError("Unexpected persisted effects or recovery result");
+            }
+            Log.i(tag, "effects recovery baseline=202 before_write=0 after_write=206 score=6");
+            activity.runOnUiThread(() -> {
+                activity.unbindService(this);
+                Log.i(tag, "complete after checking persisted effects and unbinding");
+                activity.finish();
+            });
+        } catch (Exception failure) {
+            throw new IllegalStateException(failure);
+        }
+    }
+
+    private IBinder loseReply(IBinder original, int request, boolean beforeWrite)
+            throws Exception {
+        IScore score = IScore.Stub.asInterface(original);
+        int oldPid = score.counters()[0];
+        CountDownLatch died = new CountDownLatch(1);
+        original.linkToDeath(died::countDown, 0);
+        try {
+            int exitPoint = beforeWrite ? IScore.EXIT_BEFORE_WRITE : IScore.EXIT_AFTER_WRITE;
+            score.writeFixtureEffect(request, exitPoint, tag);
+            throw new AssertionError("The client received an unexpected successful reply");
+        } catch (DeadObjectException expected) {
+            Log.i(tag, "effects request=" + request + " reply=DeadObjectException worker=" + oldPid);
+        }
+        if (!died.await(10, TimeUnit.SECONDS)) {
+            throw new AssertionError("Worker death callback timed out");
+        }
+        requireDead(original, score);
+        IBinder replacement = awaitConnection();
+        IScore fresh = IScore.Stub.asInterface(replacement);
+        int newPid = fresh.counters()[0];
+        if (replacement == original || newPid == oldPid || newPid == Process.myPid()) {
+            throw new AssertionError("Expected a new remote worker and proxy");
+        }
+        int value = fresh.readFixtureEffect(request);
+        if (value != (beforeWrite ? 0 : request * 2)) {
+            throw new AssertionError("The new worker reported an unexpected stored value");
+        }
+        Log.i(tag, "effects request=" + request + " persisted=" + value
+                + " replacementWorker=" + newPid + " deathRecipient=true");
+        return replacement;
     }
 
     private static void requireDead(IBinder binder, IScore score) throws Exception {

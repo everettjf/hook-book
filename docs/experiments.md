@@ -147,6 +147,15 @@ The combined transcript contains the earlier dispatch trace followed by the sepa
 ~~~{.evidence file="android-binder-boundary"}
 ~~~
 
+### Android Binder worker death before and after a write {#android-binder-effects}
+
+**Observed on the Android 15 API 35 arm64 Google APIs emulator.** System image build 12960925, emulator 37.2.13.0, SDK build tools 35.0.1 and JDK 25.0.4. The ADB shell ran as UID 2000 with SELinux enforcing. The test starts with three absent keys and verifies an ordinary write and reply before invoking the two failure paths. Only the private worker reads or writes the preferences. In each failing case the client observed the death recipient, checked that the old proxy was unusable and read the request key from a new worker. The baseline and post-write values survived worker turnover. The pre-write key remained absent. The test finished by verifying the ordinary score result, unbinding and removing the package.
+
+The transcript contains the emulator and build identifiers and the selected client and worker logs. [Reproduction and measured outcomes](techniques/android-binder-boundary.md#binder-lost-reply)
+
+~~~{.evidence file="android-binder-effects"}
+~~~
+
 ## Android Dalvik and ART method tracing {#android-method-tracing}
 
 **Observed on ART with a separate Dalvik source review.** The Google APIs Android 15 arm64 emulator used system build 12960925, ART APEX 350820300, emulator 37.2.13.0, JDK 21.0.12.1 and Android build tools 35.0.1. The file reported version 3, dual clocks, the expected PID and no overflow. The parser extracted the six selected records from the main thread and checked their exact ordering. The before and after controls returned their expected values without matching records. The runner removed the app and its private trace. Live Dalvik execution remains open. [Fixture and reproduction](techniques/android-method-tracing.md#example)

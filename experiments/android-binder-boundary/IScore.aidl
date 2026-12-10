@@ -8,4 +8,9 @@ interface IScore {
     int[] asynchronousState();
     void release(int request);
     oneway void stopFixtureWorker();
+    const int RETURN_AFTER_WRITE = 0;
+    const int EXIT_BEFORE_WRITE = 1;
+    const int EXIT_AFTER_WRITE = 2;
+    int writeFixtureEffect(int request, int exitPoint, String tag);
+    int readFixtureEffect(int request);
 }

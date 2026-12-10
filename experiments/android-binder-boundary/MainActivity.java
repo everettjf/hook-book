@@ -21,8 +21,9 @@ public final class MainActivity extends Activity {
     public void onCreate(Bundle state) {
         super.onCreate(state);
         tag = getIntent().getStringExtra("tag");
-        if (getIntent().getBooleanExtra("lifecycle", false)) {
-            new BinderLifecycle(this, tag).start();
+        boolean effects = getIntent().getBooleanExtra("effects", false);
+        if (effects || getIntent().getBooleanExtra("lifecycle", false)) {
+            new BinderLifecycle(this, tag).start(effects);
         } else {
             runCase(ScoreService.class, false);
         }

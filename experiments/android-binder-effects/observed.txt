@@ -1,0 +1,17 @@
+SDK=35 ABI=arm64-v8a build-tools=35.0.1
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+javac 25.0.4
+Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+Linux 6.6.30-android15-8-gdd9c02ccfe27-ab11987101-4k aarch64
+adb_shell_uid=2000 selinux=Enforcing
+12-09 21:02:54.589  3221  3229 I HookBookBinderLab: worker request=101 checkpoint=write_confirmed pid=3221
+12-09 21:02:54.589  3203  3220 I HookBookBinderLab: effects baseline request=101 reply=202 persisted=202 worker=3221
+12-09 21:02:54.590  3221  3229 I HookBookBinderLab: worker request=102 checkpoint=before_write pid=3221
+12-09 21:02:54.592  3203  3220 I HookBookBinderLab: effects request=102 reply=DeadObjectException worker=3221
+12-09 21:02:55.654  3203  3220 I HookBookBinderLab: effects request=102 persisted=0 replacementWorker=3281 deathRecipient=true
+12-09 21:02:55.656  3281  3290 I HookBookBinderLab: worker request=103 checkpoint=write_confirmed pid=3281
+12-09 21:02:55.659  3203  3220 I HookBookBinderLab: effects request=103 reply=DeadObjectException worker=3281
+12-09 21:02:59.705  3203  3220 I HookBookBinderLab: effects request=103 persisted=206 replacementWorker=3308 deathRecipient=true
+12-09 21:02:59.706  3203  3220 I HookBookBinderLab: effects recovery baseline=202 before_write=0 after_write=206 score=6
+12-09 21:02:59.707  3203  3203 I HookBookBinderLab: complete after checking persisted effects and unbinding
+Fixture package removed

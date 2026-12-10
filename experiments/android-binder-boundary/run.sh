@@ -1,9 +1,10 @@
 #!/bin/sh
 set -eu
 lifecycle=${BOOK_BINDER_LIFECYCLE:-0}
-case "$lifecycle:${BOOK_BINDER_TRACE:-0}" in
-    0:0|0:1|1:0) ;;
-    *) printf 'Select dispatch, dispatch with tracing, or lifecycle.\n' >&2; exit 2 ;;
+effects=${BOOK_BINDER_EFFECTS:-0}
+case "$lifecycle:$effects:${BOOK_BINDER_TRACE:-0}" in
+    0:0:0|0:0:1|1:0:0|0:1:0) ;;
+    *) printf 'Select dispatch, dispatch with tracing, lifecycle, or side effects.\n' >&2; exit 2 ;;
 esac
 : "${ANDROID_HOME:?Set ANDROID_HOME}"
 : "${JAVA_HOME:?Set JAVA_HOME to a JDK installation with Java 8 cross-compilation support}"
@@ -24,6 +25,10 @@ printf 'SDK=35 ABI=arm64-v8a build-tools=35.0.1\n'
 "$adb" shell getprop ro.build.fingerprint
 "$JAVA_HOME/bin/javac" -version
 "$ANDROID_HOME/emulator/emulator" -version 2>/dev/null | head -1
+if test "$effects" = 1; then
+    "$adb" shell uname -srm
+    printf 'adb_shell_uid=%s selinux=%s\n' "$("$adb" shell id -u)" "$("$adb" shell getenforce)"
+fi
 
 mkdir -p generated/org/hookbook/binderlab classes dex
 cp "$fixture/IScore.aidl" generated/org/hookbook/binderlab/
@@ -62,7 +67,10 @@ if test "${BOOK_BINDER_TRACE:-0}" = 1; then
     tracing=true
 fi
 tag="HookBookBinder$(date +%s)$$"
-if test "$lifecycle" = 1; then
+if test "$effects" = 1; then
+    "$adb" shell am start -W -n "$package/.MainActivity" --es tag "$tag" --ez effects true
+    max_attempts=55
+elif test "$lifecycle" = 1; then
     "$adb" shell am start -W -n "$package/.MainActivity" --es tag "$tag" --ez lifecycle true
     max_attempts=45
 else
@@ -81,7 +89,17 @@ if ! grep -q "$tag: complete" log.txt; then
     cat log.txt >&2
     exit 1
 fi
-if test "$lifecycle" = 1; then
+if test "$effects" = 1; then
+    grep -Eq 'effects baseline request=101 reply=202 persisted=202 worker=[0-9]+' log.txt
+    grep -Eq 'worker request=102 checkpoint=before_write pid=[0-9]+' log.txt
+    grep -Eq 'worker request=103 checkpoint=write_confirmed pid=[0-9]+' log.txt
+    grep -Eq 'effects request=102 reply=DeadObjectException worker=[0-9]+' log.txt
+    grep -Eq 'effects request=103 reply=DeadObjectException worker=[0-9]+' log.txt
+    grep -Eq 'effects request=102 persisted=0 replacementWorker=[0-9]+ deathRecipient=true' log.txt
+    grep -Eq 'effects request=103 persisted=206 replacementWorker=[0-9]+ deathRecipient=true' log.txt
+    grep -q 'effects recovery baseline=202 before_write=0 after_write=206 score=6' log.txt
+    grep -q "$tag: complete after checking persisted effects and unbinding" log.txt
+elif test "$lifecycle" = 1; then
     grep -Eq 'lifecycle baseline=6 control=13 .* removedRegistration=true' log.txt
     grep -q 'lifecycle deathRecipient=true serviceDisconnected=true originalPing=false originalCall=DeadObjectException' log.txt
     grep -Eq 'lifecycle recovered=6 control=13 .* distinctProxy=true staleCall=DeadObjectException removedCalls=0' log.txt

@@ -251,6 +251,19 @@ EVIDENCE = {
     "android-elf-binding": "restored score=6 control=13",
     "android-jni-binding": "native_thread_lookup=app_class_missing bootstrap_control=found global_ref_call=13",
     "android-binder-boundary": "Correlated oneway kernel events: local=0 remote_submission=1 remote_receipt=1",
+    "android-binder-effects": (
+        "SDK=35 ABI=arm64-v8a build-tools=35.0.1",
+        "adb_shell_uid=2000 selinux=Enforcing",
+        "effects baseline request=101 reply=202 persisted=202",
+        "worker request=102 checkpoint=before_write",
+        "effects request=102 reply=DeadObjectException",
+        "effects request=102 persisted=0",
+        "worker request=103 checkpoint=write_confirmed",
+        "effects request=103 reply=DeadObjectException",
+        "effects request=103 persisted=206",
+        "effects recovery baseline=202 before_write=0 after_write=206 score=6",
+        "Fixture package removed",
+    ),
 }
 
 

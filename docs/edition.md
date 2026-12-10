@@ -1,5 +1,9 @@
 # Editions and errata {#edition}
 
+## 0.2.7 preview
+
+The Android Binder chapter compares failed synchronous replies from workers that exited before and after a confirmed write. A replacement worker reads each request's recorded state. [Experiment evidence](experiments.md#android-binder-effects)
+
 ## 0.2.6 preview
 
 The Win32 message chapters add native queue and window callback results. The queue fixture distinguishes peek from removal and records the chain order. The window fixture checks the sibling window and confirms baseline dispatch after subclass removal. [Native evidence](experiments.md#windows-messages-native)
