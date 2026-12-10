@@ -8,7 +8,7 @@ The new `hook-book` working tree began from an empty Git repository. There was n
 
 1. Establish stable identifiers, evidence labels, and a coverage matrix with visible gaps.
 2. Develop one representative technique chapter per platform. Capture the macOS dispatch experiment and inspect and run unmodified iOS simulator-target binaries, and test documented ART events on an Android emulator.
-3. Generate the static site and EPUB from one ordered Markdown collection. Validate navigation, anchors, filters, and output.
+3. Generate the static website from one ordered Markdown collection. Validate navigation, anchors, filters, and output.
 4. Review the preview edition for evidence and publishability. Device and runtime gaps remain listed in the experiment log.
 5. Expand first around supported interfaces, then around versioned historical and runtime-specific evidence.
 

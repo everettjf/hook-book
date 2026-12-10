@@ -62,7 +62,6 @@ p code, td code { background: var(--panel); overflow-wrap: anywhere; }
 .filters { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; margin: .9rem 0; }
 .technique-card { border-bottom: 1px solid var(--line); padding: 0 0 1rem; }
 .technique-card ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .15rem 1.4rem; padding-left: 1.2rem; }
-.downloads { display: flex; gap: 1.4rem; flex-wrap: wrap; }
 #search-results { list-style: none; padding: 0; }
 #search-results li { border-bottom: 1px solid var(--line); padding: .65rem 0; }
 #search-results p { margin: .25rem 0; font-size: .875rem; }

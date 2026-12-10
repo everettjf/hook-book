@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 
 const root = resolve('dist');
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8', '.epub': 'application/epub+zip' };
+  '.js': 'text/javascript; charset=utf-8' };
 const server = createServer(async (request, response) => {
   try {
     const name = new URL(request.url, 'http://localhost').pathname.replace(/^\/hook-book\//, '');
@@ -71,11 +71,9 @@ try {
   await page.locator('.sidebar summary').click();
   assert(await page.getByRole('navigation', { name: 'Book contents' }).isVisible());
   await page.goto(base + 'edition.html');
-  const epub = page.getByRole('link', { name: 'Download EPUB' });
-  await epub.waitFor();
-  const response = await page.request.get(new URL(await epub.getAttribute('href'), page.url()).href);
-  assert(response.ok());
-  assert.equal(response.headers()['content-type'], 'application/epub+zip');
+  await page.getByRole('heading', { name: 'Editions and errata', exact: true }).waitFor();
+  await page.locator('footer').getByRole('link', { name: 'License', exact: true }).click();
+  await page.getByRole('heading', { name: 'Licensing and attribution', exact: true }).waitFor();
   if (process.env.BOOK_CAPTURE) {
     await mkdir('tmp/preview', { recursive: true });
     await page.goto(base + 'atlas.html');
@@ -85,7 +83,7 @@ try {
     await page.screenshot({ path: 'tmp/preview/chapter-desktop.png' });
   }
   assert.deepEqual(errors, []);
-  console.log('Desktop and mobile navigation, all Atlas filters, search, citations and EPUB download passed.');
+  console.log('Desktop and mobile navigation, all Atlas filters, search, citations and licensing navigation passed.');
 } finally {
   await browser?.close();
   await new Promise(complete => server.close(complete));

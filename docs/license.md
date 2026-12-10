@@ -4,7 +4,7 @@ Copyright © 2026 Everett (everettjf).
 
 ## Book content
 
-The original prose, diagrams, and editorial material in *Spear & Shield · The Hook Book*, including their website and EPUB editions, are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+The original prose, diagrams, and editorial material in *Spear & Shield · The Hook Book* are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
 For attribution, credit Everett (everettjf), link to [The Hook Book](https://asp.run/hook-book/) and the license, and indicate any changes you made.
 

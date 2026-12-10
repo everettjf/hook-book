@@ -17,7 +17,7 @@ npm run verify
 npm run serve
 ```
 
-Open http://127.0.0.1:4173. The build writes the static site and EPUB to `dist/`. Set `BOOK_CHROME` to an existing Chromium or Chrome executable to use it in place of Playwright's Chromium. Use `npm run build` for HTML and EPUB without Chromium. Static hosting can serve the directory from a subpath.
+Open http://127.0.0.1:4173. The build writes the static website to `dist/`. Set `BOOK_CHROME` to an existing Chromium or Chrome executable to use it in place of Playwright's Chromium. Use `npm run build` to generate the site without Chromium. Static hosting can serve the directory from a subpath.
 
 ## Maintain the book
 

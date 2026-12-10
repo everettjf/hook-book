@@ -3,8 +3,6 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import posixpath
-import zipfile
-import xml.etree.ElementTree as ET
 
 OUT = Path(__file__).resolve().parents[1] / "dist"
 
@@ -50,26 +48,5 @@ def verify_site():
     print(f"Checked internal links and anchors in {len(documents)} HTML documents.")
 
 
-def verify_epub():
-    with zipfile.ZipFile(OUT / "the-hook-book.epub") as book:
-        assert book.namelist()[0] == "mimetype"
-        assert book.read("mimetype") == b"application/epub+zip"
-        assert book.getinfo("mimetype").compress_type == zipfile.ZIP_STORED
-        assert book.testzip() is None
-        documents = {}
-        for name in book.namelist():
-            if name.endswith((".xml", ".xhtml", ".opf", ".ncx")):
-                root = ET.fromstring(book.read(name))
-                if name.endswith(".xhtml"):
-                    ids = [element.attrib["id"] for element in root.iter() if "id" in element.attrib]
-                    assert len(ids) == len(set(ids)), name
-                    links = [value for element in root.iter() for attr, value in element.attrib.items()
-                             if attr in {"href", "src"}]
-                    documents[name] = (set(ids), links)
-        check_links(documents, set(book.namelist()))
-        print(f"Checked EPUB package, XML and links in {len(documents)} XHTML documents.")
-
-
 if __name__ == "__main__":
     verify_site()
-    verify_epub()

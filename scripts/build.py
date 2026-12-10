@@ -155,8 +155,6 @@ def render_site(page, title, body, headings, titles):
     if 0 < page_index < 7:
         next_page = PAGES[page_index + 1]
         onward = f'<p class="onward">Continue reading <a href="{filename(next_page)}">{escape(titles[next_page])}</a></p>'
-    if page == "edition":
-        body += '<p class="downloads"><a href="the-hook-book.epub" download>Download EPUB</a></p>'
     if page == "atlas":
         body = body.replace("<!-- atlas -->", "")
         filters = "".join(
@@ -192,18 +190,9 @@ def build():
     parsed = {page: read_page(page) for page in PAGES}
     titles = {page: inlines(headings[0][2]) for page, (_, headings) in parsed.items()}
     ids = {page: {heading[1][0] for heading in headings} for page, (_, headings) in parsed.items()}
-    roots = {page: headings[0][1][0] for page, (_, headings) in parsed.items()}
-    require(len(set(roots.values())) == len(roots), "Duplicate chapter anchor")
-
-    def global_id(page, anchor):
-        return roots[page] if not anchor or anchor == roots[page] else roots[page] + "--" + anchor
-
-    def convert(page, combined):
+    def convert(page):
         document = copy.deepcopy(parsed[page][0])
         for node in walk(document):
-            if node["t"] == "Header" and combined:
-                attr = node["c"][1]
-                attr[0] = global_id(page, attr[0])
             if node["t"] != "Link":
                 continue
             target = node["c"][2]
@@ -219,7 +208,7 @@ def build():
                 dest = resolved[:-3]
             anchor = unquote(uri.fragment)
             require(not anchor or anchor in ids[dest], f"Bad anchor on {page}: {target[0]}")
-            target[0] = "#" + global_id(dest, anchor) if combined else (
+            target[0] = (
                 (filename(dest) if uri.path else "") + ("#" + anchor if anchor else "")
             )
         return document
@@ -229,9 +218,8 @@ def build():
         shutil.copyfile(ROOT / "assets" / asset, OUT / asset)
 
     search = []
-    combined = {"pandoc-api-version": parsed["index"][0]["pandoc-api-version"], "meta": {}, "blocks": []}
     for page in PAGES:
-        site = convert(page, False)
+        site = convert(page)
         headings = parsed[page][1]
         fragment = pandoc(json.dumps(site), "-f", "json", "-t", "html5")
         title = titles[page]
@@ -240,7 +228,6 @@ def build():
         searchable["blocks"] = [block for block in site["blocks"] if block["t"] != "CodeBlock"]
         paragraphs = re.sub(r"\s+", " ", pandoc(json.dumps(searchable), "-f", "json", "-t", "plain"))
         search.append({"title": title, "href": filename(page), "text": paragraphs.strip()})
-        combined["blocks"].extend(convert(page, True)["blocks"])
     (OUT / "search.html").write_text(render_site("search", "Search the book",
         '<h1>Search the book</h1><p id="search-count" role="status">Enter a query above.</p>'
         '<ul id="search-results"></ul><noscript>Book search requires JavaScript.</noscript>', [], titles))
@@ -248,14 +235,7 @@ def build():
     with (OUT / "book.js").open("a") as js:
         js.write(f"\nstartBook({data});\n")
 
-    content = json.dumps(combined)
-    pandoc(content, "-f", "json", "-t", "epub3", "--toc", "--toc-depth=1",
-           "--metadata", f'title={BOOK["title"]}', "--metadata", f'subtitle={BOOK["subtitle"]}',
-           "--metadata", "lang=en", "--metadata", f'identifier=urn:hook-book:{BOOK["version"]}',
-           "--metadata", "rights=Copyright © 2026 Everett (everettjf). Original book content: CC BY 4.0 "
-           "(https://creativecommons.org/licenses/by/4.0/). Original code: MIT. Third-party terms apply.",
-           "--css", str(ROOT / "assets/epub.css"), "--output", str(OUT / "the-hook-book.epub"))
-    print(f"Built {len(PAGES)} shared pages, {len(BOOK['techniques'])} atlas entries and EPUB.")
+    print(f"Built {len(PAGES)} book pages and {len(BOOK['techniques'])} atlas entries.")
 
 
 if __name__ == "__main__":
