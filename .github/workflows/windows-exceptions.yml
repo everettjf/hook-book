@@ -1,0 +1,29 @@
+name: Native Windows exception fixtures
+
+on:
+  push:
+    paths:
+      - .github/workflows/windows-exceptions.yml
+      - experiments/windows-veh/main.c
+      - experiments/windows-debug-events/main.c
+      - experiments/windows-exception-native/run.ps1
+  pull_request:
+    paths:
+      - .github/workflows/windows-exceptions.yml
+      - experiments/windows-veh/main.c
+      - experiments/windows-debug-events/main.c
+      - experiments/windows-exception-native/run.ps1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exceptions:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the vectored handler and owned-child debugger controls
+        shell: pwsh
+        run: ./experiments/windows-exception-native/run.ps1
