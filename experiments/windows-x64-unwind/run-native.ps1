@@ -55,10 +55,13 @@ try {
     $status = $LASTEXITCODE
     $live | Write-Output
     Write-Output "live_fixture_exit=$status"
-    if ($status -ne 0
-        -or $live -cnotcontains 'live caller reconstruction: frames=2 caller_ip=1 caller_sp=1 rbx=1'
-        -or $live -cnotcontains 'live normal return: result=6 captures=1') {
-        throw 'The live caller reconstruction controls failed.'
+    if ($status -ne 0) { throw "Live fixture exited with $status." }
+    $liveControls = @(
+        'live caller reconstruction: frames=2 caller_ip=1 caller_sp=1 rbx=1'
+        'live normal return: result=6 captures=1'
+    )
+    foreach ($control in $liveControls) {
+        if ($live -cnotcontains $control) { throw "Missing live control: $control" }
     }
 } finally {
     Pop-Location
