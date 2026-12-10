@@ -190,7 +190,7 @@ The transcript preserves the initial shell-only run followed by the separate she
 
 ## Windows window subclass callbacks {#windows-subclass}
 
-**Observed PE inspection, a manifest failure and compatibility recovery.** The first build imported the expected APIs but failed at `GetWindowSubclass` in Wine. The revised fixture embeds the documented Common Controls v6 dependency and completes with the requested behavior, sibling and control values, and registered then removed callback. The native Windows result remains open. [Environment](#windows-compatibility) [Fixture chapter](techniques/windows-window-subclass.md#example)
+**Observed PE inspection, a manifest failure and compatibility recovery.** The first build imported the expected APIs but failed at `GetWindowSubclass` in Wine. The revised fixture embeds the documented Common Controls v6 dependency and completes with the requested behavior, sibling and control values, and registered then removed callback. [Environment](#windows-compatibility) [Fixture chapter](techniques/windows-window-subclass.md#example)
 
 ~~~{.evidence file="windows-window-subclass"}
 ~~~
@@ -320,9 +320,18 @@ An earlier build using a generic activity item displayed the extension but faile
 
 ## Windows message hooks {#windows-message-hooks}
 
-**Observed PE imports and same-thread queue dispatch in Wine.** The two callbacks observed the selected message once each. The fixture retrieved both message types and a subsequent private message after unhooking both callbacks. [Environment](#windows-compatibility) [Fixture chapter](techniques/windows-message-hook-chains.md#example)
+**Observed PE imports and same-thread queue dispatch in Wine.** The two callbacks each saw one non-removing peek and one removal for the selected message. The removal notified callback 2 before callback 1. The fixture retrieved both message types and a subsequent private message after unhooking both callbacks. [Environment](#windows-compatibility) [Fixture chapter](techniques/windows-message-hook-chains.md#example)
 
 ~~~{.evidence file="windows-message-hooks"}
+~~~
+
+### Native Win32 queue and window callbacks {#windows-messages-native}
+
+**Observed on Windows Server 2025 Datacenter x64.** The hosted VM ran build 26100 with runner image `20261129.326.1`, MSVC 19.52.37029, linker 14.52.37029.0 and Windows SDK 10.0.26100.0. One fixture observed a single posted message in the non-removing and removal phases, followed by successful unhook and ordinary retrieval. The other fixture checked the extracted Common Controls v6 manifest, delivered a private synchronous message to two owned windows, and measured the target's subclass registration, delegation and removal. The sibling and unrelated message controls kept their baseline values. Both processes exited successfully.
+
+The transcript contains the environment, toolchain, manifest check and fixture output from December 10, 2026 UTC. [Native Actions job](https://github.com/everettjf/hook-book/actions/runs/48475625132/job/148910342430) · [Runner image](https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326) · [Reproduction](techniques/windows-window-subclass.md#native-reproduction)
+
+~~~{.evidence file="windows-messages-native"}
 ~~~
 
 ## Android DEX loading and proxies {#android-class-loading}

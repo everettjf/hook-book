@@ -1,0 +1,15 @@
+os=Microsoft Windows Server 2025 Datacenter version=10.0.26100 build=26100 arch=64-bit
+runner_image=win25-vs2026 image_version=20261129.326.1
+WindowsSDKVersion=10.0.26100.0\
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37029 for x64
+Microsoft (R) Incremental Linker Version 14.52.37029.0
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37029 for x64
+Microsoft (R) Incremental Linker Version 14.52.37029.0
+embedded_common_controls=6.0.0.0
+fixture=queue
+retrieved=1 first=1 second=1 unhooked=1 restored=1
+noremove_first=1 noremove_second=1 removal_order=21
+queue_exit=0
+fixture=window
+baseline=6 wrapped=7 sibling=6 control=13 restored=6 base=4 callback=1
+window_exit=0

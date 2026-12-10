@@ -8,13 +8,21 @@ A window subclass callback participates in message dispatch for a specific windo
 
 ## Example
 
-**Observed in Wine.** The fixture cross-builds two owned message-only windows of one class. Its callback observes a private `WM_APP` message, delegates through the subclass chain, and adds one to the returned result. It forwards an unrelated control message unchanged. Static inspection found imports for registration, lookup, removal, onward dispatch, and sending a window message. The first Wine run, with no application manifest, stopped at `GetWindowSubclass`. Microsoft documents a Common Controls v6 manifest requirement for this API. After embedding that dependency, the Wine run returned 6 before registration, 7 for the selected window, 6 for its sibling, 13 for the control, and 6 after removal. The base callback counted four calls and the subclass counted one. Windows runtime execution is still pending. [Experiment record](../experiments.md#windows-subclass)
+**Observed on Windows Server 2025 x64 and in Wine 11.0.** The fixture creates two owned message-only windows of one class. Its callback observes a private `WM_APP` message, delegates through the subclass chain, and adds one to the returned result. It forwards an unrelated control message unchanged. Static inspection found imports for registration, lookup, removal, onward dispatch, and sending a window message. The first Wine run, with no application manifest, stopped at `GetWindowSubclass`. Microsoft documents a Common Controls v6 manifest requirement for this API. After embedding that dependency, the Wine run returned 6 before registration, 7 for the selected window, 6 for its sibling, 13 for the control, and 6 after removal. The base callback counted four calls and the subclass counted one. The native MSVC binary carried the same v6 manifest dependency and reproduced all return values and counts. [Native evidence](../experiments.md#windows-messages-native) · [Wine evidence](../experiments.md#windows-subclass)
 
 ```sh
 sh experiments/windows-window-subclass/run.sh
 ```
 
 The runner uses an x64 MinGW-w64 toolchain to build the fixture and inspect it. In a matching MinGW, MSYS or Cygwin shell on Windows, it also runs the owned executable.
+
+### Native reproduction {#native-reproduction}
+
+Run the queue and window fixtures from PowerShell on x64 Windows with MSVC and the Windows SDK. The runner extracts the subclass fixture's embedded manifest and checks its Common Controls v6 dependency before executing the program.
+
+~~~powershell
+./experiments/windows-messages-native/run.ps1
+~~~
 
 ## Mechanism
 
@@ -42,4 +50,4 @@ GUI libraries and accessibility-related components can legitimately supply messa
 
 ## Lifecycle and limits
 
-Remove the known registration through its owning thread before retiring the callback data. The helper provides no callback reference counting. Confirm removal in the same fixture and issue another private message. An overlapping message or destroyed window needs its own lifetime policy. The checked PE imports establish build-time linkage. Behavior with message nesting, concurrency and native ComCtl32 versions awaits Windows execution. Compare with [COM interface dispatch](windows-com-dispatch.md), whose observer follows an interface pointer.
+Remove the known registration through its owning thread before retiring the callback data. The helper provides no callback reference counting. Confirm removal in the same fixture and issue another private message. An overlapping message or destroyed window needs its own lifetime policy. The checked PE imports establish build-time linkage. Message nesting, concurrent teardown and other native ComCtl32 versions remain open. Compare with [COM interface dispatch](windows-com-dispatch.md), whose observer follows an interface pointer.

@@ -1,0 +1,33 @@
+name: Native Win32 message fixtures
+
+on:
+  push:
+    paths:
+      - .github/workflows/windows-messages.yml
+      - experiments/windows-messages-native/run.ps1
+      - experiments/windows-message-hooks/main.c
+      - experiments/windows-window-subclass/main.c
+      - experiments/windows-window-subclass/fixture.manifest
+  pull_request:
+    paths:
+      - .github/workflows/windows-messages.yml
+      - experiments/windows-messages-native/run.ps1
+      - experiments/windows-message-hooks/main.c
+      - experiments/windows-window-subclass/main.c
+      - experiments/windows-window-subclass/fixture.manifest
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  messages:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run owned queue and window callback controls
+        shell: pwsh
+        run: ./experiments/windows-messages-native/run.ps1
