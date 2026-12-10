@@ -1,0 +1,27 @@
+name: Native Windows ETW fixture
+
+on:
+  push:
+    paths:
+      - .github/workflows/windows-etw.yml
+      - experiments/windows-etw/main.c
+      - experiments/windows-etw/run-native.ps1
+  pull_request:
+    paths:
+      - .github/workflows/windows-etw.yml
+      - experiments/windows-etw/main.c
+      - experiments/windows-etw/run-native.ps1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  etw:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect and read a trace from the fixture provider
+        shell: pwsh
+        run: ./experiments/windows-etw/run-native.ps1
