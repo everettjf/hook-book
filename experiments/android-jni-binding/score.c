@@ -98,12 +98,31 @@ JNIEXPORT jint JNICALL Java_org_hookbook_jnilab_Score_loaderContext(JNIEnv *env,
     return observations;
 }
 
-#ifdef BOOK_REGISTER
 static jint JNICALL registered_score(JNIEnv *env, jclass owner, jint value) {
     atomic_fetch_add(&wrapper_calls, 1);
     return Java_org_hookbook_jnilab_Score_score(env, owner, value) + 1;
 }
 
+static jint bind_fixture_score(JNIEnv *env, jclass target, jboolean wrap) {
+    const JNINativeMethod methods[] = {
+        { "score", "(I)I", (void *)(wrap ? registered_score : Java_org_hookbook_jnilab_Score_score) }
+    };
+    return (*env)->RegisterNatives(env, target, methods, 1);
+}
+
+JNIEXPORT jint JNICALL Java_org_hookbook_jnilab_Score_selectFixtureBinding(
+        JNIEnv *env, jclass owner, jclass target, jboolean wrap) {
+    return (*env)->IsSameObject(env, owner, target)
+        ? JNI_ERR : bind_fixture_score(env, target, wrap);
+}
+
+JNIEXPORT jint JNICALL Java_org_hookbook_jnilab_Score_clearFixtureBinding(
+        JNIEnv *env, jclass owner, jclass target) {
+    return (*env)->IsSameObject(env, owner, target)
+        ? JNI_ERR : (*env)->UnregisterNatives(env, target);
+}
+
+#ifdef BOOK_REGISTER
 JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
     (void)reserved;
     JNIEnv *env = NULL;
@@ -114,10 +133,7 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
     if (owner == NULL) {
         return JNI_ERR;
     }
-    const JNINativeMethod methods[] = {
-        { "score", "(I)I", (void *)registered_score }
-    };
-    const jint status = (*env)->RegisterNatives(env, owner, methods, 1);
+    const jint status = bind_fixture_score(env, owner, JNI_TRUE);
     (*env)->DeleteLocalRef(env, owner);
     return status == JNI_OK ? JNI_VERSION_1_6 : JNI_ERR;
 }

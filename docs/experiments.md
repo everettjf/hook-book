@@ -183,6 +183,15 @@ The transcript preserves the initial shell-only run followed by the separate she
 ~~~{.evidence file="android-jni-binding"}
 ~~~
 
+### Android JNI registration with two defining loaders {#android-jni-defining-loaders}
+
+**Observed on the Android 15 API 35 arm64 emulator.** The run used system image build 12960925, ART APEX version code 350820300, emulator 37.2.13.0, SDK build tools 35.0.1, NDK 29.0.14206865 and JDK 25.0.4. The APK and separate DEX were built from matching class bytes. The APK asset matched the shell DEX and the native libraries matched the shell libraries. The additional phase ran under an app UID with SELinux enforcing. It compared the two class objects, exercised both definitions at every phase and verified removal of just the second binding. The original shell and APK cases also passed, and the runner removed the package.
+
+The transcript preserves the build and emulator lines and the selected APK phase. [Reproduction](techniques/android-jni-binding.md#jni-two-defining-loaders)
+
+~~~{.evidence file="android-jni-defining-loaders"}
+~~~
+
 ## Android ELF binding {#android-elf}
 
 **Observed artifacts and native execution.** NDK 29.0.14206865 targeted aarch64 and API 28, with execution on the same Android 15 API 35 ARM64 emulator. One executable called the matching provider in its fixture directory. An alternate provider produced a different result. The control remained unchanged and a fresh launch after restoring the first provider returned the baseline. [Fixture chapter](techniques/android-elf-binding.md#example)

@@ -250,6 +250,17 @@ EVIDENCE = {
     "android-app-trace": "restored: enabled=false result=6 control=8",
     "android-elf-binding": "restored score=6 control=13",
     "android-jni-binding": "native_thread_lookup=app_class_missing bootstrap_control=found global_ref_call=13",
+    "android-jni-defining-loaders": (
+        "package:com.google.android.art versionCode:350820300",
+        "APK and separate DEX builds used byte-identical Score class inputs",
+        "APK asset contains the same DEX used in shell ART",
+        "same_binary_name=true distinct_classes=true",
+        "baseline app=6 second=6",
+        "wrapped app=6 second=7",
+        "restored app=6 second=6",
+        "unregistered app=6 second=UnsatisfiedLinkError named_calls=7 wrapper_calls=1",
+        "Fixture package removed",
+    ),
     "android-binder-boundary": "Correlated oneway kernel events: local=0 remote_submission=1 remote_receipt=1",
     "android-binder-effects": (
         "SDK=35 ABI=arm64-v8a build-tools=35.0.1",
