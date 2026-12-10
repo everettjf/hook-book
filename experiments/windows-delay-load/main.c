@@ -52,6 +52,27 @@ int main(void) {
     const int remains_loaded = GetModuleHandleW(L"bookdelay.dll") != NULL;
     const int restored = __imp_book_delay_score == initial;
     printf("unload_result=%d loaded=%d restored=%d\n", unloaded, remains_loaded, restored);
-    return before || first != 6 || !loaded || !changed || second != 8 || !stable ||
-        (unloaded && (remains_loaded || !restored));
+    const int supports_unload = descriptor->rvaUnloadIAT != 0;
+    if (before || first != 6 || !loaded || !changed || second != 8 || !stable ||
+            unloaded != supports_unload || remains_loaded == unloaded || restored != unloaded) {
+        return 3;
+    }
+    if (!unloaded) {
+        return 0;
+    }
+
+    const int third = book_delay_score(5);
+    const score_fn rebound = __imp_book_delay_score;
+    const int loaded_again = GetModuleHandleW(L"bookdelay.dll") != NULL;
+    const int changed_again = rebound != initial;
+    printf("third=%d loaded=%d owner=%s changed=%d\n",
+        third, loaded_again, destination(rebound), changed_again);
+
+    const int unloaded_again = __FUnloadDelayLoadedDLL2("bookdelay.dll") != 0;
+    const int still_loaded = GetModuleHandleW(L"bookdelay.dll") != NULL;
+    const int restored_again = __imp_book_delay_score == initial;
+    printf("final_unload_result=%d loaded=%d restored=%d\n",
+        unloaded_again, still_loaded, restored_again);
+    return third != 10 || !loaded_again || !changed_again ||
+        !unloaded_again || still_loaded || !restored_again;
 }

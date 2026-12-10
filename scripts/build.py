@@ -31,6 +31,18 @@ EVIDENCE = {
     "apple-networkextension-surfaces": "compiler: 'NEURLFilterManager' is only available in macOS 26.0 or newer",
     "apple-shared-cache": "platform=1 cache_path=1 cache_header=0 stat=present",
     "windows-delay-load": "unload_result=0 loaded=1 restored=0",
+    "windows-delay-native": (
+        "os=Microsoft Windows Server 2025 Datacenter version=10.0.26100",
+        "build_unload=0",
+        "delay_directory_size=64 unload_iat_present=0",
+        "unload_result=0 loaded=1 restored=0",
+        "build_unload=1",
+        "delay_directory_size=64 unload_iat_present=1",
+        "unload_result=1 loaded=0 restored=1",
+        "third=10 loaded=1 owner=provider changed=1",
+        "final_unload_result=1 loaded=0 restored=1",
+        "fixture_exit=0",
+    ),
     "windows-object-handle-controls": (
         "open_narrow granted=0x00101000 same_child=1 wait=258 set_priority=0 error=5",
         "duplicate_narrow granted=0x00101000 same_child=1 wait=258 set_priority=0 error=5",

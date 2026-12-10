@@ -1,0 +1,29 @@
+name: Native Windows delay import fixture
+
+on:
+  push:
+    paths:
+      - .github/workflows/windows-delay.yml
+      - experiments/windows-delay-load/*.c
+      - experiments/windows-delay-native/run.ps1
+  pull_request:
+    paths:
+      - .github/workflows/windows-delay.yml
+      - experiments/windows-delay-load/*.c
+      - experiments/windows-delay-native/run.ps1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  delay:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run delay import restoration and reload controls
+        shell: pwsh
+        run: ./experiments/windows-delay-native/run.ps1

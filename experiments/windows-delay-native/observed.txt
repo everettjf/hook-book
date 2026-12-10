@@ -1,0 +1,31 @@
+os=Microsoft Windows Server 2025 Datacenter version=10.0.26100 build=26100 arch=64-bit
+runner_image=win25-vs2026 image_version=20261129.326.1 admin_token=True
+WindowsSDKVersion=10.0.26100.0\
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37029 for x64
+Microsoft (R) Incremental Linker Version 14.52.37029.0
+build_unload=0
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37029 for x64
+Microsoft (R) Incremental Linker Version 14.52.37029.0
+Section contains the following delay load imports:
+bookdelay.dll
+00000001400014AC     0 book_delay_score
+delay_directory_size=64 unload_iat_present=0
+before loaded=0 owner=caller
+first=6 loaded=1 owner=provider changed=1
+second=8 stable=1
+unload_result=0 loaded=1 restored=0
+fixture_exit=0
+build_unload=1
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37029 for x64
+Microsoft (R) Incremental Linker Version 14.52.37029.0
+Section contains the following delay load imports:
+bookdelay.dll
+00000001400014AC  00000001400014AC     0 book_delay_score
+delay_directory_size=64 unload_iat_present=1
+before loaded=0 owner=caller
+first=6 loaded=1 owner=provider changed=1
+second=8 stable=1
+unload_result=1 loaded=0 restored=1
+third=10 loaded=1 owner=provider changed=1
+final_unload_result=1 loaded=0 restored=1
+fixture_exit=0

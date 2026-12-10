@@ -50,6 +50,15 @@ The Windows compatibility runs in this log use the x86-64 Wine Stable package 11
 ~~~{.evidence file="windows-delay-load"}
 ~~~
 
+### Native Windows delay-load restoration and rebinding {#windows-delay-native}
+
+**Observed on Windows Server 2025 Datacenter x64.** The hosted VM ran build 26100 with runner image `20261129.326.1`, MSVC 19.52.37029, linker 14.52.37029.0 and Windows SDK 10.0.26100.0. Both builds used the same DLL, the default MSVC delay helper, and one delay-loaded function. Only the build with `/delay:unload` supplied an unload IAT. It restored the initial thunk, unloaded the module, bound again on the next call and cleared the binding a second time. The default build's unsuccessful unload returned control without changing its live slot. The runner used an administrator token and both processes exited successfully.
+
+The transcript contains the environment, linker and compiler versions, the selected DUMPBIN lines and the fixture's complete phase output from December 10, 2026 UTC. The same revision passed the GNU build's existing no-unload control under Wine 11.0. [Native Actions job](https://github.com/everettjf/hook-book/actions/runs/48474141235/job/148905441182) · [Runner image](https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326) · [Reproduction](techniques/windows-pe-binding.md#native-delay-import)
+
+~~~{.evidence file="windows-delay-native"}
+~~~
+
 ## Windows object handle outcome controls {#windows-object-handle-controls}
 
 **Observed in Wine 11.0.** MinGW-w64 GCC 16.2.0 and GNU Binutils 2.47.20260726 built and inspected the x64 user-mode executable. Its five handles all identified the same owned child. Explicit narrow opens and duplicates lacked the right to set priority. A same-access duplicate and the original wide handle retained that operation. The app closed its handles and the child exited with code 23. The first harness revision expected the full granted mask to match the wide request exactly. The measured mask included Wine's `PROCESS_SET_LIMITED_INFORMATION` mapping, so the final harness checks required rights and separately records the full grant. This run supplies the independent user-mode controls for a future kernel experiment. [Environment](#windows-compatibility) · [Chapter and reproduction](techniques/windows-kernel-callbacks.md#object-handle-controls)
