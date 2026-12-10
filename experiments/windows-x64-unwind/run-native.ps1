@@ -15,7 +15,9 @@ Push-Location $scratch
 try {
     $assemble = "clang --target=x86_64-pc-windows-msvc -c `"$fixture\frame.S`" -o frame.obj"
     $program = "cl /std:c11 /W3 /O1 `"$fixture\main.c`" frame.obj /link /out:unwind.exe"
-    & cmd.exe /d /c "call `"$vcvars`" && set WindowsSDKVersion && clang --version && $assemble && $program"
+    $assembleLive = "clang --target=x86_64-pc-windows-msvc -c `"$fixture\live-frame.S`" -o live-frame.obj"
+    $liveProgram = "cl /std:c11 /W3 /O1 `"$fixture\live.c`" live-frame.obj /link /out:live.exe"
+    & cmd.exe /d /c "call `"$vcvars`" && set WindowsSDKVersion && clang --version && $assemble && $program && $assembleLive && $liveProgram"
     if ($LASTEXITCODE -ne 0) { throw "Unwind fixture build exited with $LASTEXITCODE." }
 
     $object = & llvm-readobj --unwind frame.obj
@@ -48,6 +50,15 @@ try {
     }
     if (-not ($lines -cmatch '^in_image_gap registration=success lookup=(present|absent)$')) {
         throw 'The fixture did not report its in-image lookup.'
+    }
+    $live = & .\live.exe
+    $status = $LASTEXITCODE
+    $live | Write-Output
+    Write-Output "live_fixture_exit=$status"
+    if ($status -ne 0
+        -or $live -cnotcontains 'live caller reconstruction: frames=2 caller_ip=1 caller_sp=1 rbx=1'
+        -or $live -cnotcontains 'live normal return: result=6 captures=1') {
+        throw 'The live caller reconstruction controls failed.'
     }
 } finally {
     Pop-Location
