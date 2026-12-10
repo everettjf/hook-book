@@ -54,6 +54,26 @@ try {
             'entry_changed=1 entry_restored=1'
         )
         if (($lines -join "`n") -cne ($expected -join "`n")) { throw 'The fixture output differs from the expected phase controls.' }
+
+        $sehProvider = "cl /std:c11 /W3 $optimization /LD `"$PSScriptRoot\seh-provider.c`" /link /out:bookseh.dll /implib:bookseh.lib"
+        $sehProgram = "cl /std:c11 /W3 $optimization /I`"$source\include`" `"$PSScriptRoot\seh.c`" buffer.obj hook.obj trampoline.obj hde64.obj bookseh.lib /link /out:seh.exe"
+        & cmd.exe /d /c "call `"$vcvars`" && $sehProvider && $sehProgram"
+        if ($LASTEXITCODE -ne 0) { throw "SEH fixture build exited with $LASTEXITCODE." }
+
+        $sehLines = & .\seh.exe
+        $sehStatus = $LASTEXITCODE
+        $sehLines | Write-Output
+        Write-Output "seh_fixture_exit=$sehStatus"
+        if ($sehStatus -ne 0) { throw "The SEH detour fixture exited with $sehStatus." }
+        $sehExpected = @(
+            'seh_baseline normal=6 caught=1 filter_before_unwind=1 provider_unwind=1 wrapper_entries=0 wrapper_unwind=0 provider_before_wrapper=0'
+            'seh_enabled normal=7 caught=1 filter_before_unwind=1 provider_unwind=1 wrapper_entries=2 wrapper_unwind=1 provider_before_wrapper=1'
+            'seh_disabled normal=6 caught=1 filter_before_unwind=1 provider_unwind=1 wrapper_entries=0 wrapper_unwind=0 provider_before_wrapper=0'
+            'seh_entry_changed=1 seh_entry_restored=1'
+        )
+        if (($sehLines -join "`n") -cne ($sehExpected -join "`n")) {
+            throw 'The SEH fixture output differs from the expected phase controls.'
+        }
     }
 } finally {
     Pop-Location

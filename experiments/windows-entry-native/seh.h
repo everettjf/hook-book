@@ -1,0 +1,11 @@
+#ifndef BOOK_ENTRY_SEH_H
+#define BOOK_ENTRY_SEH_H
+
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+
+#define BOOK_RAISE_INPUT (-1)
+#define BOOK_EXCEPTION_CODE ((DWORD)0xE0424242)
+#define BOOK_EXCEPTION_PAYLOAD ((ULONG_PTR)0x534548)
+
+#endif

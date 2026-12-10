@@ -5,12 +5,12 @@ on:
     paths:
       - .github/workflows/windows-entry.yml
       - experiments/windows-entry-detour/*.c
-      - experiments/windows-entry-native/run.ps1
+      - experiments/windows-entry-native/*
   pull_request:
     paths:
       - .github/workflows/windows-entry.yml
       - experiments/windows-entry-detour/*.c
-      - experiments/windows-entry-native/run.ps1
+      - experiments/windows-entry-native/*
   workflow_dispatch:
 
 permissions:
