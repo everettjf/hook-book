@@ -55,6 +55,18 @@ EVIDENCE = {
         "private_sample lookup: before=absent registered=present removed=absent",
     ),
     "windows-entry-detour": "entry_changed=1 entry_restored=1",
+    "windows-entry-native": (
+        "os=Microsoft Windows Server 2025 Datacenter version=10.0.26100",
+        "MinHook v1.3.4 c3fcafdc10146beb5919319d0683e44e3c30d537",
+        "optimization=/Od",
+        "optimization=/O2",
+        "2 book_score",
+        "baseline imported=6 resolved=6 control=13 wrapper_calls=0 provider_calls=2",
+        "enabled imported=7 resolved=7 control=13 wrapper_calls=2 provider_calls=4",
+        "disabled imported=6 resolved=6 control=13 wrapper_calls=2 provider_calls=6",
+        "entry_changed=1 entry_restored=1",
+        "fixture_exit=0",
+    ),
     "windows-hotpatch-layout": (
         "Verified baseline return and prepared entry nop for both architectures.",
         "Verified ARM64 unchanged entry instructions and input-section-dependent padding.",

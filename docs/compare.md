@@ -2,7 +2,7 @@
 
 | Technique | State that can change | Path outside that surface | Evidence in this edition |
 | --- | --- | --- | --- |
-| [Windows entry detour](techniques/windows-entry-detour.md) | Loaded entry instructions | Inlined code | x64 call counters and restored bytes in Wine |
+| [Windows entry detour](techniques/windows-entry-detour.md) | Loaded entry instructions | Inlined code | x64 call counters and restored bytes on Windows Server 2025 and Wine |
 | [macOS Objective-C IMP replacement](techniques/macos-objc-imp.md) | A method implementation pointer | A previously captured IMP | Local runtime replacement |
 | [iOS import rebinding](techniques/ios-imported-binding.md) | A resolved slot in one caller image | A direct same-image call or a separate importing image | Simulator slot observations, classic replacement and restoration |
 | [Android ART interception](techniques/android-art-method.md) | Runtime event state or method version | Another class definition or dispatch path | Emulator method entry, normal return and exceptional unwind with a thread control |

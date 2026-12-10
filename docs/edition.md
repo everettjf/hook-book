@@ -1,5 +1,9 @@
 # Editions and errata {#edition}
 
+## 0.2.3 preview
+
+The Windows entry detour chapter adds native Windows Server 2025 runs at two optimization settings. Both call paths, the original function counts and the sampled entry bytes recovered after disabling the detour. [Native evidence](experiments.md#windows-entry-native)
+
 ## 0.2.2 preview
 
 The vectored exception and first-chance debug chapters add Windows Server 2025 execution evidence. The tests correlate the debugger's continuation decisions with the child's callback counts and confirm recovery after the observer is removed or the debug session ends. [Native evidence](experiments.md#windows-exception-native)
