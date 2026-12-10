@@ -22,7 +22,25 @@ The script uses Clang, `lld-link`, `llvm-readobj`, `llvm-objdump`, and `strings`
 sh experiments/windows-delay-load/run.sh
 ```
 
-The GNU runner uses MinGW-w64 GCC, `dlltool` and `objdump`. It can execute under its supported Windows shells or with an explicit `BOOK_WINE` and dedicated `WINEPREFIX`. The forwarded-import runner also accepts Wine. These observations come from Wine 11.0, with native Windows execution still open. [GNU-DLLTOOL](../references.md#gnu-dlltool) · [Compatibility environment](../experiments.md#windows-compatibility)
+The GNU runner uses MinGW-w64 GCC, `dlltool` and `objdump`. It can execute under its supported Windows shells or with an explicit `BOOK_WINE` and dedicated `WINEPREFIX`. The forwarded-import runner also accepts Wine. The recorded forwarder result comes from Wine 11.0. Native Windows forwarder execution remains open. [GNU-DLLTOOL](../references.md#gnu-dlltool) · [Compatibility environment](../experiments.md#windows-compatibility)
+
+### Native delay-import restoration {#native-delay-import}
+
+**Observed on Windows Server 2025 x64.** Two executables share the same source and provider DLL. Both use `/DELAYLOAD:bookdelay.dll`. The second adds `/delay:unload`. DUMPBIN classifies the provider under delay imports in both images. At runtime the program matches the descriptor's IAT RVA to the linker-generated slot and reads it before and after each operation. [WIN-DUMPBIN-IMPORTS](../references.md#win-dumpbin-imports) · [Native transcript](../experiments.md#windows-delay-native)
+
+| Phase | Default MSVC build | MSVC build with `/delay:unload` |
+| --- | --- | --- |
+| Before the first call | DLL absent and slot points into caller | Same |
+| First and second call | DLL mapped, slot points into provider, returns 6 and 8 | Same |
+| Explicit unload request | Helper reports failure, DLL stays mapped and slot retains the bound value | Helper succeeds, DLL disappears and slot equals its original value |
+| Call after successful unload | Outside this control | DLL reloads, slot points into provider and call returns 10 |
+| Final cleanup | Process exits with DLL still mapped | Second unload succeeds and restores the slot again |
+
+The test checks that rebinding changes the slot away from the initial thunk. It does not rely on the provider taking a new address on reload. Run the fixture from PowerShell on x64 Windows with MSVC and the Windows SDK.
+
+~~~powershell
+./experiments/windows-delay-native/run.ps1
+~~~
 
 ## Mechanism
 
@@ -56,4 +74,4 @@ A facade can legitimately point into a different module. Delay-load thunks and t
 
 ## Lifecycle and limits
 
-Record the compiler, linker, architecture, import mode, loaded module lifetimes, and relevant indirect-call policy. Loading, unloading, duplicate provider names, and concurrent resolutions can invalidate a pointer baseline. An equivalent cooperative wrapper would keep a typed reference to the expected provider and verify behavior after withdrawal. Do not claim that restoring a pointer also restores an unloaded DLL or already issued calls. A second call confirms one stable bound phase. Successful delay unload and renewed binding need a build with support for that transition and a separate test. Native Windows policy, ABI variants, concurrent first calls and performance remain open. [WIN-CFG](../references.md#win-cfg) · [Entry detours](windows-entry-detour.md)
+Record the compiler, linker, architecture, import mode, loaded module lifetimes, and relevant indirect-call policy. Loading, unloading, duplicate provider names, and concurrent resolutions can invalidate a pointer baseline. An equivalent cooperative wrapper would keep a typed reference to the expected provider and verify behavior after withdrawal. Do not claim that restoring a pointer also restores an unloaded DLL or already issued calls. The second call in each build confirms one stable bound phase. The native reload sequence measures the original import route with a single provider and no additional module references. It leaves concurrent first calls, other ABI and policy conditions, additional references, and performance open. [WIN-CFG](../references.md#win-cfg) · [Entry detours](windows-entry-detour.md)

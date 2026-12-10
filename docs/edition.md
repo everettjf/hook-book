@@ -1,5 +1,9 @@
 # Editions and errata {#edition}
 
+## 0.2.4 preview
+
+The Windows PE binding chapter adds native delay-load builds with and without unload support. The unload-capable build restored its original slot, rebound on the next call and unloaded again. [Native evidence](experiments.md#windows-delay-native)
+
 ## 0.2.3 preview
 
 The Windows entry detour chapter adds native Windows Server 2025 runs at two optimization settings. Both call paths, the original function counts and the sampled entry bytes recovered after disabling the detour. [Native evidence](experiments.md#windows-entry-native)
