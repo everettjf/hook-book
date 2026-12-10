@@ -1,5 +1,9 @@
 # Editions and errata {#edition}
 
+## 0.2.12 preview
+
+The Windows entry detour chapter adds native x64 function-table lookup and live stack reconstruction. It compares registration and lookup inside a mapped image with the registration lifecycle of a private range. A second executable checks a reconstructed caller against independent register and stack values from its active call chain. [Experiment evidence](experiments.md#windows-x64-unwind-native)
+
 ## 0.2.11 preview
 
 The CLR ReJIT chapter measures three managed call paths through recompilation and a target-only revert on x64 Windows and ARM64 macOS. All three target diagnostics recover while both transformed caller diagnostics persist. The experiment records a profiler-free control and the conditions needed to interpret method-load events. [Experiment evidence](experiments.md#clr-rejit-versioning)

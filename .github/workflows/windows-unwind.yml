@@ -1,0 +1,31 @@
+name: Native Windows x64 unwind fixture
+
+on:
+  push:
+    paths:
+      - .github/workflows/windows-unwind.yml
+      - experiments/windows-x64-unwind/*.c
+      - experiments/windows-x64-unwind/*.S
+      - experiments/windows-x64-unwind/run-native.ps1
+  pull_request:
+    paths:
+      - .github/workflows/windows-unwind.yml
+      - experiments/windows-x64-unwind/*.c
+      - experiments/windows-x64-unwind/*.S
+      - experiments/windows-x64-unwind/run-native.ps1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unwind:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check static and dynamic unwind metadata and caller recovery
+        shell: pwsh
+        run: ./experiments/windows-x64-unwind/run-native.ps1

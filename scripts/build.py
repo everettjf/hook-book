@@ -80,6 +80,15 @@ EVIDENCE = {
         "in_image_gap registration=success lookup=absent",
         "private_sample lookup: before=absent registered=present removed=absent",
     ),
+    "windows-x64-unwind-native": (
+        "os=Microsoft Windows Server 2025 Datacenter version=10.0.26100",
+        "after_push caller_ip=1 caller_sp=1 rbx=1",
+        "in_image_gap registration=success lookup=absent",
+        "private_sample lookup: before=absent registered=present removed=absent",
+        "live caller reconstruction: frames=2 caller_ip=1 caller_sp=1 rbx=1",
+        "live normal return: result=6 captures=1",
+        "live_fixture_exit=0",
+    ),
     "windows-entry-detour": "entry_changed=1 entry_restored=1",
     "windows-entry-native": (
         "os=Microsoft Windows Server 2025 Datacenter version=10.0.26100",
