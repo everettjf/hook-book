@@ -16,13 +16,36 @@ The Linux `ptrace(2)` manual documents stops, requests and continuation semantic
 | Traced child | Suppressed at signal-delivery stop | Delivered after tracer continuation | Handler runs after detach | 0, 1, 2 |
 | Fresh plain child | Handler | Handler | Handler | 1, 2, 3 |
 
-The traced child reports its parent in `TracerPid` before the selected signals and no tracer after detach. The parent verifies child exit and the runner removes the temporary device directory. The measured SELinux context was `u:r:shell:s0`, in enforcing mode, as UID 2000. The app sandbox, arbitrary process attachment and physical devices remain unverified. [Raw output and versions](../experiments.md#android-ptrace-signals)
+The traced child reports its parent in `TracerPid` before the selected signals and no tracer after detach. The parent verifies child exit and the runner removes the temporary device directory. The measured SELinux context was `u:r:shell:s0`, in enforcing mode, as UID 2000. The following comparison exercises the owned-child sequence from an app-launched executable. [Raw output and versions](../experiments.md#android-ptrace-signals)
 
 ```sh
 ANDROID_SERIAL="$EMULATOR_SERIAL" sh experiments/android-ptrace-signals/run.sh
 ```
 
 Set `ANDROID_HOME` to the SDK containing the named NDK and select an owned API 35 ARM64 emulator.
+
+### APK launch context and signal masks {#app-domain-control}
+
+**Observed on the same Android 15 API 35 arm64 emulator.** A signed APK starts the same native test binary as an executable from its installed package directory. The test binary then forks only its own children. The two APKs differ in the declared `android:debuggable` flag and carry byte-identical DEX and native images. In both cases the executable reports the same UID and SELinux context as its launching app, a `PR_GET_DUMPABLE` value of 1, and an inherited mask blocking `SIGUSR1`. The shell-launched control reports UID 2000, the shell domain and an unblocked `SIGUSR1`. [ANDROID-APP-DEBUGGABLE](../references.md#android-app-debuggable) · [Experiment transcript](../experiments.md#android-ptrace-apk)
+
+The preliminary APK run returned zero handler calls in the plain baseline and exited before the traced phase. Linux preserves the signal mask across `execve` and copies it to a forked child. After the fixture explicitly unblocked its own test signal in each child, both APKs completed with `1,2,3` for the plain baselines and `0,1,2` for the traced child. Each verified detach and successful child exit. The app itself kept its original signal mask. [LINUX-SIGNAL](../references.md#linux-signal)
+
+~~~text
+Launcher -> native executable with inherited mask
+                         |
+                         v
+                  owned forked child -> unblock selected SIGUSR1
+                                            |
+                              plain control or traced delivery
+~~~
+
+The recorded application flag describes the launching APK. The dumpable value describes the native executable after launch. The observation covers the executable's own cooperating children. Attaching a debugger to the app process itself, arbitrary targets, other sandbox domains and physical devices remain open.
+
+~~~sh
+ANDROID_SERIAL="$EMULATOR_SERIAL" sh experiments/android-ptrace-apk/run.sh
+~~~
+
+Use the same dedicated emulator and NDK as the shell fixture, plus SDK build tools 35.0.1 and a JDK with Java 8 cross-compilation support.
 
 ## Mechanism
 

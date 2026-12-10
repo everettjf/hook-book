@@ -34,7 +34,7 @@ case "$directory" in /data/local/tmp/hookbook-ptrace.??????) guest=$directory ;;
 "$adb" push "$scratch/fixture" "$guest/fixture" >/dev/null
 "$adb" shell chmod 700 "$guest/fixture"
 status=0
-"$adb" shell "$guest/fixture" > "$scratch/trace" || status=$?
+"$adb" shell "$guest/fixture" --report-context > "$scratch/trace" || status=$?
 cat "$scratch/trace"
 test "$status" = 0
 test "$(grep -cx 'tracee mode=plain tracer_before=none tracer_after=none signal_counts=1,2,3' "$scratch/trace")" = 2
