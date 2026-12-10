@@ -32,6 +32,19 @@ The transcript contains selected environment, compiler, import and fixture lines
 ~~~{.evidence file="windows-x64-unwind"}
 ~~~
 
+### Native Windows x64 unwind and live caller recovery {#windows-x64-unwind-native}
+
+**Observed on Windows Server 2025 Datacenter x64.** The hosted VM ran build 26100 with runner image `20261129.326.1`. Clang 20.1.8 assembled the frames. MSVC 19.52.37029 and Windows SDK 10.0.26100.0 built and linked the C programs with `/O1`. The original assembly object's static function record had one register save and one stack allocation. The ordinary framed and leaf calls returned 6 for input 3.
+
+The native synthetic contexts recovered caller `RIP`, `RSP` and `RBX` at all four static sample points. The added in-image registration reported success while the gap lookup remained absent. In a private read-only range, the equivalent body context recovered the same caller values. Lookup was absent before registration, present during it, and absent after removal. The private range was inspected as data.
+
+The separate live executable captured an active context and completed two unwind steps. The inner test recovered the known resume address and the input value held in `RBX`. The next step recovered the outer resume address, outer stack pointer and original `RBX` passed into the test before the call. The outer frame sets a sentinel in `RBX` that differs from the inner frame's input. The real call returned 6, with one capture. The first attempt at the live runner stopped before execution at a PowerShell syntax error in the output check. The recorded run used the corrected check.
+
+These observations cover a single thread in an owned process. The live fixture uses the no-handler mode and never dispatches an exception. The transcript selects environment, metadata and result lines from the Windows Actions log. [Native Actions job](https://github.com/everettjf/hook-book/actions/runs/48481974138) · [Fixture and reproduction](techniques/windows-entry-detour.md#x64-live-stack-control)
+
+~~~{.evidence file="windows-x64-unwind-native"}
+~~~
+
 ### Windows compatibility environment {#windows-compatibility}
 
 The Windows compatibility runs in this log use the x86-64 Wine Stable package 11.0_1 on macOS 27.2 (26B123), arm64, with Rosetta available for the x86-64 executable. The package SHA-256 matched the release asset digest `b50dc50ec7f41d58b115a6b685d4d1315ba3c797bd3aa0f49213f2703cb82388`. Each sample ran from a temporary build folder with a dedicated Wine prefix. This environment implements Win32 APIs and produces a separate class of results from the Windows kernel and system libraries. [WINE-MAC-11](references.md#wine-mac-11)

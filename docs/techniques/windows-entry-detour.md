@@ -79,7 +79,7 @@ Current RIP --> function-table lookup --> unwind record and position
 Current RSP + saved registers --------> reconstructed caller context
 ```
 
-**Observed in Wine 11.0.** A fixture function saves `RBX`, reserves 32 bytes and restores both before returning. The COFF record describes the save at offset 1 and the allocation at offset 5. A separate leaf control has no entry. The runner uses a synthetic register and stack context at four known addresses in the framed function. `RtlVirtualUnwind` recovers the expected caller `RIP`, caller `RSP` and `RBX` from all four.
+**Observed on Windows Server 2025 and Wine 11.0.** A fixture function saves `RBX`, reserves 32 bytes and restores both before returning. The COFF record describes the save at offset 1 and the allocation at offset 5. A separate leaf control has no entry. The runner uses a synthetic register and stack context at four known addresses in the framed function. `RtlVirtualUnwind` recovers the expected caller `RIP`, caller `RSP` and `RBX` from all four.
 
 | Sample point | Stack operations already completed |
 | --- | --- |
@@ -88,13 +88,29 @@ Current RSP + saved registers --------> reconstructed caller context
 | Body | `RBX` saved and 32 bytes reserved |
 | Epilog at the pop | 32 bytes released, `RBX` still on stack |
 
-A second control has the same instructions and no static entry. Registering a table for its address inside the image returned success, but lookup still returned no entry. That matches the pinned Wine x64 implementation, which returns the result of the image-table search when a loaded image table is available. In the separate private read-only sample, lookup found the dynamically registered entry, the body context unwound correctly, and removing the table restored the absent lookup. The sample page was used as data for the unwinder. Ordinary calls were exercised on the original image functions. [WIN-RTL-VIRTUAL-UNWIND](../references.md#win-rtl-virtual-unwind) · [WINE-X64-UNWIND](../references.md#wine-x64-unwind) · [Experiment record](../experiments.md#windows-x64-unwind)
+A second control has the same instructions and no static entry. On both tested environments, adding a function table for its address inside the image succeeded and lookup still returned no entry. The pinned Wine implementation returns the result of the image-table search when a loaded image table is available. The Windows result establishes the lookup outcome on the measured build. The public API documents the dynamic list and active-table lookup, without specifying precedence for this overlap. In the separate private read-only sample, lookup found the dynamically registered entry, the body context unwound correctly, and removing the table restored the absent lookup. The sample page was used as data for the unwinder. Ordinary calls were exercised on the original image functions. The supported removal API accepts the original registration array. Keep that array and its referenced metadata valid while any observer can use the registration. [WIN-RTL-DELETE-FUNCTION](../references.md#win-rtl-delete-function) · [WIN-RTL-VIRTUAL-UNWIND](../references.md#win-rtl-virtual-unwind) · [WINE-X64-UNWIND](../references.md#wine-x64-unwind) · [Experiment record](../experiments.md#windows-x64-unwind)
 
 ```sh
 BOOK_WINE="$WINE_EXECUTABLE" WINEPREFIX="$TEST_PREFIX" sh experiments/windows-x64-unwind/run.sh
 ```
 
-The runner uses an x64 MinGW-w64 compiler with LLVM object tools. It can also run in a compatible shell on Windows. The recorded test uses Wine and synthetic contexts. A native replay of this unwind experiment, an actual exception in an installed detour and concurrent teardown remain open.
+The compatibility runner uses an x64 MinGW-w64 compiler with LLVM object tools. For the native Windows reproduction, install the MSVC x64 build tools and put `clang` and `llvm-readobj` on `PATH`. The runner selects the x64 MSVC environment before building.
+
+### Live x64 stack control {#x64-live-stack-control}
+
+The second native executable captures the thread context from a helper called by a framed assembly routine. The inner frame saves `RBX` and uses it to hold the input. The outer frame places a distinct sentinel in `RBX` and passes that value and its stack pointer into the test before calling. Two `RtlVirtualUnwind` steps use live addresses and stack contents. The first resolves the helper back to the inner frame and checks the expected resume address and the input in `RBX`. The second checks the outer frame's known resume address, stack pointer and preserved `RBX`. Ordinary execution then returns 6 for input 3. [WIN-RTL-CAPTURE-CONTEXT](../references.md#win-rtl-capture-context) · [Native experiment record](../experiments.md#windows-x64-unwind-native)
+
+```text
+Active call chain     outer frame --> inner frame --> capture helper
+Unwind observations   helper      --> inner frame --> outer frame
+Independent checks    inner resume, outer resume, outer RSP and RBX, normal return value
+```
+
+```powershell
+./experiments/windows-x64-unwind/run-native.ps1
+```
+
+The fixture uses a same-process observer on its own thread and the no-handler unwind mode. It measures metadata lookup and caller reconstruction without raising an exception or installing a detour. Exception propagation through an active detour and concurrent removal remain open.
 
 ## Detection
 
@@ -106,10 +122,10 @@ The runner uses an x64 MinGW-w64 compiler with LLVM object tools. It can also ru
                                   [Process entry and body]
 ```
 
-An authorized debugger can compare an image-relative entry against the exact loaded build after accounting for expected relocation and patching. A branch difference establishes a code difference. For a stack observation, compare the exact program counter and stack state to the expected prolog and available unwind metadata. An unmatched address may belong to a true leaf, newly registered code, or an incomplete capture. A sanctioned runtime such as a JIT can legitimately supply its own tables. An execution trace of one known input can establish whether that invocation traversed the wrapper. Debugger breakpoints, sanctioned hotpatching, and approved instrumentation can yield changes. A same-process checker has limited independence, and an entry-only checker misses changed import slots or other equivalent call paths.
+An authorized debugger can compare an image-relative entry against the exact loaded build after accounting for expected relocation and patching. A branch difference establishes a code difference. For a stack observation, compare the exact program counter and stack state to the expected prolog and available unwind metadata. An unmatched address may belong to a true leaf, newly registered code, or an incomplete capture. A sanctioned runtime such as a JIT can legitimately supply its own tables. An execution trace of one known input can establish whether that invocation traversed the wrapper. Debugger breakpoints, sanctioned hotpatching, and approved instrumentation can yield changes. A same-process checker has limited independence, and an entry-only checker misses changed import slots or other equivalent call paths. For stack-based detection, use an externally acquired thread context and approved matching image where the observer can read the thread's registers, stack and mapped metadata. Record whether the observer can resolve runtime-published function tables. Incomplete access can yield a shorter or misleading walk. A single reconstructed frame does not establish whether a redirection was authorized.
 
 An offline observer with the exact PE and a matching decoder can check image Guard declarations, target RVAs and the calling instruction independently. A legitimate mixed build can contain guarded and ordinary call sites. A trusted process-policy query and call-specific runtime observation are needed for conclusions about enforcement. Compare the runtime destination entry with the approved build before drawing conclusions about changes to that entry. [WIN-CFG-PE-METADATA](../references.md#win-cfg-pe-metadata)
 
 ## Validation and recovery
 
-The fixtures exercise calls on one thread and compare the known entry inside their own process. They check recovery before uninitializing MinHook. The native run used the recorded VM's ordinary launch configuration. It leaves effective mitigation state, a debugger trace, timing, unwind behavior, concurrent teardown and effects outside the sampled entry bytes open. [Native experiment](../experiments.md#windows-entry-native) · [Wine experiment](../experiments.md#windows)
+The fixtures exercise calls on one thread and compare the known entry inside their own process. They check recovery before uninitializing MinHook. The native run used the recorded VM's ordinary launch configuration. The separate unwind controls cover metadata lookup and caller reconstruction. Effective mitigation state, a debugger trace, timing, exception propagation through the installed detour, concurrent teardown and effects outside the sampled entry bytes remain open. [Native experiment](../experiments.md#windows-entry-native) · [Wine experiment](../experiments.md#windows)
