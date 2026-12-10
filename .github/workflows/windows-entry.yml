@@ -32,4 +32,4 @@ jobs:
           persist-credentials: false
       - name: Run the owned DLL entry and recovery controls
         shell: pwsh
-        run: ./experiments/windows-entry-native/* -MinHookDirectory ./minhook
+        run: ./experiments/windows-entry-native/run.ps1 -MinHookDirectory ./minhook
