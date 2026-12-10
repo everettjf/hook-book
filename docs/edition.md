@@ -1,5 +1,9 @@
 # Editions and errata {#edition}
 
+## 0.2.5 preview
+
+The Windows PE chapter adds native evidence that a facade export resolves the caller's IAT into the backing provider. The COM chapter adds native identity, delegation and release controls for an owned wrapper. [Native evidence](experiments.md#windows-dispatch-native)
+
 ## 0.2.4 preview
 
 The Windows PE binding chapter adds native delay-load builds with and without unload support. The unload-capable build restored its original slot, rebound on the next call and unloaded again. [Native evidence](experiments.md#windows-delay-native)

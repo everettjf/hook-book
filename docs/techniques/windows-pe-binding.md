@@ -22,7 +22,17 @@ The script uses Clang, `lld-link`, `llvm-readobj`, `llvm-objdump`, and `strings`
 sh experiments/windows-delay-load/run.sh
 ```
 
-The GNU runner uses MinGW-w64 GCC, `dlltool` and `objdump`. It can execute under its supported Windows shells or with an explicit `BOOK_WINE` and dedicated `WINEPREFIX`. The forwarded-import runner also accepts Wine. The recorded forwarder result comes from Wine 11.0. Native Windows forwarder execution remains open. [GNU-DLLTOOL](../references.md#gnu-dlltool) · [Compatibility environment](../experiments.md#windows-compatibility)
+The GNU runner uses MinGW-w64 GCC, `dlltool` and `objdump`. It can execute under its supported Windows shells or with an explicit `BOOK_WINE` and dedicated `WINEPREFIX`. The forwarded-import runner also accepts Wine. The original forwarder and GNU delay-import results were recorded in Wine 11.0. [GNU-DLLTOOL](../references.md#gnu-dlltool) · [Compatibility environment](../experiments.md#windows-compatibility)
+
+### Native PE forwarder and loaded IAT {#native-pe-forwarder}
+
+**Observed on Windows Server 2025 x64.** DUMPBIN listed `book_score` under the caller's imports from `facade.dll` and identified the facade's export as a forwarder to `provider.book_score`. The caller had no direct import from `provider.dll`. During execution, `GetProcAddress` on the facade and provider returned the same address. The IAT slot matched that address, and the slot's destination mapped to the provider. The forwarded call returned 6 and the direct local control returned 13. [WIN-DUMPBIN-IMPORTS](../references.md#win-dumpbin-imports) · [WIN-GETPROC](../references.md#win-getproc) · [Native evidence](../experiments.md#windows-dispatch-native)
+
+The file-declared provider name and the live address describe different stages of resolution. A slot pointing into the provider is the expected baseline for this build. The fixture reads the table and performs both calls without modifying either DLL. Run the native PE and COM fixtures from PowerShell on x64 Windows with MSVC and the Windows SDK.
+
+~~~powershell
+./experiments/windows-dispatch-native/run.ps1
+~~~
 
 ### Native delay-import restoration {#native-delay-import}
 

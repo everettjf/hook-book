@@ -8,15 +8,15 @@ A COM caller invokes a method through an interface pointer. A wrapper that suppl
 
 ## Example
 
-**Observed in Wine.** An x64 PE uses `CoInitializeEx` to establish a single-threaded apartment. Its own test code constructs a provider and a separate wrapper, each implementing `IScore` and `IStatus`. The wrapper retains the backing `IScore`. Wrapped and direct score calls both return `6`, but only the wrapped route increments the wrapper counter. The wrapper's status interface returns `13`. A wrapped call with a null result pointer preserves the provider's `E_POINTER` error.
+**Observed on Windows Server 2025 x64 and in Wine 11.0.** An x64 PE uses `CoInitializeEx` to establish a single-threaded apartment. Its own test code constructs a provider and a separate wrapper, each implementing `IScore` and `IStatus`. The wrapper retains the backing `IScore`. Wrapped and direct score calls both return `6`, but only the wrapped route increments the wrapper counter. The wrapper's status interface returns `13`. A wrapped call with a null result pointer preserves the provider's `E_POINTER` error.
 
-The wrapper's two interfaces return the same canonical `IUnknown`. The provider returns a different identity. An unsupported interface query fails. After releasing the wrapper and its queried interfaces, the retained direct provider reference still returns `6`; final release destroys the provider. [Experiment record](../experiments.md#windows-com-dispatch) · [WIN-COINIT](../references.md#win-coinit)
+The wrapper's two interfaces return the same canonical `IUnknown`. The provider returns a different identity. An unsupported interface query fails. After releasing the wrapper and its queried interfaces, the retained direct provider reference still returns `6`. Final release destroys the provider. The native and Wine runs recorded the same identity, call and release results. [Native evidence](../experiments.md#windows-dispatch-native) · [Wine evidence](../experiments.md#windows-com-dispatch) · [WIN-COINIT](../references.md#win-coinit)
 
 ```sh
 sh experiments/windows-com-dispatch/run.sh
 ```
 
-The runner builds with MinGW-w64. It can run in a supported Windows shell or under a supplied `BOOK_WINE` executable and dedicated `WINEPREFIX`.
+The runner builds with MinGW-w64. It can run in a supported Windows shell or under a supplied `BOOK_WINE` executable and dedicated `WINEPREFIX`. [Run the native MSVC fixture](windows-pe-binding.md#native-pe-forwarder).
 
 ## Mechanism
 
@@ -55,4 +55,4 @@ Legitimate marshaling, aggregation, component version changes and test decorator
 
 ## Lifecycle and limits
 
-Release through the interface contract, keep the backing reference valid while calls can execute, and prevent wrapper logic from recursively re-entering its own factory or interface. The wrapper should preserve error and out-parameter behavior and document its threading assumptions. This run uses one thread and direct in-process construction. It does not activate a registered COM class, modify a vtable, use a proxy, or enter another apartment. Native Windows execution, marshaling, aggregation and overhead remain open. Compare with [Objective-C implementation replacement](macos-objc-imp.md), which changes dispatch on a runtime method record.
+Release through the interface contract, keep the backing reference valid while calls can execute, and prevent wrapper logic from recursively re-entering its own factory or interface. The wrapper should preserve error and out-parameter behavior and document its threading assumptions. This run uses one thread and direct in-process construction. It does not activate a registered COM class, modify a vtable, use a proxy, or enter another apartment. Registered activation, cross-apartment marshaling, aggregation and overhead remain open. Compare with [Objective-C implementation replacement](macos-objc-imp.md), which changes dispatch on a runtime method record.

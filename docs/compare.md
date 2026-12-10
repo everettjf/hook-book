@@ -8,12 +8,12 @@
 | [Android ART interception](techniques/android-art-method.md) | Runtime event state or method version | Another class definition or dispatch path | Emulator method entry, normal return and exceptional unwind with a thread control |
 | [Windows first-chance debug events](techniques/windows-debug-events.md) | External debugger disposition | An ordinary call without an exception event | Windows Server 2025 and Wine debug events, callback counts and recovery |
 | [Windows ETW collection](techniques/windows-etw.md) | Provider enablement and session delivery | Uninstrumented work or activity outside the session filters | Windows Server 2025 file collection and a Wine 11.0 failure control |
-| [Windows PE binding](techniques/windows-pe-binding.md) | Caller IAT or provider export resolution | A local direct call | x64 PE inspection and Wine forwarder and delay-bind execution |
+| [Windows PE binding](techniques/windows-pe-binding.md) | Caller IAT or provider export resolution | A local direct call | Windows Server 2025 forwarder, loaded IAT and delay reload, plus Wine controls |
 | [macOS Endpoint Security](techniques/macos-endpoint-security.md) | Client subscription or authorization decision | An in-process method call | SDK and public interface review |
 | [macOS Network Extension](techniques/macos-network-extension.md) | Configured flow, packet, DNS, routing or URL surface | Request outside the eligible path | SDK controls and runtime type metadata |
 | [iOS packet tunnel](techniques/ios-network-extension.md) | Selected system routing and provider state | A deliberately excluded route | Primary sources |
 | [Android Binder dispatch](techniques/android-binder-boundary.md) | Selected stub and service path | A local-interface call without remote transport | Local and remote calls, one-way trace, proxy death and recovery |
-| [Windows COM dispatch](techniques/windows-com-dispatch.md) | Selected interface pointer and method | A direct backing interface | Wine identity, delegation and reference release |
+| [Windows COM dispatch](techniques/windows-com-dispatch.md) | Selected interface pointer and method | A direct backing interface | Windows Server 2025 and Wine identity, delegation and reference release |
 | [macOS dyld interposition](techniques/macos-dyld-interposition.md) | Load-time binding to a replacement | A provider-local direct call | Live wrapper and provider counters |
 | [Apple dyld shared cache](techniques/macos-dyld-shared-cache.md) | Image selection and binding baseline | A separately loaded fixture dylib or independently resolved address | macOS and Simulator live image, path and header comparison |
 | [macOS library admission](techniques/macos-library-validation.md) | Loader decision and explicit symbol visibility | Host-local direct call | Verified signatures and live admission or refusal |

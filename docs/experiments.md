@@ -73,6 +73,15 @@ The transcript contains the environment, linker and compiler versions, the selec
 ~~~{.evidence file="windows-com-dispatch"}
 ~~~
 
+### Native Windows PE and COM dispatch {#windows-dispatch-native}
+
+**Observed on Windows Server 2025 Datacenter x64.** The hosted VM ran build 26100 with runner image `20261207.335.1`, MSVC 19.52.37029 and Windows SDK 10.0.26100.0. The PE fixture reused the existing facade definition and provider source. It added loaded-slot and module ownership checks to the original result controls. Both named lookups and the caller's IAT resolved into the provider, and the direct local call remained separate. The COM fixture used the same C++ source as the recorded Wine run. It exercised one thread and a local wrapper with a retained backing interface. The wrapper's two `IUnknown` queries matched, the backing provider's identity was distinct, and release destroyed both objects in the expected order. Both programs exited successfully.
+
+The transcript contains the environment, toolchain, selected PE artifact lines and both fixture outputs from December 10, 2026 UTC. [Native Actions job](https://github.com/everettjf/hook-book/actions/runs/48474901889/job/148907971401) · [Runner image](https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335) · [Reproduction](techniques/windows-pe-binding.md#native-pe-forwarder)
+
+~~~{.evidence file="windows-dispatch-native"}
+~~~
+
 ## macOS {#macos}
 
 **Observed live replacement.** macOS 27.2 (26B123) on arm64, Xcode 27.2 (27B52), macOS SDK 27.2, Apple Clang 21.0.0. Both ARC builds used one thread. The `-O0` and `-O2` runs agreed on baseline, wrapper and original counts, unchanged sibling method and restoration. The inheritance fixture additionally verified the compiled super send, shared superclass lookup, distinct subclass override, saved IMP and restoration of return values without removal of the added method record. [Build and run](techniques/macos-objc-imp.md#example)
