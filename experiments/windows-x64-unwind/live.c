@@ -29,6 +29,7 @@ static void unwind_one(CONTEXT *context) {
 }
 
 void book_capture_live(int value, DWORD64 expected_sp, DWORD64 expected_rbx) {
+    require(expected_rbx != (DWORD64)value, "live register control must distinguish both frames");
     CONTEXT context;
     RtlCaptureContext(&context);
     ++capture_count;
