@@ -1,0 +1,35 @@
+name: Native Windows PE and COM dispatch fixtures
+
+on:
+  push:
+    paths:
+      - .github/workflows/windows-dispatch.yml
+      - experiments/windows-dispatch-native/*.c
+      - experiments/windows-dispatch-native/run.ps1
+      - experiments/windows-pe-binding/provider.c
+      - experiments/windows-pe-binding/forwarder.def
+      - experiments/windows-com-dispatch/main.cpp
+  pull_request:
+    paths:
+      - .github/workflows/windows-dispatch.yml
+      - experiments/windows-dispatch-native/*.c
+      - experiments/windows-dispatch-native/run.ps1
+      - experiments/windows-pe-binding/provider.c
+      - experiments/windows-pe-binding/forwarder.def
+      - experiments/windows-com-dispatch/main.cpp
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run PE forwarder and COM interface controls
+        shell: pwsh
+        run: ./experiments/windows-dispatch-native/run.ps1

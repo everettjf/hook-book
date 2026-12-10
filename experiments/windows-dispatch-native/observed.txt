@@ -1,0 +1,23 @@
+os=Microsoft Windows Server 2025 Datacenter version=10.0.26100 build=26100 arch=64-bit
+runner_image=win25-vs2026 image_version=20261207.335.1
+fixture=pe-forwarder
+WindowsSDKVersion=10.0.26100.0\
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37029 for x64
+Microsoft (R) Incremental Linker Version 14.52.37029.0
+Microsoft (R) Incremental Linker Version 14.52.37029.0
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37029 for x64
+Microsoft (R) Incremental Linker Version 14.52.37029.0
+facade.dll
+0 book_score
+1    0          book_score (forwarded to provider.book_score)
+facade_loaded=1 provider_loaded=1 lookups_agree=1 slot_matches=1 provider_owns_import=1
+forwarded=6 direct_local=13
+forwarder_exit=0
+fixture=com
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37029 for x64
+Microsoft (R) Incremental Linker Version 14.52.37029.0
+apartment=STA deployment=in-process
+baseline=6 wrapped=6 direct=6 control=13 after_release=6
+canonical_identity=1 distinct_provider=1 unsupported=1 error_preserved=1
+provider_calls=5 wrapper_calls=2 wrapper_destroyed=1 provider_destroyed=1
+com_exit=0
