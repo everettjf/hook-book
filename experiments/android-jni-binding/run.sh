@@ -60,20 +60,23 @@ run_case libBookName.so baseline 6
 run_case libBookRegister.so registered 7
 run_case libBookName.so restored 6
 
-if test "${BOOK_JNI_APK:-0}" != 1; then
+if test "${BOOK_JNI_APK:-0}" != 1 && test "${BOOK_JNI_LOADERS:-0}" != 1; then
     exit 0
 fi
 
 test -z "$("$adb" shell pm list packages "$package")"
-mkdir -p app-classes app-dex lib/arm64-v8a
+mkdir -p app-classes app-dex lib/arm64-v8a assets
+cp classes.dex assets/score.dex
 "$JAVA_HOME/bin/javac" --release 8 -Xlint:-options -cp "$android" -d app-classes \
-    "$fixture/Score.java" "$fixture/MainActivity.java"
+    "$fixture/Score.java" "$fixture/MainActivity.java" "$fixture/DefiningLoaders.java"
+cmp org/hookbook/jnilab/Score.class app-classes/org/hookbook/jnilab/Score.class
+printf 'APK and separate DEX builds used byte-identical Score class inputs\n'
 "$JAVA_HOME/bin/jar" --create --file app.jar -C app-classes .
 "$build/d8" --min-api 28 --lib "$android" --output app-dex app.jar
 cp app-dex/classes.dex classes.dex
 cp libBookName.so libBookRegister.so lib/arm64-v8a/
 "$build/aapt2" link -o base.apk -I "$android" --manifest "$fixture/AndroidManifest.xml"
-zip -q base.apk classes.dex lib/arm64-v8a/*.so
+zip -q base.apk classes.dex lib/arm64-v8a/*.so assets/score.dex
 "$build/zipalign" -f 4 base.apk aligned.apk
 "$JAVA_HOME/bin/keytool" -genkeypair -keystore fixture.jks -storepass hookbooktest \
     -keypass hookbooktest -alias fixture -keyalg RSA -dname CN=HookBookJNIFixture -validity 30
@@ -92,8 +95,9 @@ run_app() {
     printf 'phase=%s\n' "$1"
     "$adb" shell am force-stop "$package"
     tag="HookBookJni$(date +%s)$$$1"
-    "$adb" shell am start -W -n "$package/.MainActivity" --es tag "$tag" --ez registration "$2" >/dev/null
-    for attempt in 1 2 3 4 5 6 7 8 9 10; do
+    "$adb" shell am start -W -n "$package/.MainActivity" --es tag "$tag" \
+        --ez registration "$2" --ez defining_loaders "${5:-false}" >/dev/null
+    for _attempt in 1 2 3 4 5 6 7 8 9 10; do
         "$adb" logcat -d -s "$tag:I" AndroidRuntime:E > log.txt
         if grep -q "$tag: complete" log.txt; then break; fi
         sleep 1
@@ -103,6 +107,16 @@ run_app() {
         exit 1
     fi
     grep "$tag:" log.txt | sed "s/$tag/HookBookJniLab/g"
+    if test "${5:-false}" = true; then
+        app_uid=$(sed -n "s/^.*$tag: same_binary_name=true distinct_classes=true app_definer=PathClassLoader second_definer=InMemoryDexClassLoader managed_controls=13,13 uid=\([0-9][0-9]*\)$/\1/p" log.txt)
+        test -n "$app_uid"
+        test "$app_uid" != "$shell_uid"
+        grep -q "$tag: baseline app=6 second=6" log.txt
+        grep -q "$tag: wrapped app=6 second=7" log.txt
+        grep -q "$tag: restored app=6 second=6" log.txt
+        grep -q "$tag: unregistered app=6 second=UnsatisfiedLinkError named_calls=7 wrapper_calls=1" log.txt
+        return
+    fi
     grep -q "$tag: score=$3 control=13 named_calls=1 wrapper_calls=$4" log.txt
     app_uid=$(sed -n "s/^.*$tag: score=.* uid=\([0-9][0-9]*\) class_loader=.*$/\1/p" log.txt)
     test -n "$app_uid"
@@ -112,6 +126,12 @@ run_app() {
 run_app baseline false 6 0
 run_app registered true 7 1
 run_app restored false 6 0
+if test "${BOOK_JNI_LOADERS:-0}" = 1; then
+    unzip -p lab.apk assets/score.dex > packaged-score.dex
+    cmp assets/score.dex packaged-score.dex
+    printf 'APK asset contains the same DEX used in shell ART\n'
+    run_app defining_loaders false 0 0 true
+fi
 "$adb" uninstall "$package" >/dev/null
 test -z "$("$adb" shell pm list packages "$package")"
 installed=false

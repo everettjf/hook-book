@@ -1,5 +1,9 @@
 # Editions and errata {#edition}
 
+## 0.2.8 preview
+
+The Android JNI chapter follows one binary name defined by two loaders. Changing and clearing the second class's registration leaves the app-defined class callable. [Experiment evidence](experiments.md#android-jni-defining-loaders)
+
 ## 0.2.7 preview
 
 The Android Binder chapter compares failed synchronous replies from workers that exited before and after a confirmed write. A replacement worker reads each request's recorded state. [Experiment evidence](experiments.md#android-binder-effects)

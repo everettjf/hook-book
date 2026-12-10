@@ -22,6 +22,33 @@ Set `BOOK_JNI_APK=1` to test the same two compiled native libraries from both sh
 
 The application also tests two lookup contexts. A JNI call made from the managed class resolves the app class and compares it with the caller's class object. In a new native thread attached with `AttachCurrentThread`, the same lookup returns no class and leaves an exception pending. The fixture clears that expected exception, verifies that `java.lang.Object` still resolves, and calls the app's static control using a global class reference created on the Java-originated call. The native thread detaches before exit. The Java-originated call joins it and then releases the reference. This isolates a class lookup failure from a failure to attach or to use JNI services. [ANDROID-JNI](../references.md#android-jni) · [JNI-21](../references.md#jni-21)
 
+### Two defining loaders, one binary name {#jni-two-defining-loaders}
+
+**Observed on Android 15 API 35 arm64.** The APK build and the separate DEX used byte-identical `Score.class` inputs. The app's `PathClassLoader` defined one class. An `InMemoryDexClassLoader` with the app loader's parent defined the other from the packaged fixture asset. The names matched and the class objects differed. Both managed controls returned 13. [JVM-CLASS-IDENTITY](../references.md#jvm-class-identity) · [ANDROID-DEX-LOADER](../references.md#android-dex-loader) · [Experiment log](../experiments.md#android-jni-defining-loaders)
+
+The native bridge receives the second `Class` object explicitly. It first registers the baseline function for that class's `score(int)`. It then registers a wrapper that calls the baseline and adds one, and restores the baseline before unregistering the second class's binding. All phases run in one app process.
+
+| Phase | App-defined class | Class defined from the DEX asset |
+| --- | --- | --- |
+| Baseline | 6 | 6 |
+| Wrapper registered on the second class | 6 | 7 |
+| Baseline registered again | 6 | 6 |
+| Second class unregistered | 6 | `UnsatisfiedLinkError` |
+
+~~~text
+App loader    -> app class    -> name-based native entry
+Second loader -> second class -> explicit binding -> baseline or wrapper
+                              -> after unregister -> unresolved in this setup
+~~~
+
+The app loader loaded the native library. The second loader had no separately loaded copy of that library in the fixture. After unregistration, the measured second class could no longer resolve the method by name. The counters showed seven original calls and one wrapper call. [JNI-21](../references.md#jni-21) · [ANDROID-JNI](../references.md#android-jni)
+
+Use the same environment as the APK controls and enable the additional phase.
+
+~~~sh
+BOOK_JNI_LOADERS=1 ANDROID_SERIAL="$EMULATOR_SERIAL" sh experiments/android-jni-binding/run.sh
+~~~
+
 ## Mechanism
 
 ```text
@@ -51,4 +78,4 @@ Legitimate registration, compiler and linker changes, and JNI checking modes can
 
 ## Lifecycle and limits
 
-Record target API, ART build, ABI, declaring loader, library identity, and registration result. Follow exception handling, thread and reference lifetime rules. The fixture restores baseline by starting a fresh process that loads the baseline library. It does not exercise unregistering a live mapping, replacing a live production method, alternate defining loaders or CheckJNI. The app result covers the recorded package and emulator. System apps, vendor changes and physical devices need separate evidence. Compare with [ART method events](android-art-method.md) and [ELF symbol binding](android-elf-binding.md).
+Record target API, ART build, ABI, declaring loader, library identity, and registration result. Follow exception handling, thread and reference lifetime rules. The original fixture restores baseline in a fresh process. The two-loader fixture restores and unregisters the second class inside one process. It leaves class unloading, concurrent replacement, alternate library-loading arrangements and CheckJNI open. The app result covers the recorded package and emulator. System apps, vendor changes and physical devices need separate evidence. Compare with [ART method events](android-art-method.md) and [ELF symbol binding](android-elf-binding.md).

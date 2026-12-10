@@ -17,7 +17,7 @@
 | [macOS dyld interposition](techniques/macos-dyld-interposition.md) | Load-time binding to a replacement | A provider-local direct call | Live wrapper and provider counters |
 | [Apple dyld shared cache](techniques/macos-dyld-shared-cache.md) | Image selection and binding baseline | A separately loaded fixture dylib or independently resolved address | macOS and Simulator live image, path and header comparison |
 | [macOS library admission](techniques/macos-library-validation.md) | Loader decision and explicit symbol visibility | Host-local direct call | Verified signatures and live admission or refusal |
-| [Android JNI binding](techniques/android-jni-binding.md) | Managed native-method destination | A direct native call | Shell ART name lookup and registration |
+| [Android JNI binding](techniques/android-jni-binding.md) | Managed native-method destination | A direct native call | Shell and APK binding, alternate defining loaders and live unregistration |
 | [Android ELF binding](techniques/android-elf-binding.md) | Selected provider and relocation state | Direct local call | Shell and APK calls, live slot and namespace outcomes |
 | [Windows window callbacks](techniques/windows-window-subclass.md) | Instance message chain | Sibling window of the same class | Windows Server 2025 and Wine callback and removal controls |
 | [Windows CLR ReJIT](techniques/windows-clr-rejit.md) | CLR method code version | Already active frame or inline copy | JIT disassembly baseline |

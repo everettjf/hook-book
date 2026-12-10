@@ -1,0 +1,19 @@
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+package:com.google.android.art versionCode:350820300
+Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+Target: aarch64-linux-android28; NDK 29.0.14206865; build-tools 35.0.1
+Android (13989888, +pgo, -bolt, +lto, -mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+javac 25.0.4
+Shell ART uid=2000
+APK and separate DEX builds used byte-identical Score class inputs
+APK ART: signed fixture contains byte-identical native libraries
+Enforcing
+APK asset contains the same DEX used in shell ART
+phase=defining_loaders
+12-09 21:10:06.358  3498  3498 I HookBookJniLab: same_binary_name=true distinct_classes=true app_definer=PathClassLoader second_definer=InMemoryDexClassLoader managed_controls=13,13 uid=10208
+12-09 21:10:06.358  3498  3498 I HookBookJniLab: baseline app=6 second=6
+12-09 21:10:06.358  3498  3498 I HookBookJniLab: wrapped app=6 second=7
+12-09 21:10:06.358  3498  3498 I HookBookJniLab: restored app=6 second=6
+12-09 21:10:06.358  3498  3498 I HookBookJniLab: unregistered app=6 second=UnsatisfiedLinkError named_calls=7 wrapper_calls=1
+12-09 21:10:06.358  3498  3498 I HookBookJniLab: complete
+Fixture package removed

@@ -11,6 +11,11 @@ public final class MainActivity extends Activity {
         super.onCreate(state);
         boolean registration = getIntent().getBooleanExtra("registration", false);
         String tag = getIntent().getStringExtra("tag");
+        if (getIntent().getBooleanExtra("defining_loaders", false)) {
+            new DefiningLoaders(this, tag).run();
+            finish();
+            return;
+        }
         System.loadLibrary(registration ? "BookRegister" : "BookName");
         int score = Score.score(3);
         int control = Score.control();

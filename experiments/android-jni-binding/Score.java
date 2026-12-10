@@ -4,6 +4,8 @@ public final class Score {
     static native int score(int value);
     static native int pathCounts();
     static native int loaderContext();
+    static native int selectFixtureBinding(Class<?> target, boolean wrap);
+    static native int clearFixtureBinding(Class<?> target);
 
     static int control() {
         return 13;
