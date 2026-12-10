@@ -299,6 +299,13 @@ The transcript preserves the build and emulator lines and the selected APK phase
 ~~~{.evidence file="android-ptrace-signals"}
 ~~~
 
+### Android app-domain owned-child signal tracing {#android-ptrace-apk}
+
+**Observed on the Android 15 API 35 arm64 emulator.** The run used system image build 12960925, Linux 6.6.30, emulator 37.2.13.0, SDK build tools 35.0.1, NDK 29.0.14206865 and JDK 25.0.4. SELinux was enforcing. Both variants launched an identical native executable from the APK's installed directory. Its `untrusted_app` context and UID matched the launcher in each run. The first APK attempt stopped at the untraced baseline with zero handler calls. Follow-up runs measured a blocked `SIGUSR1` in the launched executable, explicitly unblocked it in each child and verified plain delivery, suppression, delivery after continuation and detach. Both APK installs were removed. The shell-domain regression also passed and cleaned up its executable. [Reproduction and controls](techniques/android-ptrace-signals.md#app-domain-control)
+
+~~~{.evidence file="android-ptrace-apk"}
+~~~
+
 ## iOS Swift dispatch {#ios-swift-dispatch}
 
 **Observed simulator dispatch and compiler output.** Xcode 27.2, Apple Swift 6.4.2, Simulator SDK 27.2 and ARM64 iOS runtime 27.2 (24B8117). Both optimized and unoptimized cases preserved the direct, existential and generic control results. The checker correlates SIL in the linked replacement build with native calls and symbol addresses. The optimized generic specialization shares its native address with the direct control. Both replacement builds reached the replacement and previous implementation once each. A fresh baseline launch returned the original result for each optimization level. [Fixture chapter](techniques/ios-swift-dispatch.md#example)

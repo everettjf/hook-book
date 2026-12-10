@@ -3,6 +3,8 @@
 #include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
+#include <sys/prctl.h>
 #include <sys/ptrace.h>
 #include <sys/wait.h>
 #include <time.h>
@@ -36,6 +38,14 @@ static int tracee(int traced) {
     sigemptyset(&action.sa_mask);
     if (sigaction(SIGUSR1, &action, NULL) != 0) {
         return 10;
+    }
+
+    // The launcher can leave SIGUSR1 blocked across exec. Normalize the fixture child.
+    sigset_t selected;
+    sigemptyset(&selected);
+    sigaddset(&selected, SIGUSR1);
+    if (sigprocmask(SIG_UNBLOCK, &selected, NULL) != 0) {
+        return 16;
     }
 
     pid_t parent = getppid();
@@ -154,8 +164,28 @@ static int run_case(int traced) {
     return progressed && WIFEXITED(status) && WEXITSTATUS(status) == 0;
 }
 
-int main(void) {
+int main(int argc, char **argv) {
     setvbuf(stdout, NULL, _IONBF, 0);
+    if (argc == 2 && strcmp(argv[1], "--report-context") == 0) {
+        FILE *context = fopen("/proc/self/attr/current", "r");
+        char label[256];
+        if (context == NULL) {
+            return 2;
+        }
+        if (fgets(label, sizeof label, context) == NULL) {
+            fclose(context);
+            return 2;
+        }
+        fclose(context);
+        label[strcspn(label, "\n")] = '\0';
+        sigset_t inherited;
+        if (sigprocmask(SIG_SETMASK, NULL, &inherited) != 0) {
+            return 2;
+        }
+        printf("native_uid=%u dumpable=%d sigusr1_blocked=%d context=%s\n",
+            (unsigned)getuid(), prctl(PR_GET_DUMPABLE, 0L, 0L, 0L, 0L),
+            sigismember(&inherited, SIGUSR1), label);
+    }
     if (!run_case(0) || !run_case(1) || !run_case(0)) {
         return 1;
     }

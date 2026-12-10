@@ -1,0 +1,55 @@
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+Linux 6.6.30-android15-8-gdd9c02ccfe27-ab11987101-4k aarch64
+adb_shell_uid=2000 selinux=Enforcing
+Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+SDK=35 build-tools=35.0.1 NDK=29.0.14206865 target=aarch64-linux-android28
+javac 25.0.4
+Android (13989888, +pgo, -bolt, +lto, -mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Initial APK attempt before normalizing the child signal mask
+manifest_debuggable=false
+12-09 21:23:29.537  2957  2974 I HookBookPtraceLab: app_debuggable=false uid=10207 context=u:r:untrusted_app:s0:c207,c256,c512,c768
+12-09 21:23:29.640  2957  2974 I HookBookPtraceLab: native_uid=10207 dumpable=1 context=u:r:untrusted_app:s0:c207,c256,c512,c768
+12-09 21:23:29.640  2957  2974 I HookBookPtraceLab: tracee mode=plain tracer_before=none tracer_after=none signal_counts=0,0,0
+12-09 21:23:29.640  2957  2974 I HookBookPtraceLab: native_exit=1
+
+Final APK controls
+manifest_debuggable=false
+12-09 21:24:10.911  3325  3342 I HookBookPtraceLab: app_debuggable=false uid=10210 context=u:r:untrusted_app:s0:c210,c256,c512,c768
+12-09 21:24:11.012  3325  3342 I HookBookPtraceLab: native_uid=10210 dumpable=1 sigusr1_blocked=1 context=u:r:untrusted_app:s0:c210,c256,c512,c768
+12-09 21:24:11.012  3325  3342 I HookBookPtraceLab: tracee mode=plain tracer_before=none tracer_after=none signal_counts=1,2,3
+12-09 21:24:11.012  3325  3342 I HookBookPtraceLab: tracer startup stop_signal=19 delivered_signal=0
+12-09 21:24:11.012  3325  3342 I HookBookPtraceLab: tracer suppressed stop_signal=10 delivered_signal=0
+12-09 21:24:11.012  3325  3342 I HookBookPtraceLab: tracer delivered stop_signal=10 delivered_signal=10
+12-09 21:24:11.012  3325  3342 I HookBookPtraceLab: tracer detached stop_signal=19 delivered_signal=0
+12-09 21:24:11.012  3325  3342 I HookBookPtraceLab: tracee mode=traced tracer_before=parent tracer_after=none signal_counts=0,1,2
+12-09 21:24:11.012  3325  3342 I HookBookPtraceLab: tracee mode=plain tracer_before=none tracer_after=none signal_counts=1,2,3
+12-09 21:24:11.012  3325  3342 I HookBookPtraceLab: Verified baseline, trace stops, detach and fresh baseline
+12-09 21:24:11.012  3325  3342 I HookBookPtraceLab: native_exit=0
+12-09 21:24:11.012  3325  3342 I HookBookPtraceLab: complete
+manifest_debuggable=true
+12-09 21:24:12.951  3420  3436 I HookBookPtraceLab: app_debuggable=true uid=10211 context=u:r:untrusted_app:s0:c211,c256,c512,c768
+12-09 21:24:13.055  3420  3436 I HookBookPtraceLab: native_uid=10211 dumpable=1 sigusr1_blocked=1 context=u:r:untrusted_app:s0:c211,c256,c512,c768
+12-09 21:24:13.055  3420  3436 I HookBookPtraceLab: tracee mode=plain tracer_before=none tracer_after=none signal_counts=1,2,3
+12-09 21:24:13.056  3420  3436 I HookBookPtraceLab: tracer startup stop_signal=19 delivered_signal=0
+12-09 21:24:13.056  3420  3436 I HookBookPtraceLab: tracer suppressed stop_signal=10 delivered_signal=0
+12-09 21:24:13.056  3420  3436 I HookBookPtraceLab: tracer delivered stop_signal=10 delivered_signal=10
+12-09 21:24:13.056  3420  3436 I HookBookPtraceLab: tracer detached stop_signal=19 delivered_signal=0
+12-09 21:24:13.056  3420  3436 I HookBookPtraceLab: tracee mode=traced tracer_before=parent tracer_after=none signal_counts=0,1,2
+12-09 21:24:13.056  3420  3436 I HookBookPtraceLab: tracee mode=plain tracer_before=none tracer_after=none signal_counts=1,2,3
+12-09 21:24:13.056  3420  3436 I HookBookPtraceLab: Verified baseline, trace stops, detach and fresh baseline
+12-09 21:24:13.056  3420  3436 I HookBookPtraceLab: native_exit=0
+12-09 21:24:13.056  3420  3436 I HookBookPtraceLab: complete
+Both APKs contained the same DEX and native executable
+Fixture package removed
+
+Shell launch control after the same fixture change
+native_uid=2000 dumpable=1 sigusr1_blocked=0 context=u:r:shell:s0
+tracee mode=plain tracer_before=none tracer_after=none signal_counts=1,2,3
+tracer startup stop_signal=19 delivered_signal=0
+tracer suppressed stop_signal=10 delivered_signal=0
+tracer delivered stop_signal=10 delivered_signal=10
+tracer detached stop_signal=19 delivered_signal=0
+tracee mode=traced tracer_before=parent tracer_after=none signal_counts=0,1,2
+tracee mode=plain tracer_before=none tracer_after=none signal_counts=1,2,3
+Verified baseline, trace stops, detach and fresh baseline
+Temporary guest directory removed

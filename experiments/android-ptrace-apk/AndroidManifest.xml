@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.hookbook.ptracelab">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35" />
+    <application android:label="Hook Book Ptrace Lab" android:debuggable="false" android:extractNativeLibs="true">
+        <activity android:name=".ProbeActivity" android:exported="true" />
+    </application>
+</manifest>

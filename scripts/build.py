@@ -247,6 +247,18 @@ EVIDENCE = {
     ),
     "android-kernel-observation": "sched_switch:",
     "android-ptrace-signals": "tracee mode=traced tracer_before=parent tracer_after=none signal_counts=0,1,2",
+    "android-ptrace-apk": (
+        "adb_shell_uid=2000 selinux=Enforcing",
+        "signal_counts=0,0,0",
+        "manifest_debuggable=false",
+        "manifest_debuggable=true",
+        "dumpable=1 sigusr1_blocked=1 context=u:r:untrusted_app",
+        "tracee mode=traced tracer_before=parent tracer_after=none signal_counts=0,1,2",
+        "native_exit=0",
+        "Both APKs contained the same DEX and native executable",
+        "Fixture package removed",
+        "native_uid=2000 dumpable=1 sigusr1_blocked=0 context=u:r:shell:s0",
+    ),
     "apple-hypervisor-exits": (
         "without_entitlement vm_create=0xfae94007",
         "protected ec=0x24",

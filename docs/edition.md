@@ -1,5 +1,9 @@
 # Editions and errata {#edition}
 
+## 0.2.10 preview
+
+The Android native debugger chapter adds app-domain execution and an inherited signal-mask control. The owned tracees reproduce the shell control after explicitly unblocking their test signal. [Experiment evidence](experiments.md#android-ptrace-apk)
+
 ## 0.2.9 preview
 
 An Android ART profiling fixture records the same method executing from an ODEX mapping under effective `speed` and from the JIT cache under effective `verify`. [Experiment evidence](experiments.md#android-art-aot-sampling)

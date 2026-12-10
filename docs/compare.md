@@ -29,7 +29,7 @@
 | [Android trace marks](techniques/android-app-trace.md) | Collection of the emitted annotation | Unannotated work | Process-correlated ATrace begin record |
 | [Windows kernel callbacks](techniques/windows-kernel-callbacks.md) | OS notification, object or registry operation | In-process function without the selected operation | Primary sources |
 | [Windows I/O filters](techniques/windows-io-filters.md) | Registered instance, layer or device attachment | Unselected attachment | Primary sources |
-| [Android ptrace signals](techniques/android-ptrace-signals.md) | Native signal-delivery stop and tracer continuation | An untraced task | Shell-domain wait, signal handler and detach |
+| [Android ptrace signals](techniques/android-ptrace-signals.md) | Native signal-delivery stop and tracer continuation | An untraced task | Shell and app-domain wait, signal masks and detach |
 | [Android kernel observation](techniques/android-kernel-observation.md) | Selected kernel and app events | A layer with no selected event | Scheduler correlation, ELF probe records and a separate eBPF syscall counter |
 | [Dynamic binary instrumentation](techniques/dynamic-binary-instrumentation.md) | Translation and executed instruction observation | Unobserved path or a different accelerator | TCG dispatch counts and Linux Lackey calls, stores and outcomes |
 | [VM introspection](techniques/vm-introspection.md) | Host view of paused guest memory | State outside the mapped acquisition | QMP reads and separate Apple silicon write-fault and resume controls |
