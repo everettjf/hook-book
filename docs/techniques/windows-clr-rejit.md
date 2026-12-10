@@ -18,13 +18,20 @@ sh experiments/clr-jit-boundary/run.sh
 
 Each inliner can carry its own marker. The pinned test requests recompilation that includes inliners, then asks to revert only the target. Its assertion after revert looks only for the target marker. An upstream report records caller markers that persisted on Windows after the target marker disappeared. A complete recovery check would test each affected caller against its own baseline. The report supplies a configuration-specific counterexample to treating target recovery as graph-wide recovery. [CLR-REJIT-PROFILEE](../references.md#clr-rejit-profilee) · [CLR-REJIT-REVERT-REPORT](../references.md#clr-rejit-revert-report)
 
+**Observed recompile and target-only revert.** The pinned test ran on x64 Windows Server 2025 with CoreCLR 10.0.16 and on ARM64 macOS with CoreCLR 10.0.12. Each of the three paths emitted the original target diagnostic before the request, the transformed target diagnostic after recompile, and the original target diagnostic after revert. The direct and nested caller markers persisted. The delegate path kept its original caller banner. Both profiler-free runs exercised the method and emitted only original diagnostics. [Experiment record](../experiments.md#clr-rejit-versioning)
+
 ## Mechanism
 
 ```text
-Baseline  caller ------> runtime selects original native code
-Request   profiler ----> module + method token ----> ReJIT compilation
-Observed  caller ------> runtime selects the new native version
-Control   active frame -> completes with the code already executing
+Before                caller original ----> target original
+                           or
+                      caller with inline copy of the original target
+
+ReJIT with inliners  caller recompiled --> target recompiled
+                                   \-----> caller marker
+
+Target-only revert   caller recompiled --> target original
+                                   \-----> caller marker still visible
 ```
 
 The profiler must enable ReJIT as specified during initialization and use the supported profiler callbacks. Module identity and metadata token identify the requested method definition. The CLR controls compilation and code version selection. A request is distinct from completion, and completion is distinct from a particular caller selecting the compiled version. Record JIT state, tiered compilation, generics, and the exact runtime and profile when interpreting changes. [CLR-REJIT](../references.md#clr-rejit) · [CLR-REJIT-PARAMS](../references.md#clr-rejit-params)
@@ -56,4 +63,4 @@ Tiering, diagnostic profilers, sanctioned hot reload, and optimized inline copie
 
 ## Recovery and limits
 
-`RequestRevert` returns per-method status values. Record these and verify future invocations. Microsoft's contract says a frame already executing finishes its current version. A clean process restart provides a separate original baseline. Record deployment and profiler ownership, and account for callbacks in progress during teardown. **Unverified ReJIT.** The CoreCLR JIT baseline has run. Windows CLR profiling, transformed method execution and an inliner replay remain open. Compare with [Android ART method interception](android-art-method.md). [CLR-REVERT](../references.md#clr-revert)
+`RequestRevert` returns per-method status values. Record these and verify future invocations. Microsoft's contract says a frame already executing finishes its current version. A clean process restart provides a separate original baseline. Record deployment and profiler ownership, and account for callbacks in progress during teardown. The upstream fixture passes no per-method status buffer to its revert call. The result therefore establishes recovery for the observed target calls only. A follow-up should record each status, observe concurrent active frames, and explicitly revert the affected callers before checking them again. This run uses a startup profiler with tiering disabled and applies to the recorded runtime and environment. Compare with [Android ART method interception](android-art-method.md). [CLR-REVERT](../references.md#clr-revert)

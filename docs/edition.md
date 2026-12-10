@@ -1,5 +1,9 @@
 # Editions and errata {#edition}
 
+## 0.2.11 preview
+
+The CLR ReJIT chapter measures three managed call paths through recompilation and a target-only revert on x64 Windows and ARM64 macOS. All three target diagnostics recover while both transformed caller diagnostics persist. The experiment records a profiler-free control and the conditions needed to interpret method-load events. [Experiment evidence](experiments.md#clr-rejit-versioning)
+
 ## 0.2.10 preview
 
 The Android native debugger chapter adds app-domain execution and an inherited signal-mask control. The owned tracees reproduce the shell control after explicitly unblocking their test signal. [Experiment evidence](experiments.md#android-ptrace-apk)

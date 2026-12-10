@@ -20,7 +20,7 @@
 | [Android JNI binding](techniques/android-jni-binding.md) | Managed native-method destination | A direct native call | Shell and APK binding, alternate defining loaders and live unregistration |
 | [Android ELF binding](techniques/android-elf-binding.md) | Selected provider and relocation state | Direct local call | Shell and APK calls, live slot and namespace outcomes |
 | [Windows window callbacks](techniques/windows-window-subclass.md) | Instance message chain | Sibling window of the same class | Windows Server 2025 and Wine callback and removal controls |
-| [Windows CLR ReJIT](techniques/windows-clr-rejit.md) | CLR method code version | Already active frame or inline copy | JIT disassembly baseline |
+| [Windows CLR ReJIT](techniques/windows-clr-rejit.md) | CLR method code version | Already active frame or inline copy | JIT baseline, transformed target execution and caller markers persisting after target revert |
 | [macOS Objective-C forwarding](techniques/macos-objc-forwarding.md) | Receiver choice and invocation processing | A direct provider message | Fast and full forwarder counts |
 | [macOS Mach exception messages](techniques/macos-mach-exception-delivery.md) | Selected thread action and exception reply state | Ordinary calls or exceptions outside the mask | Native message, trapped PC and baseline recovery |
 | [macOS breakpoints](techniques/macos-breakpoints.md) | Debugger stop configuration | Nonmatching or unexecuted location | LLDB frame and resumed behavior |
