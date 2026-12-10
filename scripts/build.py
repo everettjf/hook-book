@@ -113,6 +113,9 @@ def read_page(page):
         markdown = markdown.replace("<!-- references -->", references())
     if page == "atlas":
         markdown = markdown.replace("<!-- atlas -->", atlas())
+    if page == "license":
+        notice = (ROOT / "LICENSE").read_text().rstrip()
+        markdown = markdown.replace("<!-- mit-license -->", f"```text\n{notice}\n```")
     parsed = json.loads(pandoc(markdown, "-f", "markdown", "-t", "json"))
     for node in walk(parsed):
         if node["t"] == "CodeBlock" and "evidence" in node["c"][0][1]:
@@ -180,7 +183,7 @@ def render_site(page, title, body, headings, titles):
 <input type="search" id="site-query" name="q" placeholder="Search the book"><button>Search</button></form></header>
 <div class="layout"><details class="sidebar"><summary>Contents</summary>
 <nav aria-label="Book contents">{"".join(sections)}</nav></details>
-<main id="content" tabindex="-1">{body}{onward}<footer>Preview {BOOK["version"]} · <a href="edition.html">Editions and errata</a></footer></main>{toc}
+<main id="content" tabindex="-1">{body}{onward}<footer>Preview {BOOK["version"]} · <a href="edition.html">Editions and errata</a> · <a href="license.html">License</a></footer></main>{toc}
 </div></body></html>'''
 
 
@@ -249,6 +252,8 @@ def build():
     pandoc(content, "-f", "json", "-t", "epub3", "--toc", "--toc-depth=1",
            "--metadata", f'title={BOOK["title"]}', "--metadata", f'subtitle={BOOK["subtitle"]}',
            "--metadata", "lang=en", "--metadata", f'identifier=urn:hook-book:{BOOK["version"]}',
+           "--metadata", "rights=Copyright © 2026 Everett (everettjf). Original book content: CC BY 4.0 "
+           "(https://creativecommons.org/licenses/by/4.0/). Original code: MIT. Third-party terms apply.",
            "--css", str(ROOT / "assets/epub.css"), "--output", str(OUT / "the-hook-book.epub"))
     print(f"Built {len(PAGES)} shared pages, {len(BOOK['techniques'])} atlas entries and EPUB.")
 

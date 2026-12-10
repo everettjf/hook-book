@@ -1,12 +1,12 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "title": "Spear & Shield",
   "subtitle": "The Hook Book",
   "pages": [
     "index", "foundations", "detection", "techniques/windows-entry-detour",
     "techniques/macos-objc-imp", "techniques/ios-imported-binding",
     "techniques/android-art-method", "compare", "atlas", "coverage", "frameworks",
-    "experiments", "references", "baseline", "edition"
+    "experiments", "references", "baseline", "edition", "license"
   ],
   "techniques": [
     {"id":"windows-entry-detour","title":"Windows native entry detour","platform":"Windows","mechanism":"Native entry","architecture":"x86 · x64 · ARM64","permission":"Same process","version":"Win32 x86 historical · Detours 4.0.1","research":"Source reviewed","reviewed":"2026-12-09","experiment":"Unverified","signal":"Loaded instructions","aliases":["inline hook","trampoline","Detours"],"sources":["win-1999","win-detours","win-pe","win-dynamic","win-cfg"]},
