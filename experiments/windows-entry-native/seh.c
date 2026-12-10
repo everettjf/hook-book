@@ -18,14 +18,16 @@ static int filter_saw_pre_unwind;
 
 static int wrapper(int value) {
     ++wrapper_entries;
+    int result = 0;
     __try {
-        return original(value) + 1;
+        result = original(value) + 1;
     } __finally {
         if (AbnormalTermination()) {
             ++wrapper_unwinds;
             provider_before_wrapper += book_provider_unwinds() == expected_provider_unwinds + 1;
         }
     }
+    return result;
 }
 
 static int accept_fixture_exception(const EXCEPTION_RECORD *record) {
