@@ -325,9 +325,18 @@ An earlier build using a generic activity item displayed the extension but faile
 
 ## Windows first-chance debug events {#windows-debug-events}
 
-**Observed x64 debug events and callback ordering in Wine 11.0.** Two plain launches each returned from both raises with counts 1 and 2. The debug loop handled marker 1 and passed marker 2 to process dispatch. Both raises returned, and the child's cumulative callback counts were 0 and 1. The event loop observed a successful exit and no last-chance event for the test codes. The runner also checked the PE imports. Native Windows execution remains open. [Compatibility environment](#windows-compatibility) · [Chapter and reproduction](techniques/windows-debug-events.md#example)
+**Observed x64 debug events and callback ordering in Wine 11.0.** Two plain launches each returned from both raises with counts 1 and 2. The debug loop handled marker 1 and passed marker 2 to process dispatch. Both raises returned, and the child's cumulative callback counts were 0 and 1. The event loop observed a successful exit and no last-chance event for the test codes. The runner also checked the PE imports. [Compatibility environment](#windows-compatibility) · [Chapter and reproduction](techniques/windows-debug-events.md#example)
 
 ~~~{.evidence file="windows-debug-events"}
+~~~
+
+### Native Windows exception dispatch and recovery {#windows-exception-native}
+
+**Observed on Windows Server 2025 Datacenter x64.** The GitHub-hosted VM ran build 26100 with runner image `20261207.335.1`, MSVC 19.52.37029 and Windows SDK 10.0.26100.0. The runner used an administrator token. The vectored handler fixture's observer ran once during registration, and all three raises reached the original terminal handler. In the debugger fixture, both test signals reached the debugger at first chance on the child's initial thread. The child returned from both raises after the debugger marked the first handled and passed the second to the process handler. It reported one callback and successful removal. The two untraced children each reported two callbacks. All children exited successfully. The last launch measures recovery in a fresh process.
+
+The transcript contains the environment, compiler and fixture lines from the Actions job on December 10, 2026 UTC. It covers the owned child and the two software exceptions used in the fixture. [Native Actions job](https://github.com/everettjf/hook-book/actions/runs/48472570430/job/148900171961) · [Runner image](https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335) · [Reproduction](techniques/windows-debug-events.md#native-reproduction)
+
+~~~{.evidence file="windows-exception-native"}
 ~~~
 
 ## Windows ETW collection {#windows-etw}

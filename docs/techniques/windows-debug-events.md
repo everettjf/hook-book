@@ -8,7 +8,7 @@ Microsoft documents first-chance and last-chance exception notifications, the `D
 
 ## Example
 
-**Observed in x64 Wine 11.0.** The parent runs three new instances of the same owned executable. Each child registers a callback that accepts only the lab's continuable software exception, emits the same exception code with markers 1 and 2, and prints the cumulative callback count after each `RaiseException` returns.
+**Observed on Windows Server 2025 x64 and in Wine 11.0.** The parent runs three new instances of the same owned executable. Each child registers a callback that accepts only the lab's continuable software exception, emits the same exception code with markers 1 and 2, and prints the cumulative callback count after each `RaiseException` returns.
 
 | Launch | Continued marker 1 | Continued marker 2 | Child callback counts |
 | --- | --- | --- | --- |
@@ -16,13 +16,21 @@ Microsoft documents first-chance and last-chance exception notifications, the `D
 | Debug child | Debugger marks handled | Debugger passes to process handler | 0, 1 |
 | Plain recovery | Process handler | Process handler | 1, 2 |
 
-The debug loop received two first-chance records for the child's initial thread. The selected markers distinguish them from the separate startup breakpoint. The child resumed after both raises, removed its handler, and exited cleanly. The debugger observed no last-chance event for either marker. A new plain child reproduced the baseline. Native Windows execution remains open. [Raw trace and toolchain](../experiments.md#windows-debug-events)
+The debug loop received two first-chance records for the child's initial thread. The selected markers distinguish them from the separate startup breakpoint. The child resumed after both raises, removed its handler, and exited cleanly. The debugger observed no last-chance event for either marker. A new plain child reproduced the baseline. The native Windows and Wine runs recorded the same selected callback counts and continuation outcomes. [Native evidence](../experiments.md#windows-exception-native) · [Wine evidence](../experiments.md#windows-debug-events)
 
 ```sh
 sh experiments/windows-debug-events/run.sh
 ```
 
 Use an x64 MinGW-w64 toolchain. The runner executes the PE in a Windows shell or under an explicitly selected Wine environment. On other hosts it checks the PE imports only. The program starts its own debuggee with `DEBUG_ONLY_THIS_PROCESS` and leaves external attach permissions and protected processes outside the experiment.
+
+### Native reproduction {#native-reproduction}
+
+Use PowerShell and the MSVC x64 tools on Windows. The script builds both fixtures in a temporary directory. It checks the observer counts and the full sequence of debugger and child outputs, including the fresh baseline launch after the debug session. The measured runner used an administrator token. Launch under a restricted token remains open.
+
+~~~powershell
+./experiments/windows-exception-native/run.ps1
+~~~
 
 ## Mechanism
 

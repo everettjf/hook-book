@@ -6,7 +6,7 @@
 | [macOS Objective-C IMP replacement](techniques/macos-objc-imp.md) | A method implementation pointer | A previously captured IMP | Local runtime replacement |
 | [iOS import rebinding](techniques/ios-imported-binding.md) | A resolved slot in one caller image | A direct same-image call or a separate importing image | Simulator slot observations, classic replacement and restoration |
 | [Android ART interception](techniques/android-art-method.md) | Runtime event state or method version | Another class definition or dispatch path | Emulator method entry, normal return and exceptional unwind with a thread control |
-| [Windows first-chance debug events](techniques/windows-debug-events.md) | External debugger disposition | An ordinary call without an exception event | Wine debug events, process callback counts and recovery |
+| [Windows first-chance debug events](techniques/windows-debug-events.md) | External debugger disposition | An ordinary call without an exception event | Windows Server 2025 and Wine debug events, callback counts and recovery |
 | [Windows ETW collection](techniques/windows-etw.md) | Provider enablement and session delivery | Uninstrumented work or activity outside the session filters | Windows Server 2025 file collection and a Wine 11.0 failure control |
 | [Windows PE binding](techniques/windows-pe-binding.md) | Caller IAT or provider export resolution | A local direct call | x64 PE inspection and Wine forwarder and delay-bind execution |
 | [macOS Endpoint Security](techniques/macos-endpoint-security.md) | Client subscription or authorization decision | An in-process method call | SDK and public interface review |
@@ -41,7 +41,7 @@
 | [iOS app extensions](techniques/ios-app-extension-points.md) | Activated extension workflow | A host action that never selects the extension | iOS Simulator Action extension packaging, correlated replies and cancellation |
 | [Android DEX loading and proxies](techniques/android-class-loading.md) | Defining loader and selected receiver | A directly held provider reference | Emulator class identity and handler counter |
 | [Windows hotpatch layout](techniques/windows-hotpatch-layout.md) | Image entry and preceding padding | Call through another entry or inline copy | x86 and x64 artifact comparison |
-| [Windows vectored exceptions](techniques/windows-vectored-exceptions.md) | Process exception callback | Event consumed by a debugger or earlier handler | Wine observer and continuation counts |
+| [Windows vectored exceptions](techniques/windows-vectored-exceptions.md) | Process exception callback | Event consumed by a debugger or earlier handler | Windows Server 2025 and Wine observer and continuation counts |
 | [macOS Quartz and DTrace](techniques/macos-event-observation.md) | Routed event or selected tracing probe | Event outside the selected surface | Tap state and AppKit control delivery, with Quartz event delivery and DTrace capture open |
 | [Android build-time transformation](techniques/android-static-dex.md) | Bytecode in the installed DEX artifact | Different method or loader, or a separate optimized copy | Verified signatures, disassembly and fresh APK comparison |
 | [Android ART redefinition](techniques/android-art-redefinition.md) | Definition of the selected loaded class | Old active frame or another defining loader | Versioned results and restoration on emulator |

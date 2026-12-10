@@ -8,13 +8,13 @@ A vectored exception handler (VEH) is an in-process callback for exception dispa
 
 ## Example
 
-**Observed in Wine.** The x64 PE built on Darwin imports the documented registration, removal and exception-raising functions. The runnable fixture raises the same private continuable exception in three phases. It begins with only a terminal handler, adds an observer before that handler, and removes the observer for the final call. The Wine run printed `observer=0,1,1 completed=3`, confirming a callback while registered and all three terminal continuations in that implementation. A native Windows run remains open. [Evidence and tool versions](../experiments.md#windows-veh)
+**Observed on Windows Server 2025 x64 and in Wine 11.0.** The fixture raises the same private continuable exception in three phases. It begins with only a terminal handler, adds an observer before that handler, and removes the observer for the final call. Both environments recorded cumulative observer counts of `0,1,1` and three terminal continuations. The final call confirms that the removed observer did not run and that the original handler still resumed execution. [Native evidence](../experiments.md#windows-exception-native) · [Wine evidence and PE import check](../experiments.md#windows-veh)
 
 ```sh
 sh experiments/windows-veh/run.sh
 ```
 
-The runner builds and inspects the PE with MinGW-w64 and runs the fixture under its supported Windows shells or an explicitly supplied Wine executable and dedicated prefix.
+The runner builds and inspects the PE with MinGW-w64 and runs the fixture under its supported Windows shells or an explicitly supplied Wine executable and dedicated prefix. [Run both native exception fixtures with MSVC](windows-debug-events.md#native-reproduction).
 
 ## Mechanism
 

@@ -1,5 +1,9 @@
 # Editions and errata {#edition}
 
+## 0.2.2 preview
+
+The vectored exception and first-chance debug chapters add Windows Server 2025 execution evidence. The tests correlate the debugger's continuation decisions with the child's callback counts and confirm recovery after the observer is removed or the debug session ends. [Native evidence](experiments.md#windows-exception-native)
+
 ## 0.2.1 preview
 
 The Windows ETW chapter adds two native Windows Server 2025 runs of the same owned-provider fixture, with positive delivery and negative controls around enablement. [Native evidence](experiments.md#windows-etw-native)
