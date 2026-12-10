@@ -22,6 +22,33 @@ In a separate lifecycle run, the client registered two death recipients on the l
 
 To reproduce this scenario, use `BOOK_BINDER_LIFECYCLE=1` in place of `BOOK_BINDER_TRACE=1`. Both modes use the same private worker service and the lifecycle run needs no kernel trace access.
 
+### A lost reply and a persisted write {#binder-lost-reply}
+
+**Observed on Android 15 API 35 arm64.** The same client made three synchronous calls to its private worker. The worker used one key per request in app-private preferences. A successful `commit()` supplies a service-side storage checkpoint. The two failing calls deliberately exit at different checkpoints and the replacement worker reads the key after each restart. [ANDROID-PREFS-COMMIT](../references.md#android-prefs-commit) · [Experiment log](../experiments.md#android-binder-effects)
+
+| Request | Worker checkpoint | Client outcome | Value read from the replacement worker |
+| --- | --- | --- | --- |
+| 101 | Writes and returns normally | Returns 202 | 202 after both restarts |
+| 102 | Exits before writing | `DeadObjectException` | 0, the fixture's missing-key sentinel |
+| 103 | Confirms the write, then exits before returning | `DeadObjectException` | 206 |
+
+~~~text
+Before-write exit  request -> worker exits ------------------> missing reply
+After-write exit   request -> commit succeeds -> worker exits -> missing reply
+                                       |
+                                       v
+                             replacement worker reads
+                             the committed value by key
+~~~
+
+The client observed a different Binder and PID after each death and kept the original successful record as a control. It read the affected keys through the new worker and left both failed writes unreplayed. The final ordinary score call returned 6. This distinguishes failed delivery of the reply from persistence of the service-side effect.
+
+~~~sh
+BOOK_BINDER_EFFECTS=1 ANDROID_SERIAL="$EMULATOR_SERIAL" sh experiments/android-binder-boundary/run.sh
+~~~
+
+The runner uses the same SDK, JDK and dedicated-emulator settings as the other Binder cases. This mode uses the ordinary ADB shell and no kernel tracing.
+
 ## Mechanism
 
 ```text
@@ -60,7 +87,7 @@ new proxy ---------------------> worker B (serves recovery request)
 
 `linkToDeath` tracks one remote Binder. A same-process Binder cannot produce this notification for a surviving client. The recipient can run on a Binder thread, while the ordinary `ServiceConnection` callbacks used here run on the app's main thread. Keep the proxy alive while observing it and coordinate callbacks with call sites. A successful unlink removes the recipient. An unlink that races the endpoint's death can report that notification has happened or is pending. The fixture synchronizes through a queue and latches and does not assert an order between its two death-related notifications. [ANDROID-IBINDER](../references.md#android-ibinder) · [ANDROID-BINDER-DEATH](../references.md#android-binder-death) · [ANDROID-SERVICE-CONNECTION](../references.md#android-service-connection)
 
-A disconnection can leave the service binding active. Use the new Binder supplied when the service connects again. The distinct `onBindingDied` callback requires the app to unbind and bind again. After a failed call, determine whether an operation was retriable before repeating it. A transport failure alone cannot establish whether the server performed an operation before it exited. This lab retries only its known score and status controls on a replacement worker. [ANDROID-SERVICE-CONNECTION](../references.md#android-service-connection) · [ANDROID-DEAD-OBJECT](../references.md#android-dead-object)
+A disconnection can leave the service binding active. Use the new Binder supplied when the service connects again. The distinct `onBindingDied` callback requires the app to unbind and bind again. The lifecycle fixture repeats only its score and status controls. The lost-reply experiment associates each failed write with a request key and reads its recorded state after rebinding. Where a real API supplies request status or an idempotency contract, that application evidence can guide retry decisions. [ANDROID-SERVICE-CONNECTION](../references.md#android-service-connection) · [ANDROID-DEAD-OBJECT](../references.md#android-dead-object)
 
 ## Detection
 
@@ -82,4 +109,4 @@ For a lifecycle claim, the client can associate registration, notification and f
 
 ## Lifecycle and limits
 
-Bind only the intended test interface, distinguish local and remote configuration before collecting evidence, and record disconnection and timeout separately. The control thread opens the gate, waits for the service completion observation, then releases both bindings. The runner verifies that it removes its test package. The lifecycle fixture releases its surviving service binding and the runner checks package removal. Death during a call with side effects, cancellation, receiver thread-pool saturation, ordering across multiple Binder nodes, native AIDL backends and latency remain open.
+Bind only the intended test interface, distinguish local and remote configuration before collecting evidence, and record disconnection and timeout separately. The control thread opens the gate, waits for the service completion observation, then releases both bindings. The runner verifies that it removes its test package. The lifecycle fixture releases its surviving service binding and the runner checks package removal. The lost-reply controls cover deliberate exits immediately before or after one app-private write. Mid-write failure, device power loss, concurrent writers, cancellation, receiver thread-pool saturation, ordering across multiple Binder nodes, native AIDL backends and latency remain open.
