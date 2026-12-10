@@ -1,5 +1,9 @@
 # Editions and errata {#edition}
 
+## 0.2.1 preview
+
+The Windows ETW chapter adds two native Windows Server 2025 runs of the same owned-provider fixture, with positive delivery and negative controls around enablement. [Native evidence](experiments.md#windows-etw-native)
+
 ## 0.2.0 preview
 
 The reading path is grouped by platform. New chapters cover Windows PE binding, macOS Endpoint Security, iOS Network Extension packet tunnels, and Android Binder dispatch. The next group covers COM, dyld interposition, iOS device and signing boundaries, JNI, and Android ELF binding. The PE chapter includes an inspected x64 artifact, the Binder chapter has emulator observations with kernel transaction correlation for a one-way call, the dyld and Android chapters add observed loader and JNI paths, and the Endpoint Security chapter records a discrepancy between the SDK and the public documentation. Later chapters cover Windows window callbacks and CLR ReJIT, Objective-C forwarding, debugger breakpoints, and Android trace marks. The advanced part covers historical kernel integrity, DBI and virtual-machine observation. Windows driver contracts and Android kernel tracing now have dedicated chapters. The iOS part now covers native Swift dispatch, Objective-C receiver and block changes, Mach exception inventory and a simulator debugger stop, and extension requests. Win32 queue hooks and Android DEX loaders have their own chapters and fixtures. This preview adds Windows hotpatch layout and vectored exceptions, macOS event inventory and DTrace authorization, and an Android ART active-frame redefinition experiment. The iOS binding chapter now has simulator evidence for changing and restoring a classic import slot, with a separate importing image as a control. [Coverage and open work](coverage.md)

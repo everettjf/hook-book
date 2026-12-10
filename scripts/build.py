@@ -61,6 +61,18 @@ EVIDENCE = {
     ),
     "windows-veh": "observer=0,1,1 completed=3",
     "windows-debug-events": "child mode=debug returned=2 callback_counts=0,1 removed=1",
+    "windows-etw-native": (
+        "os=Microsoft Windows Server 2025 Datacenter version=10.0.26100",
+        "image_version=20261129.326.1 admin_token=True",
+        "marker=1 enabled=0 write_status=0",
+        "marker=2 enabled=1 write_status=0",
+        "marker=3 enabled=0 write_status=0",
+        "stop_status=0 lost_events=0",
+        "process_trace_status=0 close_trace_status=0 received=0,1,0",
+        "provider_notifications enabled=1 disabled=1",
+        "run=2",
+        "fixture_exit=0",
+    ),
     "windows-etw": (
         "trace_file_present=0",
         "open_trace_status=5",

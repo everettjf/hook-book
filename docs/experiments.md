@@ -332,9 +332,18 @@ An earlier build using a generic activity item displayed the extension but faile
 
 ## Windows ETW collection {#windows-etw}
 
-**Observed x64 PE imports and a collection failure under Wine 11.0.** The isolated fixture's provider, session controls and three writes returned success. The provider query remained false, no ETL file was present, and the consumer could not open a trace. A diagnostic follow-up records zero provider configuration notifications, a readable non-ETL control and filtered Wine stub messages. Fixed handles and error behavior match the pinned Wine source. The runner preserves exit status 7 from the reader failure. The three-marker receipt test did not run. Native Windows capture remains unverified. [Compatibility environment](#windows-compatibility) · [Chapter and reproduction](techniques/windows-etw.md#example)
+**Observed x64 PE imports and a collection failure under Wine 11.0.** The isolated fixture's provider, session controls and three writes returned success. The provider query remained false, no ETL file was present, and the consumer could not open a trace. A diagnostic follow-up records zero provider configuration notifications, a readable non-ETL control and filtered Wine stub messages. Fixed handles and error behavior match the pinned Wine source. The runner preserves exit status 7 from the reader failure. The three-marker receipt test did not run in Wine. [Compatibility environment](#windows-compatibility) · [Chapter and reproduction](techniques/windows-etw.md#example)
 
 ~~~{.evidence file="windows-etw"}
+~~~
+
+### Native Windows Server ETW delivery {#windows-etw-native}
+
+**Observed in two x64 runs.** The GitHub-hosted Windows Server 2025 Datacenter VM ran build 26100 with runner image `20261129.326.1`, MSVC 19.52.37029 and Windows SDK 10.0.26100.0. The test process had an administrator token. Both launches registered the owned provider, attempted all three markers, received one enable and one disable notification, and stopped the session with zero reported events lost. The ETL consumer read only marker 2 in both launches. It closed the reader successfully, and each provider registration was released. The runner deleted each ETL after reading it and removed its temporary directory.
+
+The transcript retains the fixture's output and the compiler and environment lines from the Actions job. Its timestamp is December 10, 2026 in UTC. [Actions job](https://github.com/everettjf/hook-book/actions/runs/48471869131/job/148897818804) · [Runner image](https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326) · [Reproduction](techniques/windows-etw.md#example)
+
+~~~{.evidence file="windows-etw-native"}
 ~~~
 
 ## macOS app signpost collection {#macos-app-signposts}
