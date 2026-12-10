@@ -30,6 +30,28 @@ Each case starts a fresh process. The APKs carried byte-identical primary DEX. I
 
 AOSP describes `verify` as verification without AOT compilation and `speed` as broad AOT compilation. The pinned Android 15 ART Service source applies a safe-mode compiler filter to debuggable packages, including shell-initiated compilation. The observed `speed` request yielding an effective `verify` filter matches that policy. In either `verify` run, the absence of an executable app ODEX leaves interpreter and JIT execution as distinct possibilities. [ART-CONFIG](../references.md#art-config) · [ART-SERVICE](../references.md#art-service) · [ART-DEXOPTER-15](../references.md#art-dexopter-15) · [ART-JIT](../references.md#art-jit)
 
+### Sampled AOT and JIT execution {#sampled-compiled-execution}
+
+**Observed on Android 15 API 35 arm64.** A separate non-debuggable APK opted in to shell profiling. The runner installed it once, applied the two effective compiler filters in succession and started a fresh process for each. The same named worker repeatedly invoked a known method through reflection and checked its result. Simpleperf collected user-space instruction samples for the worker TID. The report grouped the sampled instruction addresses by mapped image and symbol. [ANDROID-PROFILEABLE](../references.md#android-profileable) · [ANDROID-SIMPLEPERF-15](../references.md#android-simpleperf-15) · [Experiment transcript](../experiments.md#android-art-aot-sampling)
+
+| Effective compiler filter | Sampled method | Mapping containing the sampled instructions |
+| --- | --- | --- |
+| `speed` | `SampleActivity.sampleScore` | App `base.odex`, AOT code |
+| `verify` | `SampleActivity.sampleScore` | `[JIT app cache]`, JIT code |
+
+~~~text
+Same signed APK -> effective speed  -> fresh worker -> sample PC in app ODEX
+Same signed APK -> effective verify -> fresh worker -> sample PC in JIT cache
+~~~
+
+The samples establish that the named method executed in each mapping during its respective recording window. The sampling and class redefinition fixtures run separately. The execution mode of the held frame in the original experiment remains open.
+
+~~~sh
+ANDROID_SERIAL="$EMULATOR_SERIAL" sh experiments/android-art-aot/run.sh
+~~~
+
+Use a dedicated API 35 arm64 emulator, the SDK tools and a JDK with Java 8 cross-compilation support. The measured observer used the ordinary ADB shell and the app's manifest opt-in.
+
 ## Mechanism
 
 ```text
@@ -58,4 +80,4 @@ An authorized in-process agent can report the operation result. The fixture inde
 
 ## Permission, stability and recovery
 
-The supported app route depends on debuggability, agent loading permissions and requested capabilities. The experiment verifies restoration for new calls in one process, then removes the fixture package. It holds one old frame throughout one version change. Redefinition of a verified AOT-executing frame and the distinction between interpreter and JIT execution remain open. The latency of redefinition, exception unwinding across versions, compiled callers, failure with incompatible schema and coverage on physical or vendor devices remain open. [ART-TI](../references.md#art-ti) · [ART-CONFIG](../references.md#art-config)
+The supported app route depends on debuggability, agent loading permissions and requested capabilities. The experiment verifies restoration for new calls in one process, then removes the fixture package. It holds one old frame throughout one version change. Whether the held frame in the redefinition experiment ran through the interpreter or compiled code remains open. The latency of redefinition, exception unwinding across versions, compiled callers, failure with incompatible schema and coverage on physical or vendor devices remain open. [ART-TI](../references.md#art-ti) · [ART-CONFIG](../references.md#art-config)

@@ -1,0 +1,20 @@
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+package:com.google.android.art versionCode:350820300
+Linux 6.6.30-android15-8-gdd9c02ccfe27-ab11987101-4k aarch64
+adb_shell_uid=2000 selinux=Enforcing
+simpleperf I command.cpp:249] Simpleperf version 1.build.12960925
+Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+SDK=35 build-tools=35.0.1 profileable_shell=true
+javac 25.0.4
+f282bf2ae3a5a74954b520ed789985e769edc83a6b7c4f63995069fa21e98c75  lab.apk
+effective_filter=speed
+worker_samples=969
+method_samples=960 tid=3800 <fixture>/oat/arm64/base.odex  org.hookbook.artprofile.SampleActivity.sampleScore
+12-09 21:17:11.442  3784  3800 I HookBookAotLab: ready pid=3784 tid=3800 debuggable=false
+12-09 21:17:20.442  3784  3800 I HookBookAotLab: complete score=8355840 exercised=true
+effective_filter=verify
+worker_samples=997
+method_samples=986 tid=3910 [JIT app cache]                                 org.hookbook.artprofile.SampleActivity.sampleScore
+12-09 21:17:21.300  3894  3910 I HookBookAotLab: ready pid=3894 tid=3910 debuggable=false
+12-09 21:17:30.299  3894  3910 I HookBookAotLab: complete score=8355840 exercised=true
+Fixture package and sampling file removed

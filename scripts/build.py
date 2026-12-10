@@ -141,6 +141,16 @@ EVIDENCE = {
         "phase=local_enabled route=appkit-queue tap=0 app=1 monitor=1",
     ),
     "android-art-redefinition": "control_after_denial=6",
+    "android-art-aot": (
+        "Simpleperf version 1.build.12960925",
+        "profileable_shell=true",
+        "effective_filter=speed",
+        "<fixture>/oat/arm64/base.odex  org.hookbook.artprofile.SampleActivity.sampleScore",
+        "effective_filter=verify",
+        "[JIT app cache]",
+        "complete score=8355840 exercised=true",
+        "Fixture package and sampling file removed",
+    ),
     "clr-jit-boundary": "Observed one surviving call instruction and one single-block inlinee.",
     "windows-message-hooks": (
         "retrieved=1 first=1 second=1 unhooked=1 restored=1",
