@@ -1,0 +1,33 @@
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+arm64
+QEMU emulator version 11.1.2
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Homebrew LLD 23.1.2 (compatible with GNU linkers)
+QEMU accelerator=hvf guest=arm64 network=none
+alpine-minirootfs-3.22.8-aarch64.tar.gz: OK
+ebf299aa6829b15166008db24b076ac0a8b3e778c72ed66be488742aaf05d741  vmlinuz-virt
+3cb7aa4da382020eec85c7fa55902110d5e282e3b42657ff910da5b6efcb41ad  valgrind-3.25.1-r1.apk
+score_cell=2201e0
+sibling_cell=2201e4
+Linux 6.12.115-0-virt aarch64
+Alpine 3.22.8
+(1/1) Installing valgrind (3.25.1-r1)
+Executing busybox-1.37.0-r20.trigger
+OK: 87 MiB in 17 packages
+valgrind-3.25.1
+path=A baseline=result=6 under_valgrind=result=6
+==349== Counted 3 calls to book_score()
+==349== Exit code:       0
+ S 002201e0,4
+ S 002201e0,4
+ S 002201e0,4
+named_score_stores=3 named_sibling_stores=0
+path=B baseline=result=8 under_valgrind=result=8
+==354== Counted 0 calls to book_score()
+==354== Exit code:       0
+ S 002201e4,4
+named_score_stores=0 named_sibling_stores=1
+Application results and selected data stores verified.
+[    0.262581] reboot: Power down

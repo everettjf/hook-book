@@ -1,0 +1,75 @@
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+arm64
+Xcode 27.2
+Build version 27B52
+27.2
+SIMULATOR_RUNTIME_VERSION=27.2
+SIMULATOR_RUNTIME_BUILD_VERSION=24B8117
+SIMULATOR_MODEL_IDENTIFIER=iPhone19,3
+target=arm64-apple-ios17.0-simulator
+swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+Target: arm64-apple-macosx27.2.0
+
+optimization=-Onone
+replacement:
+Load command 11
+      cmd LC_BUILD_VERSION
+  cmdsize 32
+ platform IOSSIMULATOR
+    minos 17.0
+      sdk 27.2
+   ntools 1
+     tool LD
+  version 27106.1
+SIL existential witness and dynamic references
+  %4 = open_existential_addr immutable_access %0 to $*@opened("2B067D92-F44F-11F1-BD95-CEE921F03594", any ScoreProvider) Self // users: %6, %6, %5
+  %5 = witness_method $@opened("2B067D92-F44F-11F1-BD95-CEE921F03594", any ScoreProvider) Self, #ScoreProvider.score : <Self where Self : ScoreProvider> (Self) -> (Int) -> Int, %4 : $*@opened("2B067D92-F44F-11F1-BD95-CEE921F03594", any ScoreProvider) Self : $@convention(witness_method: ScoreProvider) <τ_0_0 where τ_0_0 : ScoreProvider> (Int, @in_guaranteed τ_0_0) -> Int // type-defs: %4; user: %6
+  %111 = dynamic_function_ref @$s17BookSwiftDispatch12scoreDynamicyS2iF : $@convention(thin) (Int) -> Int // user: %112
+  %15 = prev_dynamic_function_ref @$s17BookSwiftDispatch16scoreReplacementyS2iF : $@convention(thin) (Int) -> Int // user: %16
+Native routes
+0000000100000b48	bl	_$s17BookSwiftDispatch11viaProtocolySiAA13ScoreProvider_p_SitF
+0000000100000ba4	bl	_$s17BookSwiftDispatch11viaProtocolySiAA13ScoreProvider_p_SitF
+00000001000016f4	blr	x8
+0000000100000c04	bl	_$s17BookSwiftDispatch12scoreDynamicyS2iF
+00000001000017e4	bl	0x100001d04 ; symbol stub for: _swift_getFunctionReplacement
+0000000100001b58	bl	0x100001d1c ; symbol stub for: _swift_getOrigOfReplaceable
+  %4 = witness_method $T, #ScoreProvider.score : <Self where Self : ScoreProvider> (Self) -> (Int) -> Int : $@convention(witness_method: ScoreProvider) <τ_0_0 where τ_0_0 : ScoreProvider> (Int, @in_guaranteed τ_0_0) -> Int // user: %5
+0000000100000bec	bl	_$s17BookSwiftDispatch10viaGenericySix_SitAA13ScoreProviderRzlF
+00000001000017ac	blr	x8
+unoptimized generic=indirect_witness distinct_native_entry=1
+baseline: direct=6 witnesses=6,8 generic=6 dynamic=6 original=1 replacement=0
+replacement: direct=6 witnesses=6,8 generic=6 dynamic=7 original=1 replacement=1
+restored: direct=6 witnesses=6,8 generic=6 dynamic=6 original=1 replacement=0
+
+optimization=-O
+replacement:
+Load command 11
+      cmd LC_BUILD_VERSION
+  cmdsize 32
+ platform IOSSIMULATOR
+    minos 17.0
+      sdk 27.2
+   ntools 1
+     tool LD
+  version 27106.1
+SIL existential witness and dynamic references
+  %4 = open_existential_addr immutable_access %0 to $*@opened("2B907A4C-F44F-11F1-A063-CEE921F03594", any ScoreProvider) Self // users: %6, %6, %5
+  %5 = witness_method $@opened("2B907A4C-F44F-11F1-A063-CEE921F03594", any ScoreProvider) Self, #ScoreProvider.score : <Self where Self : ScoreProvider> (Self) -> (Int) -> Int, %4 : $*@opened("2B907A4C-F44F-11F1-A063-CEE921F03594", any ScoreProvider) Self : $@convention(witness_method: ScoreProvider) <τ_0_0 where τ_0_0 : ScoreProvider> (Int, @in_guaranteed τ_0_0) -> Int // type-defs: %4; user: %6
+  %816 = dynamic_function_ref @$s17BookSwiftDispatch12scoreDynamicyS2iF : $@convention(thin) (Int) -> Int // user: %817
+  %15 = prev_dynamic_function_ref @$s17BookSwiftDispatch16scoreReplacementyS2iF : $@convention(thin) (Int) -> Int // user: %16
+Native routes
+0000000100000bd4	bl	_$s17BookSwiftDispatch11viaProtocolySiAA13ScoreProvider_p_SitF
+0000000100000c08	bl	_$s17BookSwiftDispatch11viaProtocolySiAA13ScoreProvider_p_SitF
+0000000100001094	blr	x8
+0000000100000c34	bl	_$s17BookSwiftDispatch12scoreDynamicyS2iF
+0000000100001100	bl	0x100001bf8 ; symbol stub for: _swift_getFunctionReplacement
+0000000100001ad0	bl	0x100001c04 ; symbol stub for: _swift_getOrigOfReplaceable
+  %810 = function_ref @$s17BookSwiftDispatch10viaGenericySix_SitAA13ScoreProviderRzlFAA7DoublerV_Tg5Tf4dn_n : $@convention(thin) (Int) -> Int // user: %811
+0000000100000bb4	bl	_$s17BookSwiftDispatch11directScoreyS2iF
+0000000100000c24	bl	_$s17BookSwiftDispatch11directScoreyS2iF
+optimized generic=specialized_arithmetic shared_native_address=0x100001014 direct_calls=2
+baseline: direct=6 witnesses=6,8 generic=6 dynamic=6 original=1 replacement=0
+replacement: direct=6 witnesses=6,8 generic=6 dynamic=7 original=1 replacement=1
+restored: direct=6 witnesses=6,8 generic=6 dynamic=6 original=1 replacement=0

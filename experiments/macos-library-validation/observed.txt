@@ -1,0 +1,42 @@
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+arm64
+Xcode 27.2
+Build version 27B52
+27.2
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+
+signature subject=ordinary
+CodeDirectory v=20400 size=298 flags=0x2(adhoc) hashes=3+2 location=embedded
+Signature=adhoc
+TeamIdentifier=not set
+
+signature subject=hardened
+CodeDirectory v=20500 size=306 flags=0x10002(adhoc,runtime) hashes=3+2 location=embedded
+Signature=adhoc
+TeamIdentifier=not set
+
+signature subject=libBookAdmission.dylib
+CodeDirectory v=20400 size=274 flags=0x2(adhoc) hashes=2+2 location=embedded
+Signature=adhoc
+TeamIdentifier=not set
+
+launch=ordinary
+system_library_control=admitted
+owned_dylib=admitted plugin_result=7 closed=1
+local_path_before=6 local_path_after=6
+
+launch=hardened
+system_library_control=admitted
+owned_dylib=denied
+loader_diagnostic=dlopen(<fixture-dir>/libBookAdmission.dylib, 0x0006): tried: '<fixture-dir>/libBookAdmission.dylib' (code signature in <BAE592CD-96A8-3B02-8CB6-5A1DFEC7BB99> '<fixture-dir>/libBookAdmission.dylib' not valid for use in process: mapping process and mapped file (non-platform) have different Team IDs), '/System/Volumes/Preboot/Cryptexes/OS<fixture-dir>/libBookAdmission.dylib' (no such file), '<fixture-dir>/libBookAdmission.dylib' (code signature in <BAE592CD-96A8-3B02-8CB6-5A1DFEC7BB99> '<fixture-dir>/libBookAdmission.dylib' not valid for use in process: mapping process and mapped file (non-platform) have different Team IDs)
+local_path_before=6 local_path_after=6
+
+launch=ordinary
+system_library_control=admitted
+owned_dylib=admitted plugin_result=7 closed=1
+local_path_before=6 local_path_after=6

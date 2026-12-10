@@ -1,0 +1,17 @@
+Target: aarch64-linux-android28; NDK 29.0.14206865
+Android (13989888, +pgo, -bolt, +lto, -mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Target: aarch64-unknown-linux-android28
+Thread model: posix
+InstalledDir: <ANDROID_HOME>/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/bin
+  0x000000000000001d (RUNPATH)         Library runpath: [$ORIGIN]
+  0x0000000000000001 (NEEDED)          Shared library: [libBookElf.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libdl.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libc.so]
+  0x000000000000001e (FLAGS)           BIND_NOW
+00000000000049c8  0000000400000402 R_AARCH64_JUMP_SLOT    0000000000000000 book_elf_score + 0
+     758: 94000026     	bl	0x7f0 <book_elf_score@plt>
+     768: 9400000a     	bl	0x790 <local_control>
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+baseline score=6 control=13
+alternate score=7 control=13
+restored score=6 control=13

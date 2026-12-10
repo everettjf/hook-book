@@ -1,0 +1,29 @@
+Linux 6.6.30-android15-8-gdd9c02ccfe27-ab11987101-4k
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+u:r:su:s0
+Enforcing
+CONFIG_UPROBES=y
+CONFIG_UPROBE_EVENTS=y
+Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+Android (13989888, +pgo, -bolt, +lto, -mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+symbol_vaddr=0x100798 file_offset=0x798
+
+fixture:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000100798 <book_target>:
+  100798: 531f7800     	lsl	w0, w0, #1
+  10079c: d65f03c0     	ret
+identical_copy=1 separate_inode=1
+disabled: pid=3253 route=target result=6
+enabled: pid=3258 route=target result=6
+sibling: pid=3259 route=control result=13
+copy: pid=3260 route=target result=6
+# entries-in-buffer/entries-written: 2/2   #P:4
+         fixture-3258    [002] DNZff   134.665209: book_entry: (0x5ace5dc798) input=3
+         fixture-3258    [002] DNZff   134.665214: book_return: (0x5ace5dc814 <- 0x5ace5dc798) result=6
+matched_entry=1 matched_return=1 other_probe_records=0
+removed: pid=3271 route=target result=6
+disabled_records=0 removed_records=0 probes_deleted=1 instance_removed=1
+fixture_files_removed=1

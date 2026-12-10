@@ -1,0 +1,11 @@
+Host: Darwin arm64
+QEMU emulator version 11.1.2
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Homebrew LLVM version 23.1.2
+uninstrumented: initial=00 guest_marker=A final=2a
+instrumented-0: initial=00 guest_marker=A final=2a
+guest_pc=0x7c30 translated=1 executed=2
+guest_pc=0x7c40 translated=0 executed=0
+instrumented-1: initial=00 guest_marker=B final=2b
+guest_pc=0x7c30 translated=0 executed=0
+guest_pc=0x7c40 translated=1 executed=2

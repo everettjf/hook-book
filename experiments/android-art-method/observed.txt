@@ -1,12 +1,12 @@
 Android SDK=35 ABI=arm64-v8a
 google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
 package:com.google.android.art versionCode:350820300
+Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
 build-tools=35.0.1 ndk=29.0.14206865
 javac 21.0.12.1
 Android (13989888, +pgo, -bolt, +lto, -mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
 Target: aarch64-unknown-linux-android28
 Thread model: posix
-InstalledDir: /Users/xnu/Library/Android/sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/bin
 
 debuggable=true
 Performing Streamed Install
@@ -15,13 +15,23 @@ Starting: Intent { cmp=org.hookbook.artlab/.MainActivity (has extras) }
 Status: ok
 LaunchState: UNKNOWN (0)
 Activity: org.hookbook.artlab/.MainActivity
-WaitTime: 219
+WaitTime: 134
 Complete
-12-09 15:21:06.804  4848  4848 I HookBookArtLab: baseline result=6 events=0
-12-09 15:21:06.824  4848  4848 I HookBookArtLab: observed-target result=6 events=1
-12-09 15:21:06.824  4848  4848 I HookBookArtLab: observed-sibling result=13 events=1
-12-09 15:21:06.835  4848  4848 I HookBookArtLab: event-restored result=6 events=1
-12-09 15:21:06.835  4848  4848 I HookBookArtLab: complete
+12-09 19:37:33.969  4750  4750 I HookBookArtLab: baseline result=6 events=0
+12-09 19:37:33.969  4750  4750 I HookBookArtLab: baseline original_exception=true events=0
+12-09 19:37:33.978  4750  4750 I HookBookArtLab: observed-target result=6 events=1
+12-09 19:37:33.978  4750  4750 I HookBookArtLab: observed-sibling result=13 events=1
+12-09 19:37:33.987  4750  4750 I HookBookArtLab: event-restored result=6 events=1
+12-09 19:37:33.993  4750  4750 I HookBookArtLab: scoped-normal result=6 events=2
+12-09 19:37:33.993  4750  4750 I HookBookArtLab: scoped-normal normal_exits=1 exceptional_exits=0 last_normal_return=6
+12-09 19:37:33.993  4750  4750 I HookBookArtLab: scoped-original-exception original_exception=true events=3
+12-09 19:37:33.993  4750  4750 I HookBookArtLab: scoped-exception normal_exits=1 exceptional_exits=1 last_normal_return=6
+12-09 19:37:33.994  4750  4750 I HookBookArtLab: unsubscribed-worker result=6 events=3
+12-09 19:37:33.994  4750  4750 I HookBookArtLab: unsubscribed-worker normal_exits=1 exceptional_exits=1 last_normal_return=6
+12-09 19:37:34.005  4750  4750 I HookBookArtLab: scoped-restored result=6 events=3
+12-09 19:37:34.006  4750  4750 I HookBookArtLab: scoped-restored original_exception=true events=3
+12-09 19:37:34.006  4750  4750 I HookBookArtLab: scoped-restored normal_exits=1 exceptional_exits=1 last_normal_return=6
+12-09 19:37:34.006  4750  4750 I HookBookArtLab: complete
 Success
 
 debuggable=false
@@ -31,8 +41,10 @@ Starting: Intent { cmp=org.hookbook.artlab/.MainActivity (has extras) }
 Status: ok
 LaunchState: UNKNOWN (0)
 Activity: org.hookbook.artlab/.MainActivity
-WaitTime: 51
+WaitTime: 32
 Complete
-12-09 15:21:07.607  4940  4940 I HookBookArtLab: baseline result=6 events=0
-12-09 15:21:07.607  4940  4940 I HookBookArtLab: attachment denied for non-debuggable control
+12-09 19:37:34.709  4839  4839 I HookBookArtLab: baseline result=6 events=0
+12-09 19:37:34.709  4839  4839 I HookBookArtLab: baseline original_exception=true events=0
+12-09 19:37:34.709  4839  4839 I HookBookArtLab: attachment denied for non-debuggable control
 Success
+Fixture package absent after both runs

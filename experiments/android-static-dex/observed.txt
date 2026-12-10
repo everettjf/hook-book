@@ -1,0 +1,44 @@
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+package:com.google.android.art versionCode:350820300
+ABI=arm64-v8a targetSdk=35 dexMinimum=28 build-tools=35.0.1
+javac 25.0.4
+Changed one integer return in Score.value(I)I
+db6d154c8f3094322ab0527c898fd1fb80d01a330e1e01c871815f446dd65bad  original/org/hookbook/dexbuild/Score.class
+55007fe3b758162ea23bbc25b7399cfe4e4fd023520adfcb92442ea747d667c3  transformed/org/hookbook/dexbuild/Score.class
+
+DEX variant=original
+      name          : 'sibling'
+000384: d800 000a                              |0000: add-int/lit8 v0, v0, #int 10 // #0a
+000388: 0f00                                   |0002: return v0
+      name          : 'value'
+00039c: da00 0002                              |0000: mul-int/lit8 v0, v0, #int 2 // #02
+0003a0: 0f00                                   |0002: return v0
+
+DEX variant=transformed
+      name          : 'sibling'
+000384: d800 000a                              |0000: add-int/lit8 v0, v0, #int 10 // #0a
+000388: 0f00                                   |0002: return v0
+      name          : 'value'
+00039c: da00 0002                              |0000: mul-int/lit8 v0, v0, #int 2 // #02
+0003a0: d800 0001                              |0002: add-int/lit8 v0, v0, #int 1 // #01
+0003a4: 0f00                                   |0004: return v0
+8e25dfedaafac9256cf346e822cb40fa5953d8418654b52a6c4f9d29c688edb2  dex-original/classes.dex
+c53663557aec0e1fdbd0925c3325936c77f3c4edad5c0baf7f8c2f5c91444db9  dex-transformed/classes.dex
+APK variant=original Signer #1 certificate SHA-256 digest: 5817861c205611ef42b7b1782d1bbca3564b1a2b9716f28bc336ccccb60448f8
+APK variant=transformed Signer #1 certificate SHA-256 digest: 5817861c205611ef42b7b1782d1bbca3564b1a2b9716f28bc336ccccb60448f8
+
+phase=baseline
+Performing Streamed Install
+Success
+12-09 18:37:49.144  4775  4775 I HookBookStaticDex: input=3 score=6 sibling=13 pid=4775
+
+phase=changed
+Performing Streamed Install
+Success
+12-09 18:37:49.875  4864  4864 I HookBookStaticDex: input=3 score=7 sibling=13 pid=4864
+
+phase=restored
+Performing Streamed Install
+Success
+12-09 18:37:50.901  4929  4929 I HookBookStaticDex: input=3 score=6 sibling=13 pid=4929
+Fixture package removed after all three runs

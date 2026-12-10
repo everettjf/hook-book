@@ -1,0 +1,16 @@
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+arm64
+swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+Target: arm64-apple-macosx27.2.0
+xctrace version 27.2 (27B52)
+macOS SDK=27.2
+baseline: signpost=false first=6 second=10, raw_events=0, modeled_intervals=0
+enabled: signpost=true first=6 second=10, raw_events=5, modeled_intervals=2
+Begin id=1 name=Book work
+Begin id=2 name=Book work
+Event id=1 name=Book checkpoint
+End   id=1 name=Book work
+End   id=2 name=Book work
+restored: signpost=false first=6 second=10, raw_events=0, modeled_intervals=0

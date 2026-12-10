@@ -1,0 +1,34 @@
+Darwin arm64
+x86_64-w64-mingw32-gcc (GCC) 16.2.0
+GNU objdump (GNU Binutils) 2.47.20260726
+	00009348  <none>  0122  EventRegister
+	00009340  <none>  0120  EventEnabled
+	00009358  <none>  0125  EventWrite
+	00009370  <none>  0309  StartTraceW
+	00009338  <none>  0109  EnableTraceEx2
+	00009330  <none>  006e  ControlTraceW
+	00009360  <none>  0228  OpenTraceW
+	00009368  <none>  024d  ProcessTrace
+wine-11.0
+Execution environment: Wine compatibility layer
+register_status=0 provider_handle_set=1 provider_handle=0xdeadbeef
+marker=1 enabled=0 write_status=0
+start_trace_status=0 trace_handle_set=1 trace_handle=0xcafe4242
+enable_status=0
+marker=2 enabled=0 write_status=0
+disable_status=0
+marker=3 enabled=0 write_status=0
+stop_status=0 lost_events=0
+trace_file_present=0
+open_trace_status=5
+unregister_status=0
+provider_notifications enabled=0 disabled=0
+readable_non_etl file_readable=1 open_trace_status=5
+wine_stub EtwEventRegister messages=1
+wine_stub StartTraceW messages=1
+wine_stub EnableTraceEx2 messages=2
+wine_stub EtwEventEnabled messages=3
+wine_stub EtwEventWrite messages=3
+wine_stub ControlTraceW messages=1
+wine_stub OpenTraceW messages=1
+fixture_exit=7

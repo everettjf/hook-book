@@ -1,0 +1,12 @@
+Darwin arm64
+x86_64-w64-mingw32-gcc (GCC) 16.2.0
+GNU x86_64-w64-mingw32-dlltool (GNU Binutils) 2.47.20260726
+GNU objdump (GNU Binutils) 2.47.20260726
+Entry d 0000000000005b10 00000020 Delay Import Directory
+wine-11.0
+Execution environment: Wine compatibility layer
+delay_directory_size=32 unload_iat_present=0
+before loaded=0 owner=caller
+first=6 loaded=1 owner=provider changed=1
+second=8 stable=1
+unload_result=0 loaded=1 restored=0

@@ -1,0 +1,11 @@
+Darwin arm64
+x86_64-w64-mingw32-gcc (GCC) 16.2.0
+GNU objdump (GNU Binutils) 2.47.20260726
+	00008458  <none>  036a  SetWindowsHookExW
+	00008440  <none>  001e  CallNextHookEx
+	00008460  <none>  0398  UnhookWindowsHookEx
+	00008450  <none>  029c  PostThreadMessageW
+	00008448  <none>  0295  PeekMessageW
+wine-11.0
+Execution environment: Wine compatibility layer
+retrieved=1 first=1 second=1 unhooked=1 restored=1

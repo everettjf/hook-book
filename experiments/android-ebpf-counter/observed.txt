@@ -1,0 +1,21 @@
+Linux 6.6.30-android15-8-gdd9c02ccfe27-ab11987101-4k
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+u:r:shell:s0
+Enforcing
+Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+Android (13989888, +pgo, -bolt, +lto, -mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+nonroot uid=2000 pid=3008 map_create_error=13
+u:r:su:s0
+Enforcing
+CONFIG_BPF_SYSCALL=y
+CONFIG_BPF_EVENTS=y
+kernel.unprivileged_bpf_disabled=0
+shell_map_create_avc=not_observed
+root uid=0 map_created=1 program_loaded=1
+loaded_unattached count=0
+attached_owned_gettid count=1
+attached_owned_getpid count=1
+attached_other_tgid_gettid count=1
+detached_owned_gettid count=1
+child_exit=23 link_removed=1 loaded_fds_closed=1
+fixture_file_removed=1 adb_shell_restored=1

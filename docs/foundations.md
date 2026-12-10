@@ -18,7 +18,7 @@ A native entry detour is a mechanism. Microsoft Detours is an implementation. An
 
 ## Separate interception from adjacent work
 
-Injection, launch wrapping and embedded agents change how code becomes available. Static binary or bytecode rewriting changes an artifact before it executes. Event tracing emits observations, which may have no ability to influence the event. Class loading changes how a definition is found, while a proxy adds a dispatch object in a call path. Record these independently even when a tool uses several together.
+Injection, launch wrapping and embedded agents change how code becomes available. Static binary or bytecode rewriting changes an artifact before it executes. Event tracing emits observations, which may have no ability to influence the event. Class loading changes how a definition is found, while a proxy adds a dispatch object in a call path. Record these independently even when a tool uses several together. [Deployment models and framework names](deployment-boundaries.md)
 
 ## Compare a saved destination with a new dispatch
 

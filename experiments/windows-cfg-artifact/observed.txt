@@ -1,0 +1,27 @@
+Darwin arm64
+Homebrew clang version 23.1.2
+Homebrew LLD 23.1.2
+Homebrew LLVM version 23.1.2
+  Optimized build.
+Homebrew LLVM version 23.1.2
+  Optimized build.
+Windows target=x86_64-pc-windows-msvc; artifact inspection only
+object=baseline gfids_section=0 guard_dispatch_relocation=0
+object=guarded gfids_section=1 guard_dispatch_relocation=1
+neither: header_guard=0 guard_flags=0x0 fid_count=0 indirect=register_rax direct=offset_input
+  indirect callq *%rax; direct callq 0x180001040 <direct_call+0x20>
+compiler_only: header_guard=0 guard_flags=0x100 fid_count=0 indirect=guard_dispatch_cell direct=offset_input
+  indirect callq *0xfee(%rip)            # 0x180002008; direct callq 0x180001050 <direct_call+0x20>
+linker_only: header_guard=1 guard_flags=0x10500 fid_count=5 indirect=register_rax direct=offset_input
+  indirect callq *%rax; direct callq 0x180001040 <direct_call+0x20>
+  fid_rva=0x1000 indirect_call
+  fid_rva=0x1020 direct_call
+  fid_rva=0x1040 offset_input
+  fid_rva=0x1050 double_input
+  fid_rva=0x1060 increment_input
+both: header_guard=1 guard_flags=0x10500 fid_count=4 indirect=guard_dispatch_cell direct=offset_input
+  indirect callq *0xfee(%rip)            # 0x180002008; direct callq 0x180001050 <direct_call+0x20>
+  fid_rva=0x1000 indirect_call
+  fid_rva=0x1030 direct_call
+  fid_rva=0x1060 double_input
+  fid_rva=0x1070 increment_input

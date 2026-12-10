@@ -1,0 +1,9 @@
+Darwin arm64
+x86_64-w64-mingw32-gcc (GCC) 16.2.0
+GNU objdump (GNU Binutils) 2.47.20260726
+	00008270  <none>  0014  AddVectoredExceptionHandler
+	000082a8  <none>  04d8  RemoveVectoredExceptionHandler
+	000082a0  <none>  04a0  RaiseException
+wine-11.0
+Execution environment: Wine compatibility layer
+observer=0,1,1 completed=3

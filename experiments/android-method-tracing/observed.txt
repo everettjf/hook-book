@@ -1,0 +1,19 @@
+SDK=35 ABI=arm64-v8a build-tools=35.0.1
+google/sdk_gphone64_arm64/emu64a:15/AE3A.240806.043/12960925:userdebug/dev-keys
+package:com.google.android.art versionCode:350820300
+Android emulator version 37.2.13.0 (build_id 16740729) (CL:N/A)
+javac 21.0.12.1
+Performing Streamed Install
+Success
+12-09 19:51:12.702  3564  3564 I HookBookMethodTrace: pid=3564 baseline=6 observed=6 original_exception=true restored=6
+trace_version=3 clock=dual record_bytes=14 vm=art pid_matches=1 overflow=false
+main thread: normalReturn:entry normalReturn:return catchFixtureException:entry exceptionalExit:entry exceptionalExit:unwind catchFixtureException:return
+  thread_id=1 method_word=0x0000003c normalReturn:entry
+  thread_id=1 method_word=0x0000003d normalReturn:return
+  thread_id=1 method_word=0x00000040 catchFixtureException:entry
+  thread_id=1 method_word=0x00000044 exceptionalExit:entry
+  thread_id=1 method_word=0x00000046 exceptionalExit:unwind
+  thread_id=1 method_word=0x00000041 catchFixtureException:return
+outside trace: beforeTrace=0 afterTrace=0
+Success
+Fixture package absent after run
