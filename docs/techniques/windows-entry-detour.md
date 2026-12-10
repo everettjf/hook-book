@@ -8,13 +8,23 @@ An entry detour changes the initial instructions of a loaded function. A caller 
 
 ## Example
 
-**Observed in Wine.** The x64 PE fixture calls its own DLL's integer function through an ordinary import and a pointer independently obtained with `GetProcAddress`. Both return `6` for input `3`. With a MinHook entry detour enabled, the wrapper calls the saved trampoline and adds one. Both calls return `7`, and the companion export consistently returns `13`. After disabling, both calls return `6` and the eight sampled entry bytes equal the baseline. The original function adds two to its call count per phase, including the two calls through the trampoline. The `-O0` and `-O2` builds agreed. [Experiment log](../experiments.md#windows)
+**Observed on Windows Server 2025 x64 and in Wine 11.0.** The x64 PE fixture calls its own DLL's integer function through an ordinary import and a pointer independently obtained with `GetProcAddress`. Both return `6` for input `3`. With a MinHook entry detour enabled, the wrapper calls the saved trampoline and adds one. Both calls return `7`, and the companion export consistently returns `13`. After disabling, both calls return `6` and the eight sampled entry bytes equal the baseline. The original function adds two to its call count per phase, including the two calls through the trampoline. The MSVC `/Od` and `/O2` builds agreed with each other and with the recorded MinGW-w64 `-O0` and `-O2` Wine runs. [Native experiment](../experiments.md#windows-entry-native) · [Wine experiment](../experiments.md#windows)
 
 ```sh
 BOOK_MINHOOK_DIR="$MINHOOK_CHECKOUT" sh experiments/windows-entry-detour/run.sh
 ```
 
-Use the pinned MinHook v1.3.4 checkout and MinGW-w64. The runner executes in a compatible Windows shell, cross-builds on Unix, or runs using a supplied `BOOK_WINE` executable and dedicated `WINEPREFIX`. The recorded live evidence comes from Wine, a Windows compatibility implementation running on macOS. [MINHOOK-TRAMPOLINE](../references.md#minhook-trampoline) · [WINE-MAC-11](../references.md#wine-mac-11)
+Use the pinned MinHook v1.3.4 checkout and MinGW-w64. The runner executes in a compatible Windows shell, cross-builds on Unix, or runs using a supplied `BOOK_WINE` executable and dedicated `WINEPREFIX`. The Wine run was measured on macOS arm64. [MINHOOK-TRAMPOLINE](../references.md#minhook-trampoline) · [WINE-MAC-11](../references.md#wine-mac-11)
+
+### Native reproduction {#native-reproduction}
+
+Use PowerShell on x64 Windows with MSVC and the same pinned MinHook checkout. The fixture builds its executable and DLL in a temporary directory. DUMPBIN checks the ordinary import for each build. The program checks both call routes, the companion export, the wrapper and original counters, and eight sampled bytes at the target entry. [WIN-DUMPBIN-IMPORTS](../references.md#win-dumpbin-imports)
+
+~~~powershell
+./experiments/windows-entry-native/run.ps1 -MinHookDirectory $MinHookCheckout
+~~~
+
+The counters and bytes are recorded inside the test process. An authorized external debugger can provide an independent view of a selected call.
 
 ## Mechanism
 
@@ -84,7 +94,7 @@ A second control has the same instructions and no static entry. Registering a ta
 BOOK_WINE="$WINE_EXECUTABLE" WINEPREFIX="$TEST_PREFIX" sh experiments/windows-x64-unwind/run.sh
 ```
 
-The runner uses an x64 MinGW-w64 compiler with LLVM object tools. It can also run in a compatible shell on Windows. The recorded test uses Wine and synthetic contexts. An actual exception in an installed detour, concurrent teardown and native Windows coverage remain open.
+The runner uses an x64 MinGW-w64 compiler with LLVM object tools. It can also run in a compatible shell on Windows. The recorded test uses Wine and synthetic contexts. A native replay of this unwind experiment, an actual exception in an installed detour and concurrent teardown remain open.
 
 ## Detection
 
@@ -102,4 +112,4 @@ An offline observer with the exact PE and a matching decoder can check image Gua
 
 ## Validation and recovery
 
-The compatibility run is single-threaded and compares the known entry in its own process. It checks recovery before releasing the trampoline and unloading the process. A Windows run still needs an exact OS build, mitigation state and independent execution evidence. Timing, unwind behavior, concurrent teardown and effects outside the sampled entry bytes need separate tests. [Experiment log](../experiments.md#windows)
+The fixtures exercise calls on one thread and compare the known entry inside their own process. They check recovery before uninitializing MinHook. The native run used the recorded VM's ordinary launch configuration. It leaves effective mitigation state, a debugger trace, timing, unwind behavior, concurrent teardown and effects outside the sampled entry bytes open. [Native experiment](../experiments.md#windows-entry-native) · [Wine experiment](../experiments.md#windows)

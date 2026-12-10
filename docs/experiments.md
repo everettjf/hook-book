@@ -4,9 +4,18 @@ Observations belong to the named fixture and environment. The commands rebuild t
 
 ## Windows {#windows}
 
-**Observed x64 entry detour and recovery in Wine.** MinGW-w64 GCC 16.2.0 and GNU Binutils 2.47.20260726 built and inspected the fixtures. The `-O0` and `-O2` executables ran using MinHook v1.3.4 in Wine 11.0. Both observed a changed entry, two wrapper calls, an unchanged companion export and restoration of the chosen entry bytes and baseline call results. Native Windows policy, unwind and concurrency remain open. [Fixture chapter](techniques/windows-entry-detour.md#example)
+**Observed x64 entry detour and recovery in Wine.** MinGW-w64 GCC 16.2.0 and GNU Binutils 2.47.20260726 built and inspected the fixtures. The `-O0` and `-O2` executables ran using MinHook v1.3.4 in Wine 11.0. Both observed a changed entry, two wrapper calls, an unchanged companion export and restoration of the chosen entry bytes and baseline call results. [Fixture chapter](techniques/windows-entry-detour.md#example)
 
 ~~~{.evidence file="windows-entry-detour"}
+~~~
+
+### Native Windows entry and recovery controls {#windows-entry-native}
+
+**Observed on Windows Server 2025 Datacenter x64.** The hosted VM ran build 26100 with runner image `20261129.326.1`, MSVC 19.52.37029 and Windows SDK 10.0.26100.0. The process had an administrator token. The executable and owned provider DLL were built under `/Od` and `/O2` with MinHook v1.3.4 at the pinned revision. DUMPBIN listed `book_score` as an import in both builds. Each launch confirmed the two entry paths, preserved the companion export's result, counted two calls through the saved original path and restored the sampled entry bytes and baseline results. Both launches exited successfully. Effective process mitigation policy was not measured.
+
+The transcript contains selected environment, compiler, import and fixture lines from the Actions job on December 10, 2026 UTC. [Native Actions job](https://github.com/everettjf/hook-book/actions/runs/48473310088/job/148902662276) · [Runner image](https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326) · [Reproduction](techniques/windows-entry-detour.md#native-reproduction)
+
+~~~{.evidence file="windows-entry-native"}
 ~~~
 
 ### Windows CFG declaration and call-site controls {#windows-cfg-artifact}
